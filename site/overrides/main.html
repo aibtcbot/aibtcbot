@@ -3,7 +3,13 @@
 {% block extrahead %}
   {{ super() }}
   <link rel="describedby" href="{{ config.site_url | e }}llms.txt">
-  {% if page and page.file.src_uri == "docs/airdrop-lookup.md" %}
+  {% if language_alternate %}
+    <link rel="alternate" hreflang="{{ language_switch.lang }}" href="{{ language_alternate | e }}">
+  {% endif %}
+  {% if language_switch and language_switch.lang == "en" %}
+    <script defer src="{{ 'site/assets/javascripts/zh-search.js' | url }}"></script>
+  {% endif %}
+  {% if page and page.file.src_uri in ["docs/airdrop-lookup.md", "zh/docs/airdrop-lookup.md"] %}
     <link rel="stylesheet" href="{{ 'site/assets/airdrop-lookup/page.css' | url }}">
     <script type="module" src="{{ 'site/assets/airdrop-lookup/page.mjs' | url }}"></script>
   {% endif %}

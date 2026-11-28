@@ -63,6 +63,10 @@ IN THE SOFTWARE.
     {% if not config.theme.palette is mapping %}
       {% include "partials/javascripts/palette.html" %}
     {% endif %}
+    {% if language_switch %}
+      <a class="aibtc-language-link" href="{{ language_switch.url | e }}" lang="{{ language_switch.lang }}"
+         hreflang="{{ language_switch.lang }}">{{ language_switch.label }}</a>
+    {% endif %}
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}

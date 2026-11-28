@@ -80,6 +80,16 @@ body { background: #111214; }
   white-space: nowrap;
 }
 .aibtc-github:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.aibtc-language-link {
+  flex: none;
+  padding: 0.5rem 0.55rem;
+  color: #ddd;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aibtc-language-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -184,6 +194,7 @@ label.md-header__button:focus-visible {
   .md-header__title--active { flex-basis: min(26vw, 5.5rem); }
   .aibtc-platform-link { padding-inline: 4px; font-size: 13px; }
   .aibtc-github { padding-inline: 6px; font-size: 13px; }
+  .aibtc-language-link { padding-inline: 5px; font-size: 12px; }
   .md-content__inner { margin: 24px 20px 48px; }
   .md-typeset { font-size: 15px; line-height: 1.8; }
   .md-typeset h1 { font-size: 28px; }

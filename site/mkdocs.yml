@@ -28,8 +28,32 @@ theme:
 plugins:
   - search:
       lang: en
+      separator: '[\s\u200b\u3000\-、。，．？！；]+'
 hooks:
   - source_files.py
+  - languages.py
+extra:
+  zh_nav:
+    - 快速了解: zh/README.md
+    - 平台指南:
+        - 账户、钱包与地址: zh/docs/guide/01-accounts-wallets-addresses.md
+        - 创建发射: zh/docs/guide/02-create-launch.md
+        - AIBTC Swap: zh/docs/guide/03-swap.md
+        - 智能契约与流动性: zh/docs/guide/04-smart-covenant-liquidity.md
+        - AIBTC CORE: zh/docs/guide/05-aibtc-core.md
+        - Atom Unit 协议: zh/docs/atom-unit.md
+        - 浏览器与 Agent: zh/docs/guide/06-explorer-agents.md
+    - 构建工具: zh/docs/build-tools.md
+    - 支持中心: zh/docs/support.md
+    - 审计与开源: zh/docs/audit-and-open-source.md
+    - AI 验证: zh/docs/ai-verify.md
+    - 空投地址查询: zh/docs/airdrop-lookup.md
+    - 英文参考:
+        - 术语表: https://aibtc.io/docs/terminology/
+        - 代码示例: https://aibtc.io/docs/code-examples/
+        - 钱包签名: https://aibtc.io/docs/wallet-signatures/
+        - 验证脚本: https://aibtc.io/docs/reference-proof/
+        - 产品 FAQ: https://aibtc.io/FAQ/
 extra_css:
   - site/assets/stylesheets/aibtc-dark.css
 markdown_extensions:

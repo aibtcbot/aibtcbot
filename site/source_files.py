@@ -9,7 +9,7 @@ def on_files(files, config):
     paths = [ROOT / p for p in (
         'README.md', 'FAQ.md', 'llms.txt', 'llms-full.txt',
     )]
-    for folder in ('docs', 'proofs', 'site/assets'):
+    for folder in ('docs', 'zh', 'proofs', 'site/assets'):
         paths.extend(sorted((ROOT / folder).rglob('*')))
     # Keep Material/search assets supplied by MkDocs before adding repository sources.
     rendered = Files(f for f in files if f.src_uri.startswith(('assets/', 'search/')))
