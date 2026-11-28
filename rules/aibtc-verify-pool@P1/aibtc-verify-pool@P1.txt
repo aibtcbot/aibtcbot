@@ -1,0 +1,32 @@
+aibtc-verify-pool@P1
+Funding schedule for the reward pool of aibtc-verify@V1.
+
+01 Scope
+This schedule states when the ecosystem address adds AIBTC to the reward pool account named in aibtc-verify@V1 article 02. It does not change aibtc-verify@V1: the release per pack and the split by shares stay as written there.
+
+02 Measure
+For every pack closed during the last 7 full UTC days, take the number of qualified accounts in its public settlement record. A pack with no qualified account counts as 0. Sort these numbers from smallest to largest: N is the one in the middle. With an even count, N is the smaller of the two middle numbers. If no pack closed in those days, N is 0.
+
+03 Tiers
+Cumulative AIBTC transferred to the pool under this schedule, by N:
+N >= 10      10,000,000
+N >= 30      30,000,000
+N >= 100     60,000,000
+N >= 300    100,000,000
+N >= 1000   150,000,000
+Below 10 nothing is transferred under this schedule. AIBTC that was in the pool before this schedule is not counted.
+
+04 Top-up
+When N reaches a tier higher than the last tier funded, the ecosystem address transfers the difference between that tier's cumulative amount and the amount already transferred under this schedule. Tiers are funded one at a time, at most one tier in any 7 days. Each transfer is a public Bitcoin transaction from the ecosystem address into the pool account.
+
+05 No step down
+A lower N adds nothing and takes nothing back: AIBTC transferred under this schedule is not withdrawn because N falls.
+
+06 Hold
+If N was raised by one holder splitting a balance across several addresses, the ecosystem address may hold a top-up and states the reason publicly.
+
+07 Cap and what follows
+The total under this schedule is 150,000,000 AIBTC. Any further increase of the reward pool is decided by proposal and vote of AIBTC holders, and is funded from trading revenue produced by Swap.
+
+08 Change
+This file is frozen once its SHA-256 has a Bitcoin timestamp. A change is a new version, published before it applies.
