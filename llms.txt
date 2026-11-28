@@ -32,7 +32,7 @@ AIBRC × AiBTC connects that work through a shared account foundation, reusable 
 
 Let every protocol keep innovating, while the assets, applications and communities built around them remain connected.
 - [Audit & Open Source](https://aibtc.io/docs/audit-and-open-source/)
-- [Airdrop Address Lookup](https://aibtc.io/docs/airdrop-lookup/): Address holds ORDI or DOG•GO•TO•THE•MOON. Log in with it at aibtc.bot from November 25, 2026 to January 25, 2027 (UTC). Supported login addresses: Taproot (bc1p) and single-key Native SegWit (bc1q). ORDI: 17,487 holder addresses at Bitcoin block 977366. DOG•GO•TO•THE•MOON: 80,538 holder addresses at Bitcoin blocks 977366–977370.
+- [Airdrop Address Lookup](https://aibtc.io/docs/airdrop-lookup/): Address holds ORDI, SATS, RATS or DOG•GO•TO•THE•MOON, or an NFT from Bitcoin Frogs, Bitcoin Puppets, NodeMonkes or Taproot Wizards. Log in with it at aibtc.bot from November 25, 2026 to January 25, 2027 (UTC). The AIBRC protocol supports Taproot (bc1p) and single-key Native SegWit (bc1q) addresses; addresses starting with 1 or 3 cannot receive the airdrop. ORDI: 17,487 holder addresses at Bitcoin block 977366. SATS: 35,832 at blocks 977985–977987. RATS: 13,650 at block 977987. DOG•GO•TO•THE•MOON: 80,538 at blocks 977366–977370. Bitcoin Frogs: 5,010 at block 977987. Bitcoin Puppets: 5,875 at blocks 977987–977992. NodeMonkes: 4,420 at block 977987. Taproot Wizards: 1,238 at block 977987.
 - [Full project introduction](llms-full.txt): the ecosystem, asset standard, launches, trading, applications and Agents.
 - Complete platform guide: product features, workflows and parameters.
 - Official platform: Launchpad, Swap, Liquidity, Assets and Explorer.

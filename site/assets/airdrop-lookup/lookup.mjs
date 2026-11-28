@@ -2,18 +2,19 @@ const BECH32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
 const BECH32_GENERATORS = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
 const BASE58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const utf8 = new TextEncoder();
+const TOKENS = ["ordi", "sats", "rats", "dog", "bitcoin-frogs", "bitcoin-puppets", "nodemonkes", "taproot-wizards"];
 
 export function normalizeAddress(value) {
   const address = value.trim();
   return /^bc1/i.test(address) ? address.toLowerCase() : address;
 }
 
-function validSegwitAddress(address) {
-  if (!address.startsWith('bc1') || address.length < 14 || address.length > 74) return false;
+function segwitAddressType(address) {
+  if (!address.startsWith('bc1') || address.length < 14 || address.length > 74) return null;
   const words = [...address.slice(3)].map(char => BECH32.indexOf(char));
-  if (words.includes(-1)) return false;
+  if (words.includes(-1)) return null;
   const [version] = words;
-  if (version > 16) return false;
+  if (version > 16) return null;
 
   // BIP 173 / 350 polymod, with the expanded mainnet HRP "bc".
   let checksum = 1;
@@ -24,14 +25,18 @@ function validSegwitAddress(address) {
       if ((top >>> index) & 1) checksum ^= generator;
     }
   }
-  if (checksum !== (version === 0 ? 1 : 0x2bc830a3)) return false;
+  if (checksum !== (version === 0 ? 1 : 0x2bc830a3)) return null;
 
   const program = words.slice(1, -6);
   const bitCount = program.length * 5;
   const length = Math.floor(bitCount / 8);
   const padding = bitCount % 8;
-  if (padding >= 5 || (program.at(-1) & ((1 << padding) - 1))) return false;
-  return version === 0 ? length === 20 || length === 32 : length >= 2 && length <= 40;
+  if (padding >= 5 || (program.at(-1) & ((1 << padding) - 1))) return null;
+  if (version === 0 && length !== 20 && length !== 32) return null;
+  if (length < 2 || length > 40) return null;
+  return (version === 0 && length === 20) || (version === 1 && length === 32)
+    ? 'supported'
+    : 'unsupported';
 }
 
 async function validBase58Address(address) {
@@ -77,14 +82,19 @@ export function createLookup(loadShard) {
   return async value => {
     const address = normalizeAddress(value);
     if (!address) return { state: 'empty' };
-    if (!validSegwitAddress(address) && !await validBase58Address(address)) return { state: 'invalid' };
+    const addressType = segwitAddressType(address);
+    if (addressType === 'unsupported' || (addressType === null && await validBase58Address(address))) {
+      return { state: 'unsupported' };
+    }
+    if (addressType === null) return { state: 'invalid' };
 
     const digest = await crypto.subtle.digest('SHA-256', utf8.encode(address));
     const prefix = new Uint8Array(digest, 0, 1)[0].toString(16).padStart(2, '0');
-    const [ordi, dog] = await Promise.all([shard('ordi', prefix), shard('dog', prefix)]);
-    const onOrdi = ordi.has(address);
-    const onDog = dog.has(address);
-    if (onOrdi || onDog) return { state: 'found', ordi: onOrdi, dog: onDog };
+    const lists = await Promise.all(TOKENS.map(token => shard(token, prefix)));
+    const matches = lists.map(entries => entries.has(address));
+    if (matches.some(Boolean)) {
+      return { state: 'found', ...Object.fromEntries(TOKENS.map((token, index) => [token, matches[index]])) };
+    }
     return { state: 'not-found' };
   };
 }
