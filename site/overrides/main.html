@@ -3,9 +3,6 @@
 {% block extrahead %}
   {{ super() }}
   <link rel="describedby" href="{{ config.site_url | e }}llms.txt">
-  {% if language_alternate %}
-    <link rel="alternate" hreflang="{{ language_switch.lang }}" href="{{ language_alternate | e }}">
-  {% endif %}
   {% if language_switch and language_switch.lang == "en" %}
     <script defer src="{{ 'site/assets/javascripts/zh-search.js' | url }}"></script>
   {% endif %}

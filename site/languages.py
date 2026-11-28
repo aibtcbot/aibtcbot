@@ -54,6 +54,4 @@ def on_page_context(context, *, page, config, nav):
         "lang": lang,
         "label": "English" if chinese else ("简体中文" if exact_target else "中文首页"),
     }
-    if exact_target:
-        context["language_alternate"] = urljoin(config.site_url, exact_target)
     return context
