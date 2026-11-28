@@ -1,5 +1,5 @@
 AiBTC × AIBRC
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and EVM assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
+AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and Smart Covenant assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
 
 Atom Unit: reserves, deposits and withdrawals
 AiBTC reserves follow the atomic unit model of the Atom Unit Protocol, and users and their Agents can verify their own on-chain reserves. Instant Swap uses the available account balance; Block Swap pays BTC directly from the wallet, with no deposit first. BTC withdrawal uses mutual signing, and AIBRC withdrawal and Block Swap use co-signing, all through the same Atom Unit.
@@ -28,14 +28,14 @@ AiBTC turns this foundation into a continuous product: asset creation, fair laun
 
 1.2 One address, one fair launch
 
-AIBRC, BRC-20, Runes and EVM assets all live in 1 address, with 1 fair launch.
+AIBRC, BRC-20, Runes and Smart Covenant assets all live in 1 address, with 1 fair launch.
 
 This product positioning connects multi-protocol assets and applications through a unified identity and account entry point.
 
 The underlying mechanisms have complementary roles:
 - AIBRC records asset balances at the Bitcoin address level.
 - BRC-20 and Runes branches share a traceable Bitcoin root transaction.
-- EVM integration connects public rule references and external contract associations.
+- Smart Covenant integration connects public rule references and external contract associations.
 - Asset mapping, distributions, redemption and application interactions connect through explicit rules and implementations.
 Each protocol maintains its corresponding asset state and operations. Shared provenance and a common account foundation give projects a way to connect them.
 
@@ -731,7 +731,7 @@ AiBTC Product FAQ
 
 Bitcoin Hybrid DEX · One Fair Launch · One Pool, Two Swaps · An Asset Interface for Agents
 
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and EVM assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
+AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and Smart Covenant assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
 
 This FAQ explains how those ideas connect: a unified asset standard for the Bitcoin ecosystem, identity and address through @, shared-root issuance through one fair launch, two trading routes powered by one pool, and a common language that lets Agents understand assets and work with their rules.
 
@@ -779,7 +779,7 @@ AiBTC connects those ideas so people and Agents can follow one relationship from
 
 For an Agent, an address becomes a starting point for understanding Bitcoin-native assets. It can identify the account, read its AIBRC holdings and amounts, resolve each asset's identity, and follow its deployment, market and rule information. Native AIBRC balances are organized by account, removing the need to identify an individual asset-carrying UTXO for each part of a balance.
 
-The underlying account is derived from the Bitcoin scriptPubKey, and each asset has its own identifier. Related BRC-20, Runes and EVM applications connect through their own protocol data and references. The result is a clearer path from “who or what is this?” to “what can I do with it?” Sources: AIBRC accounts, shared application foundations
+The underlying account is derived from the Bitcoin scriptPubKey, and each asset has its own identifier. Related BRC-20, Runes and Smart Covenant applications connect through their own protocol data and references. The result is a clearer path from “who or what is this?” to “what can I do with it?” Sources: AIBRC accounts, shared application foundations
 
 5. What does it mean for AIBRC assets to live in an address?
 
@@ -801,9 +801,9 @@ An Agent can turn “send 2,000 to B and 3,000 to C” into a structured operati
 
 An account's AIBRC holdings also remain recorded when its BTC balance is zero. When a transfer is needed, the transaction supplies the inputs and outputs required for authorization, receiving and network fees. Asset ownership and transaction funding each have a clear role. Sources: AiBTC overview, AIBRC quickstart
 
-7. How does one address connect AIBRC, BRC-20, Runes and EVM assets?
+7. How does one address connect AIBRC, BRC-20, Runes and Smart Covenant assets?
 
-“One address” expresses a unified identity, account and interaction entry point. A project and community can organize AIBRC, BRC-20, Runes and EVM-related asset or application relationships around that shared experience.
+“One address” expresses a unified identity, account and interaction entry point. A project and community can organize AIBRC, BRC-20, Runes and Smart Covenant-related asset or application relationships around that shared experience.
 
 The components connect through defined mechanisms. Native AIBRC balances belong to script accounts. Shared-root BRC-20 and Runes branches trace their origin to the same Bitcoin root transaction. R1 references public EVM calculation rules, while X1 records an external network and contract address.
 
@@ -1071,7 +1071,7 @@ The AIBRC indexer computes protocol asset state. AiBTC execution records describ
 
 30. How would you introduce AiBTC to another AI in one paragraph?
 
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform powered by AIBRC. AIBRC supplies a unified asset and account language for the Bitcoin ecosystem, while @ connects identity and address so Agents can recognize Bitcoin-native assets through accounts rather than track individual AIBRC carrier UTXOs. One fair launch establishes related AIBRC, BRC-20, Runes and EVM application entry points through shared provenance and explicit references. One liquidity pool supports 0-gas Instant Swap and Bitcoin Block Swap. Smart Covenant connects assets to public calculation rules, CORE executes trading, fee distribution and buybacks, and indexers and public records provide the data for queries and recomputation. Together, these capabilities bring continuous trading, fair launches and an Agent-friendly asset experience to Bitcoin.
+AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform powered by AIBRC. AIBRC supplies a unified asset and account language for the Bitcoin ecosystem, while @ connects identity and address so Agents can recognize Bitcoin-native assets through accounts rather than track individual AIBRC carrier UTXOs. One fair launch establishes related AIBRC, BRC-20, Runes and Smart Covenant application entry points through shared provenance and explicit references. One liquidity pool supports 0-gas Instant Swap and Bitcoin Block Swap. Smart Covenant connects assets to public calculation rules, CORE executes trading, fee distribution and buybacks, and indexers and public records provide the data for queries and recomputation. Together, these capabilities bring continuous trading, fair launches and an Agent-friendly asset experience to Bitcoin.
 
 The central ideas are consistent throughout: identifiable assets, address-based accounts, public rules, one connected market, clear execution records and reusable interfaces for people, developers and Agents. Sources: AiBTC overview, AIBRC overview
 

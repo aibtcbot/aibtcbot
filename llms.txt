@@ -1,5 +1,5 @@
 # AiBTC
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and EVM assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
+AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and Smart Covenant assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
 
 Atom Unit: reserves, deposits and withdrawals
 AiBTC reserves follow the atomic unit model of the Atom Unit Protocol, and users and their Agents can verify their own on-chain reserves. Instant Swap uses the available account balance; Block Swap pays BTC directly from the wallet, with no deposit first. BTC withdrawal uses mutual signing, and AIBRC withdrawal and Block Swap use co-signing, all through the same Atom Unit.
@@ -14,7 +14,7 @@ AiBTC brings a shared asset standard and a unified account model to Bitcoin, con
 
 Agents recognize Bitcoin-native AIBRC assets through addresses and balances, without identifying individual asset-carrying UTXOs. Applications can reuse asset lookup, balance queries, allocation logic and transaction-building tools around the same standard.
 
-1 address: an AIBRC address-account foundation connects same-root BRC-20 and Runes branches, EVM rule references and external contract associations. Each asset uses the state, rules and integrations of its corresponding protocol or contract.
+1 address: an AIBRC address-account foundation connects same-root BRC-20 and Runes branches, Smart Covenant rule references and external contract associations. Each asset uses the state, rules and integrations of its corresponding protocol or contract.
 
 1 fair launch: a shared root deployment establishes provenance and connects the root asset, same-root branches, bonding-curve trading and graduation liquidity.
 

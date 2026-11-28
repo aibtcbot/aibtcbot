@@ -20,7 +20,7 @@ One launch · AIBRC root deployment
     ├─ AIBRC → root asset & unified account layer
     ├─ BRC-20 → same-root inscription ecosystem
     ├─ Runes → same-root runes ecosystem
-    └─ EVM → covenant rules & external app links
+    └─ Smart Covenant → covenant rules & external app links
     │
     ▼
 Creator first buy · optional, manual
