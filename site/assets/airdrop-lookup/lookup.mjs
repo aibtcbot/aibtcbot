@@ -77,10 +77,7 @@ export function createLookup(loadShard) {
   return async value => {
     const address = normalizeAddress(value);
     if (!address) return { state: 'empty' };
-    const isMainnet = validSegwitAddress(address) || await validBase58Address(address);
-    // The ORDI snapshot includes an OP_RETURN script as an exact entry.
-    // Look up script-shaped entries against the published lists as supplied.
-    if (!isMainnet && !/^6a(?:[0-9a-f]{2}){1,44}$/.test(address)) return { state: 'invalid' };
+    if (!validSegwitAddress(address) && !await validBase58Address(address)) return { state: 'invalid' };
 
     const digest = await crypto.subtle.digest('SHA-256', utf8.encode(address));
     const prefix = new Uint8Array(digest, 0, 1)[0].toString(16).padStart(2, '0');
@@ -88,6 +85,6 @@ export function createLookup(loadShard) {
     const onOrdi = ordi.has(address);
     const onDog = dog.has(address);
     if (onOrdi || onDog) return { state: 'found', ordi: onOrdi, dog: onDog };
-    return { state: isMainnet ? 'not-found' : 'invalid' };
+    return { state: 'not-found' };
   };
 }

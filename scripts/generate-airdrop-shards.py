@@ -7,14 +7,14 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parents[1] / "site" / "assets" / "airdrop-lookup"
 SNAPSHOTS = {
     "ordi": (
-        "ORDI-holders-height-977366-28940.csv",
-        "b9ed80c3424c06f62234912b6cfee2bc92df97f9c50250d2aee2df9c1f11c14e",
-        28_940,
+        "ORDI-holders-height-977366-17487.csv",
+        "0d3283a2cca285d3f8a502a9c48457a38d39a177f51337ad525cdb338b50f663",
+        17_487,
     ),
     "dog": (
-        "DOG-holders-height-977366-977370-82114.csv",
-        "1fe18af06381cd655eec22dcac966f1119f9dedcc4c3590b54be6d967a9e1c7a",
-        82_114,
+        "DOG-holders-height-977366-977370-80538.csv",
+        "09e37367fcd4e22225c05e2eb510875b4d82ab30c6ae7ca27ffec0e5da0bd127",
+        80_538,
     ),
 }
 

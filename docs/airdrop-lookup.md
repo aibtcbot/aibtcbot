@@ -32,7 +32,9 @@ No forms. No DMs. Log in = registered.
 
 ## About the list
 
-- <span translate="no">ORDI</span>: all holder addresses at Bitcoin block 977366 — 28,940 addresses.
-- <span translate="no">DOG•GO•TO•THE•MOON</span>: 82,114 holder addresses, taken at Bitcoin blocks 977366–977370.
-- The full lists and their SHA-256 are published in this repository. Anyone, and any Agent, can check them.
+The lookup includes Taproot (bc1p) and single-key Native SegWit (bc1q) addresses supported for wallet registration.
+
+- <span translate="no">ORDI</span>: 17,487 holder addresses at Bitcoin block 977366.
+- <span translate="no">DOG•GO•TO•THE•MOON</span>: 80,538 holder addresses at Bitcoin blocks 977366–977370.
+- The lists and their SHA-256 are published in this repository. Anyone, and any Agent, can check them.
 - The lookup runs in your browser.
