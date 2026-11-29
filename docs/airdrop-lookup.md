@@ -13,6 +13,21 @@ The <span translate="no">AIBRC</span> protocol supports two address types: <span
 
 <span translate="no">Xverse</span> and <span translate="no">Phantom</span> sign in with the payment address. If your tokens or NFTs are on an <span translate="no">Ordinals</span> address (bc1p…), sign in with a wallet that can use that address, such as <span translate="no">UniSat</span> or <span translate="no">OKX Wallet</span>.
 
+## 150 million AIBTC in airdrop rewards
+
+Use the same listed address for all three activities. An address that appears on multiple lists counts once.
+
+| Activity | Reward per action | Limit per address | Maximum reward |
+| --- | ---: | ---: | ---: |
+| Sign in to register | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| Successfully launch a token | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| Buy with Block Swap | 1,000 AIBTC | ×20 | 20,000 AIBTC |
+| **Total per address** | | | **22,000 AIBTC** |
+
+Each qualifying Block Swap buy must be at least **0.0001 BTC** and confirmed on Bitcoin. Each trade counts once.
+
+**First come, first served.** Rewards are issued in the order qualifying activities are completed, until the 150,000,000 AIBTC pool is exhausted.
+
 ## Look up your address
 
 <form id="airdrop-lookup">

@@ -13,6 +13,21 @@
 
 <span translate="no">Xverse</span> 和 <span translate="no">Phantom</span> 使用支付地址登录。如果你的代币或 NFT 在 <span translate="no">Ordinals</span> 地址（bc1p…）上，请使用能以该地址登录的钱包，例如 <span translate="no">UniSat</span> 或 <span translate="no">OKX Wallet</span>。
 
+## 1.5 亿 AIBTC 空投奖励
+
+三项活动均使用同一个名单地址。一个地址命中多份名单，仍按一个地址计奖。
+
+| 完成什么 | 每次奖励 | 每地址最多计入 | 最高奖励 |
+| --- | ---: | ---: | ---: |
+| 登录登记 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| 成功发射代币 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| Block Swap 买入 | 1,000 AIBTC | ×20 | 20,000 AIBTC |
+| **每地址合计** | | | **22,000 AIBTC** |
+
+每笔 Block Swap 买入至少 **0.0001 BTC**，在比特币链上确认后计入。每笔交易只计一次。
+
+**先到先得。** 奖励按合格动作完成的顺序发放，1.5 亿 AIBTC 发完即止。
+
 ## 查询你的地址
 
 <form id="airdrop-lookup">
