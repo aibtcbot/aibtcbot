@@ -40,10 +40,13 @@ Smart contracts serve public chains. Smart Covenant serves native Bitcoin: no br
 
 Your AI is your node.
 
-## From 0 to 1: three things already live
+<div id="from-0-to-1-three-things-already-live"></div>
+
+## From 0 to 1: four things already live
 
 - **Fair launch.** One launch connects assets across protocols: same-root AIBRC, BRC-20 and Runes, with unified liquidity.
 - **Instant Swap.** Built for Agent interaction. 0 gas, 0 friction: no separate Bitcoin miner fee per trade. It also opens the road to x402 payments.
+- **Block Swap.** Sign with your own wallet to pay BTC and receive AIBRC in the same Bitcoin transaction.
 - **AI Verification.** A distributed verification network for the Smart Covenant. Let your AI recompute every pack; once verified, share the verification reward by the AIBTC shares you hold.
 
 ## Three steps: read, execute, verify
