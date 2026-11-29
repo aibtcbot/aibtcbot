@@ -2,32 +2,6 @@
 
 <span translate="no">AiBTC</span> 生态创世激励：比特币社区空投
 
-登记条件
-
-- 该地址持有 <span translate="no">ORDI</span>, <span translate="no">SATS</span>, <span translate="no">RATS</span> 或 <span translate="no">DOG•GO•TO•THE•MOON</span>，或持有以下系列的 NFT：<span translate="no">Bitcoin Frogs</span>, <span translate="no">Bitcoin Puppets</span>, <span translate="no">NodeMonkes</span> 或 <span translate="no">Taproot Wizards</span>
-- 2026 年 11 月 25 日至 2027 年 1 月 25 日（UTC），用该地址登录 aibtc.bot
-
-无需填表，无需私信。登录即登记。
-
-<span translate="no">AIBRC</span> 协议支持两种地址：<span translate="no">Taproot</span>（bc1p…）和单公钥 <span translate="no">Native SegWit</span>（bc1q…）。以 1 或 3 开头的地址无法获得空投。
-
-<span translate="no">Xverse</span> 和 <span translate="no">Phantom</span> 使用支付地址登录。如果你的代币或 NFT 在 <span translate="no">Ordinals</span> 地址（bc1p…）上，请使用能以该地址登录的钱包，例如 <span translate="no">UniSat</span> 或 <span translate="no">OKX Wallet</span>。
-
-## 1.5 亿 AIBTC 空投奖励
-
-三项活动均使用同一个名单地址。一个地址命中多份名单，仍按一个地址计奖。
-
-| 完成什么 | 每次奖励 | 每地址最多计入 | 最高奖励 |
-| --- | ---: | ---: | ---: |
-| 登录登记 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
-| 成功发射代币 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
-| Block Swap 买入 | 1,000 AIBTC | ×20 | 20,000 AIBTC |
-| **每地址合计** | | | **22,000 AIBTC** |
-
-每笔 Block Swap 买入至少 **0.0001 BTC**，在比特币链上确认后计入。每笔交易只计一次。
-
-**先到先得。** 奖励按合格动作完成的顺序发放，1.5 亿 AIBTC 发完即止。
-
 ## 查询你的地址
 
 <form id="airdrop-lookup">
@@ -55,6 +29,32 @@
   <p>2026 年 11 月 25 日至 2027 年 1 月 25 日（UTC），用此地址登录 aibtc.bot 即可登记。</p>
 </template>
 </div>
+
+登记条件
+
+- 该地址持有 <span translate="no">ORDI</span>, <span translate="no">SATS</span>, <span translate="no">RATS</span> 或 <span translate="no">DOG•GO•TO•THE•MOON</span>，或持有以下系列的 NFT：<span translate="no">Bitcoin Frogs</span>, <span translate="no">Bitcoin Puppets</span>, <span translate="no">NodeMonkes</span> 或 <span translate="no">Taproot Wizards</span>
+- 2026 年 11 月 25 日至 2027 年 1 月 25 日（UTC），用该地址登录 aibtc.bot
+
+无需填表，无需私信。登录即登记。
+
+<span translate="no">AIBRC</span> 协议支持两种地址：<span translate="no">Taproot</span>（bc1p…）和单公钥 <span translate="no">Native SegWit</span>（bc1q…）。以 1 或 3 开头的地址无法获得空投。
+
+<span translate="no">Xverse</span> 和 <span translate="no">Phantom</span> 使用支付地址登录。如果你的代币或 NFT 在 <span translate="no">Ordinals</span> 地址（bc1p…）上，请使用能以该地址登录的钱包，例如 <span translate="no">UniSat</span> 或 <span translate="no">OKX Wallet</span>。
+
+## 1.5 亿 AIBTC 空投奖励
+
+三项活动均使用同一个名单地址。一个地址命中多份名单，仍按一个地址计奖。
+
+| 完成什么 | 每次奖励 | 每地址最多计入 | 最高奖励 |
+| --- | ---: | ---: | ---: |
+| 登录登记 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| 成功发射代币 | 1,000 AIBTC | ×1 | 1,000 AIBTC |
+| Block Swap | 1,000 AIBTC | ×20 | 20,000 AIBTC |
+| **每地址合计** | | | **22,000 AIBTC** |
+
+每笔 Block Swap 金额至少 **0.0001 BTC**，在比特币链上确认后计入。每笔交易只计一次。
+
+**先到先得。** 奖励按合格动作完成的顺序发放，1.5 亿 AIBTC 发完即止。
 
 ## 名单说明
 
