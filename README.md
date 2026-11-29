@@ -2,14 +2,16 @@
 
 From @, AI understands BTC and executes Smart Covenants, while people + Agents verify independently.
 
+Official site: [aibtc.bot](https://aibtc.bot)
+
 AIBRC mainnet activation height: Bitcoin block 976720.
 
 Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc)
 
 ## AiBTC & AIBRC
 
-- **AiBTC**: a Hybrid DEX built on Bitcoin and the first application of Smart Covenant programmability: one launch connects assets across multiple protocols, and unified liquidity builds the ecosystem's finance and application layer.
-- **AIBRC protocol**: a unified asset and account standard for the Bitcoin ecosystem.
+- **AiBTC**: a Hybrid DEX built on Bitcoin and the first application of Smart Covenant. No bridge, no sidechain: one launch connects same-root assets across protocols, with unified liquidity and one interaction layer on Bitcoin mainnet.
+- **AIBRC protocol**: the unified asset and account standard for the Bitcoin ecosystem. Balances are kept at the address level, so BRC-20, Runes and other protocol assets share one base, and people and AI Agents read, track and verify assets under the same public rules.
     - Assets live at Bitcoin addresses, and the address is a unified account.
     - Protocols keep their native rules, while wallets, apps and Agents share one interaction language.
     - AiBTC is one of the apps built on AIBRC.
@@ -22,6 +24,21 @@ Just as ERC defines asset standards and EVM provides the execution environment, 
 | --- | --- |
 | **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · Covenant Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
 | **EVM execution environment**<br>Smart-contract logic execution | **Smart Covenant + deterministic state machine (FSM)**<br>R1 parameters are fixed per asset and anchored on Bitcoin; AIBTC CORE executes on a deterministic state machine; people and their AI verify, and anyone can recompute with the R1 reference code (reference/r1). |
+
+## Smart contracts and Smart Covenant
+
+Smart contracts serve public chains. Smart Covenant serves native Bitcoin: no bridge, no sidechain, L1 BTC.
+
+| | Smart contracts | Smart Covenant |
+| --- | --- | --- |
+| **Serves** | Public chains | Bitcoin native (L1 BTC): no bridge, no sidechain |
+| **Rules** | Code deployed on one chain | Parameters and formulas, fixed at creation, anchored to Bitcoin |
+| **Execution** | Turing-complete; every node reruns every step and charges gas | A deterministic state machine that only follows the public formulas; instant, 0 gas |
+| **Verification** | Network consensus | Anyone and any AI can recompute |
+| **Weakness** | The freer the program, the more backdoors and bugs | Early on, few verifiers and a small consensus group: you trust the execution and verification network |
+| **For AI** | Challenged by AI every day | Any user + AI can build a BTC Smart Covenant network: execute and verify |
+
+Your AI is your node.
 
 ## From 0 to 1: three things already live
 
