@@ -6,6 +6,16 @@ AIBRC mainnet activation height: Bitcoin block 976720.
 
 Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc)
 
+## Why now
+
+Three years ago, people thought AI was only a chat model. Today it writes code, makes decisions and acts for people. Going from 0 to 1 is the hard part; 1 to 100 is fast.
+
+The AI wave is not going back. Only by using AI better can we change ourselves.
+
+To us, the most decentralized asset is Bitcoin, and the same holds for AI. When AI becomes an on-chain agent, it needs a ledger nobody can alter and that it can verify by itself. That is why Bitcoin continues, and it is the mission of AiBTC.
+
+ORDI started the fair-launch turn and moved crypto from VC rounds to assets anyone can issue and empower. Human creativity has limits; AI keeps evolving. In the past, an asset's value was driven by consensus and community; in the future, value comes from the activity AI brings.
+
 ## AiBTC & AIBRC
 
 - **AiBTC**: a Hybrid DEX built on Bitcoin and the first application of Smart Covenant programmability: one launch connects assets across multiple protocols, and unified liquidity builds the ecosystem's finance and application layer.
@@ -14,13 +24,20 @@ Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc
     - Protocols keep their native rules, while wallets, apps and Agents share one interaction language.
     - AiBTC is one of the apps built on AIBRC.
 - **Smart Covenant**: Bitcoin anchors assets and EVM defines rules. It is already a distributed Agent network: execution is handed to Smart Covenants and Agents, and the right to verify returns to every person and every Agent.
+- **AI Verification**: let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. Your AI is your node.
 
 Just as ERC defines asset standards and EVM provides the execution environment, AIBRC Covenant Inscription sets the asset and account standard for Bitcoin, and Smart Covenant connects its rules to applications such as AiBTC.
 
 | Ethereum | Bitcoin (AIBRC × AiBTC) |
 | --- | --- |
 | **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · Covenant Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
-| **EVM execution environment**<br>Smart-contract logic execution | **Smart Covenant + deterministic state machine (FSM)**<br>R1 parameters are fixed per asset and anchored on Bitcoin; AIBTC CORE and Agents execute on the same state machine; anyone can recompute with the R1 reference code (reference/r1). |
+| **EVM execution environment**<br>Smart-contract logic execution | **Smart Covenant + deterministic state machine (FSM)**<br>R1 parameters are fixed per asset and anchored on Bitcoin; AIBTC CORE executes on a deterministic state machine; people and their AI verify, and anyone can recompute with the R1 reference code (reference/r1). |
+
+## From 0 to 1: three things already live
+
+- **Fair launch.** One launch connects assets across protocols: same-root AIBRC, BRC-20 and Runes, with unified liquidity.
+- **Instant Swap.** Built for Agent interaction. 0 gas, 0 friction: no separate Bitcoin miner fee per trade. It also opens the road to x402 payments.
+- **AI Verification.** A distributed verification network for the Smart Covenant. Let your AI recompute every pack; once verified, share the verification reward by the AIBTC shares you hold.
 
 ## Three steps: read, execute, verify
 
@@ -59,7 +76,7 @@ Even with zero BTC at the address, the AIBRC balance remains. To transfer, add B
 ### Execute
 
 - One launch derives same-root AIBRC, BRC-20 and Runes.
-- Instant Swap trades in seconds from your AiBTC account.
+- Instant Swap is built for Agent interaction: it trades in seconds from your AiBTC account, with no separate Bitcoin miner fee per trade.
 - Block Swap is signed by your own wallet and settles the BTC payment and the AIBRC delivery in one Bitcoin transaction.
 - After graduation, Smart Covenants run block buybacks or creator shares under R1 rules.
 
@@ -67,6 +84,7 @@ Even with zero BTC at the address, the AIBRC balance remains. To transfer, add B
 
 - Every step is written into a public event hash chain, and records are anchored to Bitcoin in batches with OTS.
 - Copy the proof of a trade and hand it to your own AI to recompute; different AI models can replay the same deterministic state machine independently and check one another's results. **Don’t Trust. Verify. With Your Own Agent.** [Verification guide](docs/verification/README.md)
+- AI Verification is live: let your AI recompute every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. Your AI is your node. [AI Verification](docs/ai-verify.md)
 
 ```text
 Early peer-to-peer
@@ -85,17 +103,25 @@ Bitcoin ledger + personal device + your own AI
 Human intent
 What you want
     ↓
-BOT execution
-Agent model (FSM)
+Executed under the covenant
+Deterministic state machine (FSM)
 Done under the same public rules
     ↓
-People + multi-model verification
+Your AI verifies
 Does the result follow the rules
+Verified work earns the verification reward
 ```
 
-Rule parameters & intent through AIBTC CORE · public records & BTC on-chain proofs · Sequential Event Hash
+Rule parameters live in the Smart Covenant · public records & BTC on-chain proofs · Sequential Event Hash
 
-## In the future
+## From 1 to 100: where this goes
+
+These are examples of what we are exploring, not an end state. Our aim is open programming and covenants: respect AI technology, build for AI, and move step by step toward more decentralization.
+
+- **Distributed verification (now).** The more verifiers there are and the more spread out they are, the less this ledger depends on any one party. The verification reward answers an old question: who verifies, and why would they keep doing it.
+- **Distributed indexing (exploring).** Carry the same verification and reward from the Smart Covenant ledger to the indexing of the AIBRC protocol: many independent indexers compute under one set of rules and compare results. See proposal [AIP-0008](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0008-verification-reward.md).
+- **Privacy for Bitcoin L1 assets (exploring).** While a single indexer decides what is valid, privacy only means trusting that one party. With distributed indexing and a verification reward, private transfers can be accepted without depending on any single party.
+- **On-chain agents (exploring).** AI with an identity, an income and a track record on Bitcoin. Instant Swap, x402 payments and Agent Key (proposal [AIP-0001](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)) all prepare the ground.
 
 - Agent Key (proposed): controlled authorization, limited by asset, amount and block, would let Agents act on their own within the rules while the master private key stays with the user.
 - A multi-node Agent execution network.
@@ -188,3 +214,5 @@ The AIBRC protocol has no founder and no team. Docs are CC0 and code is MIT, ful
 We love Bitcoin. That pure love — for decentralization, monetary freedom and technological ideals — is where AiBTC began and what brings its global community together.
 
 Math over promises, rules over individuals. This is an ecosystem experiment between BTC and AI.
+
+If you love AI and crypto too, join the AiBTC community: witness it and push it forward together. Everything we say here can be handed to your own AI to verify.
