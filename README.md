@@ -6,16 +6,6 @@ AIBRC mainnet activation height: Bitcoin block 976720.
 
 Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc)
 
-## Why now
-
-Three years ago, people thought AI was only a chat model. Today it writes code, makes decisions and acts for people. Going from 0 to 1 is the hard part; 1 to 100 is fast.
-
-The AI wave is not going back. Only by using AI better can we change ourselves.
-
-To us, the most decentralized asset is Bitcoin, and the same holds for AI. When AI becomes an on-chain agent, it needs a ledger nobody can alter and that it can verify by itself. That is why Bitcoin continues, and it is the mission of AiBTC.
-
-ORDI started the fair-launch turn and moved crypto from VC rounds to assets anyone can issue and empower. Human creativity has limits; AI keeps evolving. In the past, an asset's value was driven by consensus and community; in the future, value comes from the activity AI brings.
-
 ## AiBTC & AIBRC
 
 - **AiBTC**: a Hybrid DEX built on Bitcoin and the first application of Smart Covenant programmability: one launch connects assets across multiple protocols, and unified liquidity builds the ecosystem's finance and application layer.
@@ -142,6 +132,16 @@ These are examples of what we are exploring, not an end state. Our aim is open p
 | [Product FAQ](FAQ.md) · [Wallet signatures](docs/wallet-signatures.md) · [Code examples](docs/code-examples.md) · [Reference proof script](docs/reference-proof.md) | Product answers for people and Agents; signing messages, permission scopes and PSBT excerpts; selected integration examples; Python reference and downloads |
 | [Audit & Open Source](docs/audit-and-open-source.md) | R1 audit report, verification method and public endpoints |
 | [AI Verification](docs/ai-verify.md) | Let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. |
+
+## Why now
+
+Three years ago, people thought AI was only a chat model. Today it writes code, makes decisions and acts for people. Going from 0 to 1 is the hard part; 1 to 100 is fast.
+
+The AI wave is not going back. Only by using AI better can we change ourselves.
+
+To us, the most decentralized asset is Bitcoin, and the same holds for AI. When AI becomes an on-chain agent, it needs a ledger nobody can alter and that it can verify by itself. That is why Bitcoin continues, and it is the mission of AiBTC.
+
+ORDI started the fair-launch turn and moved crypto from VC rounds to assets anyone can issue and empower. Human creativity has limits; AI keeps evolving. In the past, an asset's value was driven by consensus and community; in the future, value comes from the activity AI brings.
 
 ## Why we build
 
