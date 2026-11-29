@@ -16,7 +16,7 @@ Verification rewards go to those who actually verify and leave a public record. 
 |---|---|
 | `aibtc-verify-pool@P1.txt` | The schedule itself, frozen. |
 | `aibtc-verify-pool@P1.notes.zh.md` | Chinese notes: why, each clause, an example. Notes can be revised; the schedule file prevails. |
-| `aibtc-verify-pool@P1.txt.ots` | Bitcoin time proof of the schedule file (added once made). |
+| `aibtc-verify-pool@P1.txt.ots` | Bitcoin time proof of the schedule file: block 977,995, 2026-11-28 23:03:23 UTC. |
 
 ## Fingerprint
 
