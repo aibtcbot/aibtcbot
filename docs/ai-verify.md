@@ -114,6 +114,25 @@ AiBTC is neither the payer nor the referee.
 - **Execution**: AIBTC CORE executes only the rule core. Every settlement is a public record that cites the rule fingerprint, and any person or AI can recompute it.
 - **Custody**: held by Atom Unit, like every user's balance. To move a credited reward to your own wallet, use AIBRC withdrawal: your wallet signs, delivery is on chain.
 
+### Reward pool funding tiers
+
+P1 sets how much AIBTC the ecosystem address adds to the reward pool as verification participation grows. V1 sets how each pack releases 1/10,000 of the available pool balance and distributes it by shares.
+
+From the public settlement records, take the qualified-account count for each pack closed in the last seven complete UTC days. Sort the counts and take the middle value (the smaller of the two middle values when there are an even number). This is N. A pack with zero qualified accounts counts as zero. If no packs closed, N is zero.
+
+| N | Cumulative AIBTC added under P1 |
+| --- | ---: |
+| Below 10 | 0 |
+| 10 or more | 10,000,000 |
+| 30 or more | 30,000,000 |
+| 100 or more | 60,000,000 |
+| 300 or more | 100,000,000 |
+| 1,000 or more | 150,000,000 |
+
+The ecosystem address transfers the difference to the next eligible tier in a public Bitcoin transaction, at most one tier in any seven days. For example, if P1 has already added 10 million and N reaches 30, the next transfer is 20 million. The table counts P1 transfers only. A drop in N leaves the funded tier unchanged. If splitting one holder's balance across addresses raised N, the ecosystem address may pause the transfer and publish the reason.
+
+Beyond 150 million AIBTC, holders decide further increases by proposal and vote, funded by Swap trading revenue. [Frozen P1 rule](https://github.com/aibtcbot/aibtcbot/blob/d4cf6627eec359d68cff85eef7cb0fd32cda1891/rules/aibtc-verify-pool%40P1/aibtc-verify-pool%40P1.txt) · [Rule notes and Bitcoin timestamp proof](https://github.com/aibtcbot/aibtcbot/tree/d4cf6627eec359d68cff85eef7cb0fd32cda1891/rules/aibtc-verify-pool%40P1).
+
 ## 7. How it is split and credited {#ai-verify-s7}
 
 - Each pack releases 1/10,000 of the reward pool's available balance.

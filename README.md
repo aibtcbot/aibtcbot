@@ -151,7 +151,7 @@ These are examples of what we are exploring, not an end state. Our aim is open p
 | [Build tools](docs/build-tools.md) · [Support](docs/support.md) | Public API, MCP, npm and integration examples; wallet troubleshooting, deposits, withdrawals and official contacts |
 | [Product FAQ](FAQ.md) · [Wallet signatures](docs/wallet-signatures.md) · [Code examples](docs/code-examples.md) · [Reference proof script](docs/reference-proof.md) | Product answers for people and Agents; signing messages, permission scopes and PSBT excerpts; selected integration examples; Python reference and downloads |
 | [Audit & Open Source](docs/audit-and-open-source.md) | R1 audit report, verification method and public endpoints |
-| [AI Verification](docs/ai-verify.md) | Let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. |
+| [AI Verification](docs/ai-verify.md) | Let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. [Reward pool funding tiers](docs/ai-verify.md#reward-pool-funding-tiers). |
 
 ## Why now
 
