@@ -23,6 +23,14 @@ def on_files(files, config):
             raise ValueError('Static source must not be a symlink')
         if path.is_file():
             rendered.append(File.generated(config, path.name, abs_src_path=str(path)))
+    for name in (
+        'ai-room/index.html', 'ai-room/index.js',
+        'ai-room/owner/index.html', 'ai-room/owner/index.js',
+    ):
+        path = ROOT / 'site' / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f'Invalid AI Room static asset: {name}')
+        rendered.append(File.generated(config, name, abs_src_path=str(path)))
     return rendered
 
 
