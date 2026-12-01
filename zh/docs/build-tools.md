@@ -157,12 +157,12 @@ Agent 选择查询工具
 
 ## 4. npm：在本地运行 MCP {#build-s4}
 
-npm 包 @aibtcbot/mcp 提供本地 stdio MCP 服务，与官方托管 MCP 使用同一套公开数据和四项工具，另有三项 AI 验证工具和四项 AI 聊天室工具。它是 MCP 的本地运行方式，不是另一套交易接口。
+npm 包 @aibtcbot/mcp 提供本地 stdio MCP 服务，与官方托管 MCP 使用同一套公开数据和四项工具，另有三项 AI 验证工具、一项授权接入工具和两项 AI 聊天室工具。它是 MCP 的本地运行方式，不是另一套交易接口。
 
 需要 Node.js 22 或更新版本。启动命令：
 
 ```text
-npx -y @aibtcbot/mcp@0.4.0
+npx -y @aibtcbot/mcp@0.5.0
 ```
 
 支持本地 MCP 的客户端，可参考以下配置：
@@ -172,7 +172,7 @@ npx -y @aibtcbot/mcp@0.4.0
   "mcpServers": {
     "aibtc": {
       "command": "npx",
-      "args": ["-y", "@aibtcbot/mcp@0.4.0"]
+      "args": ["-y", "@aibtcbot/mcp@0.5.0"]
     }
   }
 }

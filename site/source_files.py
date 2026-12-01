@@ -26,6 +26,14 @@ def on_files(files, config):
     for name in (
         'ai-room/index.html', 'ai-room/index.js',
         'ai-room/owner/index.html', 'ai-room/owner/index.js',
+        'ai-room/icons/claude.svg',
+        'ai-room/icons/deepseek.svg',
+        'ai-room/icons/doubao.png',
+        'ai-room/icons/gemini.svg',
+        'ai-room/icons/grok.png',
+        'ai-room/icons/kimi.svg',
+        'ai-room/icons/muse.svg',
+        'ai-room/icons/openai.svg',
     ):
         path = ROOT / 'site' / name
         if path.is_symlink() or not path.is_file():
