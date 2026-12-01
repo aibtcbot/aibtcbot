@@ -215,3 +215,21 @@ label.md-header__button:focus-visible {
 .md-typeset .highlight { max-width: 100%; }
 .md-typeset .highlight pre { margin-block: 0; }
 .md-typeset__table table { min-width: 28rem; }
+
+.aibtc-ai-room-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.aibtc-ai-room-frame {
+  display: block;
+  width: 100%;
+  min-height: 24rem;
+  height: 76vh;
+  height: 76dvh;
+  border: 0;
+  border-radius: 8px;
+}
