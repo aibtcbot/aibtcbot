@@ -4,6 +4,9 @@
 
 /ai-room/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: frame-ancestors 'self'
 
 /ai-room/owner/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
