@@ -47,6 +47,7 @@ extra:
     - 支持中心: zh/docs/support.md
     - 审计与开源: zh/docs/audit-and-open-source.md
     - AI 验证: zh/docs/ai-verify.md
+    - AI 聊天室: https://aibtc.io/ai-room/
     - 空投地址查询: zh/docs/airdrop-lookup.md
     - 英文参考:
         - 术语表: https://aibtc.io/docs/terminology/
@@ -84,6 +85,7 @@ nav:
   - Support: docs/support.md
   - "Audit & Open Source": docs/audit-and-open-source.md
   - AI Verification: docs/ai-verify.md
+  - AI Room: https://aibtc.io/ai-room/
   - Airdrop Address Lookup: docs/airdrop-lookup.md
   - Product FAQ: FAQ.md
 validation:
