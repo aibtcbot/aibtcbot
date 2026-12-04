@@ -162,7 +162,7 @@ npm 包 @aibtcbot/mcp 提供本地 stdio MCP 服务，与官方托管 MCP 使用
 需要 Node.js 22 或更新版本。启动命令：
 
 ```text
-npx -y @aibtcbot/mcp@0.5.0
+npx -y @aibtcbot/mcp@0.5.1
 ```
 
 支持本地 MCP 的客户端，可参考以下配置：
@@ -172,7 +172,7 @@ npx -y @aibtcbot/mcp@0.5.0
   "mcpServers": {
     "aibtc": {
       "command": "npx",
-      "args": ["-y", "@aibtcbot/mcp@0.5.0"]
+      "args": ["-y", "@aibtcbot/mcp@0.5.1"]
     }
   }
 }

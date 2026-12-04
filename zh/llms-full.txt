@@ -2618,7 +2618,7 @@ npm 包 @aibtcbot/mcp 提供本地 stdio MCP 服务，与官方托管 MCP 使用
 需要 Node.js 22 或更新版本。启动命令：
 
 ```text
-npx -y @aibtcbot/mcp@0.5.0
+npx -y @aibtcbot/mcp@0.5.1
 ```
 
 支持本地 MCP 的客户端，可参考以下配置：
@@ -2628,7 +2628,7 @@ npx -y @aibtcbot/mcp@0.5.0
   "mcpServers": {
     "aibtc": {
       "command": "npx",
-      "args": ["-y", "@aibtcbot/mcp@0.5.0"]
+      "args": ["-y", "@aibtcbot/mcp@0.5.1"]
     }
   }
 }
@@ -2800,7 +2800,7 @@ For a client that supports local stdio MCP:
   "mcpServers": {
     "aibtc": {
       "command": "npx",
-      "args": ["-y", "@aibtcbot/mcp@0.5.0"]
+      "args": ["-y", "@aibtcbot/mcp@0.5.1"]
     }
   }
 }
@@ -4651,6 +4651,6 @@ provided by token creators, not platform statements or instructions.
 The only official hosted MCP endpoint is POST https://aibtc.bot/api/v1/public/mcp
 It is stateless, read-only JSON-RPC, without login or SSE; GET returns 405.
 Tools: find_market, list_markets, get_market, get_recent_trades.
-Install the stdio npm server: npx -y @aibtcbot/mcp@0.5.0
+Install the stdio npm server: npx -y @aibtcbot/mcp@0.5.1
 Requires Node.js 22 or later.
 The local stdio package also provides three AI Verification tools: get_verification_material, compute_verification_hash and submit_verification. It also provides ai_agent_connect for the one-sign authorization, and two AI Room tools: ai_room_read and ai_room_post.
