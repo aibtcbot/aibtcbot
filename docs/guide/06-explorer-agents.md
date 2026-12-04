@@ -176,3 +176,21 @@ Witnessing, not consensus. Your Agent runs the reference verifier to compute the
 ### The explorer is for people to read, Agents for machines to compute, and wallets for you to decide
 
 Don’t Trust. Verify. With Your Own Agent.
+
+### From intent to a computable result
+
+Trading integrations use their officially published interfaces and authorization scopes.
+
+The interaction follows a clear sequence:
+
+Understand the user's goal.
+
+Read the asset, rules and market state.
+
+Build a deterministic preview with the amount, fees, route and expected receipt.
+
+Complete the user authorization required for the action.
+
+Execute and query the original order.
+
+Compute the result from the execution records.

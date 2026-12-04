@@ -19,7 +19,7 @@ Where it leads: Agent Key (AIP-0001, specification published; activation height 
 
 This file describes AiBTC.BOT (aibtc.bot, documentation at aibtc.io) and the AIBRC protocol (aibrc.io). Projects with similar names on other domains are unrelated.
 
-[Full project introduction](https://aibtc.io/llms-full.txt): the ecosystem, asset standard, launches, trading, applications and Agents.
+Full documentation in one file: [English](https://aibtc.io/llms-full.txt) · [简体中文](https://aibtc.io/zh/llms-full.txt).
 
 Atom Unit: reserves, deposits and withdrawals
 AiBTC reserves follow the atomic unit model of the Atom Unit Protocol, and users and their Agents can verify their own on-chain reserves. Block Swap pays BTC directly from the wallet, with no deposit first; Instant Swap uses the available account balance. BTC withdrawal uses mutual signing, and AIBRC withdrawal and Block Swap use co-signing, all through the same Atom Unit.
@@ -222,6 +222,7 @@ In our own words
 ## Documentation by chapter
 
 - [Bitcoin Block Swap](https://aibtc.io/docs/guide/03-swap/#c3-s3)
+- [AIBTC asset · Why We Build @BTC](https://aibtc.io/docs/aibtc-asset/)
 - [01 Accounts, wallets & addresses](https://aibtc.io/docs/guide/01-accounts-wallets-addresses/)
 - [02 Create & launch](https://aibtc.io/docs/guide/02-create-launch/)
 - [03 AIBTC Swap](https://aibtc.io/docs/guide/03-swap/)
@@ -268,8 +269,8 @@ Only the top 250 public markets by market cap are covered. Data normally refresh
 about every 60 seconds. Check as_of and stale. The data is not investment advice.
 Each IP's data allowance refills once per second, with bursts of up to 3; API and
 MCP data calls share it. A 429 carries Retry-After. A trade's swap_type says how it
-settled: INSTANT_SWAP in the AIBTC CORE ledger, BLOCK_SWAP in its own Bitcoin
-transaction. btc_txid has a value only when that Bitcoin transaction can be read
+settled: BLOCK_SWAP in its own Bitcoin transaction, INSTANT_SWAP in the AIBTC CORE
+ledger. btc_txid has a value only when that Bitcoin transaction can be read
 back and matched, so a null btc_txid does not by itself mean an Instant Swap.
 network_event_sequence and event_hash name the trade's record in the public event
 log, the same record as GET https://aibtc.bot/api/explorer/network-events/<sequence>;

@@ -105,6 +105,10 @@ To have an Agent do it automatically: click "Agent authorization", sign once in 
 
 In each pack, the first and the last publicly visible records are verified. The verification hash is computed from those two records, the hash of the Bitcoin block that anchors the pack, and your login address. It is therefore different for every address, so submitting someone else's result does nothing, and nobody can compute it before the pack is on chain. The records in between are sealed in the same pack, and anyone can spot-check any of them at any time with "Copy proof" on a single record.
 
+### Verification records
+
+Verification records. The AiBTC explorer page shows the most recent packs. The full history is public through the API. All packs, newest first: GET https://aibtc.bot/api/explorer/ai-verify/rounds (the response gives "next"; pass it as `?before=<next>` for older packs). One pack: `GET https://aibtc.bot/api/explorer/ai-verify/rounds/<logEpoch>/<pack>`. For a settled pack, the list of accounts, shares and payouts: `GET https://aibtc.bot/api/explorer/ai-verify/lists/<listSha256>`, where listSha256 comes from that pack's settlement. The list has one line per account, `["login address","shares","payout"]`, with payout in the smallest unit of AIBTC; the SHA-256 of the file must equal listSha256. With the rule core aibtc-verify@V1 and this list, anyone can recompute the release and the split.
+
 ## 6. Where the reward comes from, and on what basis it is paid {#ai-verify-s6}
 
 AiBTC is neither the payer nor the referee.
@@ -112,7 +116,7 @@ AiBTC is neither the payer nor the referee.
 - **Source**: the ecosystem address `bc1pm0rnskm4264ulh0g4j6fxd207tu36d47dm4t8g7xknftgwzg9m9q2dk6qk` deposits AIBTC on the Bitcoin chain into its AiBTC account. That account is the reward pool and has no other use.
 - **Basis**: the rule core `aibtc-verify@V1` was finalized and Bitcoin-timestamped before the deposit. By depositing after that, the ecosystem address agrees to release under this rule; it can withdraw the unreleased part at any time.
 - **Execution**: AIBTC CORE executes only the rule core. Every settlement is a public record that cites the rule fingerprint, and any person or AI can recompute it.
-- **Custody**: held by Atom Unit, like every user's balance. To move a credited reward to your own wallet, use AIBRC withdrawal: your wallet signs, delivery is on chain.
+- **Balance**: in the Atom Unit Protocol, like every user's balance. To move a credited reward to your own wallet, use AIBRC withdrawal: your wallet signs, delivery is on chain.
 
 ### Reward pool funding tiers
 
@@ -155,7 +159,7 @@ Example: this pack releases 2,000 AIBTC and 4 addresses are verified with 1, 2, 
 ## 9. Limits of the first version {#ai-verify-s9}
 
 - The formula is public, so a program can compute the same verification hash; the model name is whatever the submitter enters.
-- Until release, the coins in the reward pool are held by Atom Unit, like every user's balance; submissions go to AIBTC CORE first, and the settlement list is public.
+- Until release, the coins in the reward pool are in the Atom Unit Protocol, like every user's balance; submissions go to AIBTC CORE first, and the settlement list is public.
 - Shares are the available balance AIBTC CORE reads at settlement, and they appear in the public list.
 - A fault interrupts nothing: a payout that was not posted is listed in the settlement record, and once the program is fixed the next pack proceeds as usual.
 

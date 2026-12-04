@@ -82,32 +82,36 @@ Unified Ledger
 
 ---
 
-## 3. Dual-track Swap: Instant Swap and Block Swap {#c5-s5}
+### Calculation units
 
-CORE gives users two parallel trading routes for different preferences of speed and sovereignty.
+Amounts use each asset's smallest units. Fees and distributions follow explicit formulas.
+
+## 3. Dual-track Swap: Block Swap and Instant Swap {#c5-s5}
+
+CORE connects wallet-based settlement on Bitcoin L1 and 0-gas execution built for Agent interaction.
 
 ```text
-[ Track 1: Instant Swap ]
-  Platform account ──► AIBTC CORE matching in seconds ──► Platform account
-- Continuous quotes on the bonding curve / V2 AMM
-- Deterministic execution, credited in seconds
-- For high-frequency trading, swing trades and Agent strategies
-
-[ Track 2: Block Swap ]
+[ Track 1: Block Swap ]
   Bitcoin transaction ──► on-chain confirmation ──► CORE credits per the confirmed result
 - Started straight from your external wallet, signed locally
 - Follows Bitcoin's block cadence, with atomic on-chain delivery
 - For users who want every settlement step directly on L1
+
+[ Track 2: Instant Swap ]
+  Platform account ──► AIBTC CORE matching in seconds ──► Platform account
+- Continuous quotes on the bonding curve / V2 AMM
+- Deterministic execution, credited in seconds
+- For high-frequency trading, swing trades and Agent strategies
 ```
 
 ### Dual-track at a glance
 
-| Dimension | Instant Swap | Block Swap |
+| Dimension | Block Swap | Instant Swap |
 | --- | --- | --- |
-| **Speed** | Matching in seconds | 1–2 Bitcoin block confirmations |
-| **Where funds sit** | AiBTC unified account balance | Your local external wallet ⇄ on-chain delivery |
-| **Fees** | Platform base trading fee (no per-trade on-chain gas) | Platform base trading fee + Bitcoin network fee |
-| **Authorization** | Session trading authorization | Local wallet signature for each action |
+| **Speed** | 1–2 Bitcoin block confirmations | Matching in seconds |
+| **Where funds sit** | Your local external wallet ⇄ on-chain delivery | AiBTC unified account balance |
+| **Fees** | Platform base trading fee + Bitcoin network fee | Platform base trading fee (no per-trade on-chain gas) |
+| **Authorization** | Local wallet signature for each action | Session trading authorization |
 
 Both routes share one set of swap rules and one ledger; quote formulas, fee rates and R1 fee sharing are identical. The only difference is the on-chain rhythm of funds moving in and out.
 
@@ -160,13 +164,13 @@ Create a buyback task (task ID bound to height H: one run per block)
 Buy AIBRC on the V2 AMM pool at the live effective-reserve quote
          │
          ▼
-Bought AIBRC moves at once into the one-way system lock account
+Bought-back AIBRC leaves circulation for good
          │
          ▼
 BUYBACK_EXECUTED event written to the hash chain
 ```
 
-> **Note**: buybacks are hard-triggered by Bitcoin block height; bought-back assets go into a one-way system lock account, **which is not the same as burning total supply**.
+> **Note**: buyback and burn is hard-triggered by Bitcoin block height; bought-back assets leave circulation for good.
 
 ---
 

@@ -91,7 +91,7 @@ Smart Covenant layers rule binding, the calculation standard, business execution
 
 ```text
           Creator sets covenant parameters
-          Fee rate · creator earnings / buyback lock
+          Fee rate · creator earnings / buyback and burn
                        │
                        ▼
           Normalized R1 rule identity
@@ -284,12 +284,21 @@ Rule fee → buyback vault accrues BTC
 System buys back AIBRC
     │
     ▼
-Into a one-way system lock account (in only, never out)
+Bought-back AIBRC leaves circulation for good
 ```
 
-The current buyback balance threshold is 1,000 sats. The system checks conditions at block cadence and buys back when they're met; the bought AIBRC accumulates locked, and total supply stays unchanged.
+The current buyback balance threshold is 1,000 sats. The system checks conditions at block cadence and executes buyback and burn when they're met. Bought-back AIBRC leaves circulation for good.
 
-Public parameters and a deterministic process give a traceable link between trading activity, where funds go and asset locking.
+Public parameters and a deterministic process give a traceable link between trading activity, where funds go and buyback and burn.
+
+### How participants share one market
+
+Each participant has a connected role:
+- Creators establish assets and choose their rules.
+- Traders participate through Bitcoin Block Swap or Instant Swap.
+- Liquidity providers support market depth and share in the fee distribution.
+- R1 connects applicable extra fees to creator earnings or buyback and burn.
+- Developers and Agents build applications around market data, public rules and account capabilities.
 
 ## 7. Verification: giving results something to be checked against {#c4-s7}
 
@@ -335,7 +344,7 @@ Rules fixed at creation link market activity to creator earnings. Fee rates, cal
 
 Markets: trading connected to liquidity and covenant execution
 
-Base fees support LP earnings; extra rule fees go to creator distribution or buyback locks. Each fee has its own job, so participants understand how trading affects the whole market.
+Base fees support LP earnings; extra rule fees go to creator distribution or buyback and burn. Each fee has its own job, so participants understand how trading affects the whole market.
 
 Users: assets with a checkable rule identity
 

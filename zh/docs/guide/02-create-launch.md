@@ -31,8 +31,8 @@ AiBTC 以 AIBRC 作为共同的资产与账户基础，通过一次同源发射�
     │ 真实 BTC 储备达到 0.1 BTC
     ▼
 毕业 · V2 流动性池
-    ├─ 即时 Swap
     ├─ 区块 Swap
+    ├─ 即时 Swap
     ├─ Liquidity 提供流动性
     └─ Protocol Withdrawal 协议提取
 ```

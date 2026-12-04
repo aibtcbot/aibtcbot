@@ -2,7 +2,7 @@
 
 ### Wallet keys stay with you
 
-AiBTC: 1 Pool, 2 Swaps, both driven by AIBRC programmable Smart Covenant. Instant Swap for speed: executed at the application layer by AIBTC CORE. Block Swap for self-custody: settles on Bitcoin L1 via PSBT, delivering assets directly to your wallet without custody. AiBTC never holds your private keys. Both swaps share one liquidity pool.
+AiBTC: 1 Pool, 2 Swaps, both driven by AIBRC programmable Smart Covenant. Block Swap for self-custody: settles atomically on Bitcoin L1 via PSBT, delivering assets directly to your wallet without custody. Instant Swap for Agent interaction: 0-gas execution at the application layer by AIBTC CORE, with balances in the Atom Unit Protocol. AiBTC never holds your private keys. Both swaps share one liquidity pool.
 
 Sign in with a Bitcoin wallet, email or a social account. Once connected, you can check your assets, trade, and use Launch and Liquidity at any time.
 
@@ -108,3 +108,23 @@ From holdings to history, all in one place.
 After sign-in, AiBTC keeps your session with secure cookies. You can sign out, disconnect your wallet and manage trading authorization. After switching wallet account or network, re-confirm your identity as prompted.
 
 Easy sign-in, self-authorization: your wallet is your gateway to the Bitcoin ecosystem.
+
+### AIBRC protocol accounts and AiBTC accounts
+
+An AIBRC protocol account describes on-chain address-level asset state.
+
+An AiBTC account records a user's BTC and AIBRC balances, trading activity and liquidity positions.
+
+Users can enter the platform with a Bitcoin wallet, email or social account, and link a Bitcoin address for the corresponding on-chain operations.
+
+AiBTC connects account trading and external-wallet activity. The platform ledger and protocol index update their respective states through the matching workflows.
+
+### A shared asset model for Agents
+
+This account-oriented model offers several practical advantages:
+- Clear asset recognition: address, asset identity and balance form consistent data objects for Agents and applications.
+- Natural intent: users specify recipients, assets, amounts and conditions.
+- Composable transfers: the same allocation model supports individual transfers, multi-recipient distributions, airdrops and community payments.
+- Continuous balance management: partial transfers leave the remainder at the original address, and the asset balance remains when that address temporarily holds zero BTC.
+- Reusable tools: wallets, applications and Agents share asset identities and account rules for queries, calculations and transaction construction.
+- Programmable inputs: assets, amounts and public rules become inputs to trading, distribution and Smart Covenant calculations.

@@ -31,8 +31,8 @@ Public bonding-curve trading
     │ Real BTC reserve reaches 0.1 BTC
     ▼
 Graduation · V2 liquidity pool
-    ├─ Instant · buy & sell instantly
     ├─ Block Swap
+    ├─ Instant · buy & sell instantly
     ├─ Liquidity · provide liquidity
     └─ Protocol Withdrawal
 ```

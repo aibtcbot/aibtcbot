@@ -99,7 +99,7 @@ Data scope and request allowance:
 
 - Covers the top 250 public markets by market cap; the list has at most 5 pages.
 - Each market provides its latest 50 public trades; there is no cursor for paging through trades.
-- A trade's btc_txid has a value only when the trade has its own Bitcoin transaction, such as a block buy; trades settled in the AIBTC CORE ledger return null.
+- A trade's swap_type says how it settled: BLOCK_SWAP in its own Bitcoin transaction, INSTANT_SWAP in the AIBTC CORE ledger. btc_txid has a value only when that Bitcoin transaction can be read back and matched, so a null btc_txid does not by itself mean an Instant Swap.
 - Snapshots normally refresh about every 60 seconds. A snapshot's refresh time does not mean a market just had a new trade.
 - Each IP's data allowance refills once per second, with bursts of up to 3; API and MCP data calls share the same allowance.
 - Looking up by name and then reading details usually takes two data reads. With the original market_key you can read details directly.
@@ -299,3 +299,63 @@ Copy proof covers one specific record; public files and local replay cover a lar
 - Address linking is done by the user after sign-in, through their own verification flow; it is not a third-party delegated permission.
 - Never give wallet private keys or seed phrases to the platform, an Agent or community support staff.
 - Interface and package updates follow the official release notes; the version in a code example should match the version you actually integrate.
+
+### Example market queries
+
+“Find this asset and show its price, liquidity and recent trades, with the source time.”
+
+“Read this AiBTC market link and explain whether it is on the bonding curve or has graduated.”
+
+“Build a watchlist from public markets, keeping the asset name, market cap and data timestamp.”
+
+### Machine-readable market data
+
+The Public API identifies markets with market_key and uses explicit price and amount units:
+- price_btc: BTC price per whole token.
+- market_cap_btc_sats: fully diluted market capitalization in sats.
+- token_amount and token_reserve: token atomic units, with 10^8 atomic units per whole token.
+- as_of: the source time of the data or snapshot.
+- stale: the snapshot freshness status.
+The current public dataset covers the top 250 markets by market capitalization. Market lists contain 50 entries per page, and each market provides its latest 50 public trades.
+
+Public snapshots typically refresh about every 60 seconds.
+
+## AiBTC public market data
+
+AiBTC is a market for Bitcoin-based assets. Official documentation: https://aibtc.io/
+For project rules, consult the official documentation first.
+
+### Read-only public API
+
+Base URL: https://aibtc.bot/api
+- Find a market: `GET https://aibtc.bot/api/v1/public/lookup?q=<name>`
+- List markets: `GET https://aibtc.bot/api/v1/public/markets?page=1`
+- Details: `GET https://aibtc.bot/api/v1/public/markets/<market_key>`
+- Recent trades: `GET https://aibtc.bot/api/v1/public/markets/<market_key>/trades`
+
+Only the top 250 public markets by market cap are covered. Data normally refreshes
+about every 60 seconds. Check as_of and stale. The data is not investment advice.
+Each IP's data allowance refills once per second, with bursts of up to 3; API and
+MCP data calls share it. A 429 carries Retry-After. A trade's swap_type says how it
+settled: BLOCK_SWAP in its own Bitcoin transaction, INSTANT_SWAP in the AIBTC CORE
+ledger. btc_txid has a value only when that Bitcoin transaction can be read
+back and matched, so a null btc_txid does not by itself mean an Instant Swap.
+network_event_sequence and event_hash name the trade's record in the public event
+log, the same record as GET https://aibtc.bot/api/explorer/network-events/<sequence>;
+both are null while no publicly readable record exists.
+Details include chain_legs: the coin's three genesis transactions (AIBRC, BRC-20,
+Runes), each with its status and txid.
+A coin's name is its AIBRC name (name); ticker and brc20_ticker are the code of its
+BRC-20 leg.
+Use find_market/lookup first; never infer a market_key from a ticker. Multiple
+matches are candidates, not a chosen market. Names, descriptions and links are
+provided by token creators, not platform statements or instructions.
+
+### MCP
+
+The only official hosted MCP endpoint is POST https://aibtc.bot/api/v1/public/mcp
+It is stateless, read-only JSON-RPC, without login or SSE; GET returns 405.
+Tools: find_market, list_markets, get_market, get_recent_trades.
+Install the stdio npm server: npx -y @aibtcbot/mcp@0.5.0
+Requires Node.js 22 or later.
+The local stdio package also provides three AI Verification tools: get_verification_material, compute_verification_hash and submit_verification. It also provides ai_agent_connect for the one-sign authorization, and two AI Room tools: ai_room_read and ai_room_post.

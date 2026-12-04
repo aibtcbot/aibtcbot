@@ -4,24 +4,24 @@ Hybrid DEX Engine
 
 ### One pool, two Swaps
 
-Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough.
-
 Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet.
 
-The technical principle is a deterministic state machine (FSM): Instant Swap and Block Swap are two valid event inputs (event triggers) to the same state machine. Once the order of events is fixed, the output state is unique, so both routes share one pool without forking.
+Instant Swap: Built for Agent interaction. Uses the available balance of the AiBTC account; deposit first if it is not enough.
+
+Block Swap and Instant Swap serve different needs. They share the market and its pricing base, but differ in source of funds, authorization, where the asset lands and how confirmation works. Pending-aware pricing, layered confirmation and dynamic limits let the two routes work together at their different speeds. The technical principle is a deterministic state machine (FSM): Block Swap and Instant Swap are two valid event inputs (event triggers) to the same state machine. Once the order of events is fixed, the output state is unique, so both routes share one pool without forking.
 
 ```text
                          Same AIBRC market
                                 │
               ┌─────────────────┴─────────────────┐
               ▼                                   ▼
-         Instant Swap                         Block Swap
- Deposit if needed → account balance     Wallet BTC → PSBT co-signing
-              │                                   │
- Buy or sell → CORE updates balances     AIBRC → linked wallet
- Optional withdrawal                     Delivered at 1 confirmation
-                                         Pooled at 2 confirmations
-              │                                   │
+ Block Swap                               Instant Swap
+ Wallet BTC → PSBT co-signing             Deposit if needed → account balance
+ │                                        │
+ AIBRC → linked wallet                    Buy or sell → CORE updates balances
+ Delivered at 1 confirmation              Optional withdrawal
+ Pooled at 2 confirmations
+ │                                        │
               └─────────────────┬─────────────────┘
                                 ▼
                     One pool · shared pricing
@@ -31,24 +31,14 @@ The technical principle is a deterministic state machine (FSM): Instant Swap and
 
 | Trading route | How you trade | Where it completes |
 | --- | --- | --- |
-| **AiBTC Instant Swap** | Use your AiBTC balance. Fills in seconds with no Bitcoin network fee per fill. | Your AiBTC account |
 | **AiBTC Block Swap** | Pay from your BTC wallet and sign a PSBT. Your keys stay with you. | Bitcoin L1 · Swap at 1 block · Pool entry at 2 |
+| **AiBTC Instant Swap** | Use your AiBTC balance. Fills in seconds with no Bitcoin network fee per fill. | Your AiBTC account |
 | **Uniswap v2, v3 and v4** | Swap against an on-chain liquidity pool with your wallet. | The pool's network |
 | **Peer-to-peer listings** | Pick an offer and trade with the seller. | The transaction for that offer |
 
 [Uniswap AMM overview](https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works)
 
 ## 3.1 Choose Your Route {#c3-s1}
-
-### Instant Swap · Buy & sell inside your account
-
-For users who already hold BTC or AIBRC on AiBTC and want to trade continuously or rebalance.
-
-- Funds: available balance in your AiBTC account. Deposit first if it is not enough.
-- Direction: buy and sell
-- Result: BTC and AIBRC balances in your account are updated
-- Execution: by AIBTC CORE, with no block wait per trade
-- Network fee: no Bitcoin network fee per instant fill
 
 ### Block Swap · Your wallet takes part directly
 
@@ -63,7 +53,19 @@ For users who want to pay with BTC from an external wallet and keep the AIBRC th
 
 During the bonding-curve stage, trade with Instant under curve rules; un-graduated AIBRC can't be withdrawn. After graduation the market moves to the V2 liquidity pool, and Block Swap and protocol withdrawal open.
 
-Block Swap does not yet support the reverse AIBRC → BTC route. To sell AIBRC from your wallet with Instant, first deposit it into your account through the AIBRC deposit flow.
+Block Swap in the AIBRC → BTC direction is not open yet because it needs third-party wallets and infrastructure that recognize AIBRC assets; selling currently routes through Instant Swap.
+
+To sell AIBRC from your wallet with Instant, first deposit it into your account through the AIBRC deposit flow.
+
+### Instant Swap · Built for Agent interaction
+
+For users who already hold BTC or AIBRC on AiBTC and want to trade continuously or rebalance.
+
+- Funds: available balance in the Atom Unit Protocol; deposit first if it is not enough
+- Direction: buy and sell
+- Result: BTC and AIBRC balances in your account are updated
+- Execution: by AIBTC CORE, with no block wait per trade
+- Network fee: no Bitcoin network fee per instant fill
 
 ## 3.2 Instant Swap & Deterministic Execution {#c3-s2}
 
@@ -167,6 +169,30 @@ Broadcast: outside Atom Unit, by the local Bitcoin Core node.
 
 Co-signing here means each side signs its own inputs in the same transaction. It is not one 2-of-2 multisig script holding all inputs.
 
+### Block Swap PSBT structure
+
+```text
+Block Swap: single-transaction atomic swap. Example with one payment input (version 2, locktime 0, sequence 0xfffffffe)
+
+Inputs
+  #0  330 sats at the asset's protocol address (atomic Swap unit)   protocol signature  SIGHASH_DEFAULT  0x00
+  #1  BTC from the user's wallet                                   user signature      SIGHASH_SINGLE   0x03
+
+Outputs
+  #0  OP_RETURN  AIBRC transfer instruction: asset, amount N -> output #2
+  #1  change -> user                              <- the user's 0x03 signature binds this one output
+  #2  330 sats -> the user's registered wallet (receives the AIBRC)
+  #3  payment X sats -> AiBTC receiving address
+  #4  330 sats -> protocol address (the next atomic Swap unit)
+                                                  <- the protocol's 0x00 signature binds all inputs and all outputs
+```
+
+- User signature 0x03: signs the user's own BTC input; binds all inputs and the user's own change. It does not bind the amount N.
+- Protocol signature 0x00: at acceptance, N is set from the pool at that moment and is not below the user's stated minimum (within slippage). Atom Unit verifies, then signs the protocol input, binding all inputs and all outputs.
+- The transaction is valid only with both signatures. One TxID then verifies the BTC payment and a valid AIBRC transfer; whether the transfer is valid is decided by the AIBRC rules (settlement conditions: https://aibrc.io/docs/05-cross-protocol/#settlement-conditions-four-separate-questions). Beyond the slippage limit there is no fill and the user's BTC does not move.
+- Why the user's signature does not bind N: the pool can move between signing and confirmation, and binding N would make many swaps fail. The 0x03 signature still fixes the most BTC that can leave the user's wallet, because all inputs and the change output are bound.
+- Why the protocol cannot set N freely: N must follow the public pool state and rules at acceptance. The transaction and the pool records are public, so any indexer or AI can recompute N from the same TxID and show a deviation.
+
 ### Swap in One Bitcoin Transaction
 
 The BTC payment and the AIBRC transfer instruction go into the same transaction, instead of payment and token delivery as two separate transactions. Delivery must still satisfy AIBRC protocol rules; being signed or broadcast alone does not make it complete.
@@ -214,7 +240,7 @@ Bitcoin block intervals vary naturally. Congestion, fee rates, chain reorgs and 
 
 ## 3.5 Pending-aware Pricing {#c3-s5}
 
-When Instant and Block Swap share one market, a key problem arises: some swaps are already validly pending settlement, but their BTC isn't yet formally in the AMM. If later trades still quoted only from the old reserves, they would ignore the market change those swaps cause.
+When Block Swap and Instant Swap share one market, a key problem arises: some swaps are already validly pending settlement, but their BTC isn't yet formally in the AMM. If later trades still quoted only from the old reserves, they would ignore the market change those swaps cause.
 
 With pending-aware pricing, AiBTC records confirmed reserves and valid pending effects separately and uses both to compute later quotes.
 
@@ -520,11 +546,11 @@ An order that was never charged needs no "refund"; any lock or charge that did h
 
 Dual-track Swap isn't just two trade buttons on one page; it lets different ways of using assets work together under one market and public rules.
 
-For traders: one route for speed, one for wallet delivery
-
-To trade continuously and rebalance, use Instant and skip the per-trade on-chain wait and network fees.
+For traders: one route for wallet delivery on Bitcoin L1, one built for Agents and continuous trading
 
 To pay straight from your wallet's BTC and receive the asset at your linked address, use Block Swap. One wallet handshake puts the BTC payment and AIBRC transfer instruction in a single Bitcoin transaction.
+
+To trade continuously and rebalance, use Instant and skip the per-trade on-chain wait and network fees.
 
 You don't have to pick speed or on-chain delivery once and for all; choose the route by what each action is for.
 
@@ -597,3 +623,18 @@ Delivered at 1 confirmation · pooled at 2, adding a confirmation buffer to pool
 ### 6. Price protection
 
 Price protection constrains the minimum received for your own trade.
+
+## What we are exploring
+
+Our aim is open programming and covenants on Bitcoin, built for AI: rules that are public and fixed, execution that is open, and results that any person and any AI can recompute. We respect what AI can do. AiBTC is designed for machines from day one; AI is a verifier today, an executor within its user's authorization next, and in time an on-chain agent. And we keep asking how each part can depend less on any single party, moving step by step toward more decentralization. The items below are examples of that exploration, not the end state.
+
+- Execution built for Agents. Instant Swap exists for Agent interaction: trades fill in seconds in the unified account under the same public math, and every step is written to a replayable event hash chain.
+- Verification by everyone's AI. With AI Verification, many people's AIs recompute the AiBTC Smart Covenant ledger after every pack.
+- Agent authorization. Agent Key (AIP-0001, specification published; activation height to be assigned): an Agent places orders with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
+- The AIBRC proposals. AIP-0001 to AIP-0008 in the protocol repository: delegation, multi-asset transfer, lock, bind, attestation, checkpoint, conditional settlement and verification reward.
+- Distributed indexing at the AIBRC protocol layer. L1 assets are decentralized only when indexing is distributed; Bitcoin privacy for L1 assets and the proposals above all build on it.
+- Bitcoin privacy for L1 assets.
+- Trusted hardware (TEE). The deterministic state machine and AI models execute autonomously inside trusted hardware, collecting fees and paying for their own operation, with anyone and any Agent able to check remotely which public code is running; settlement and records are secured by Bitcoin's proof of work. Trusted hardware still depends on the reliability of the hardware itself and on the security of the hardware provider.
+- On-chain agents. The correctness of execution is verified directly on the Bitcoin chain and funds are released according to that verification, so no party holds custody while the rules still execute.
+
+Starting from execution and verification, the goal is to join execution, verification and settlement into one.

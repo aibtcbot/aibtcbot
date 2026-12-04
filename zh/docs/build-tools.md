@@ -101,7 +101,7 @@ console.log(result.data, result.as_of, result.stale);
 
 - 覆盖按市值排序的前 250 个公开市场，列表最多 5 页。
 - 每个市场提供最近 50 条公开成交，不提供成交翻页游标。
-- 成交的 btc_txid 只有区块买入这类有自己比特币交易的成交才有值；在 AIBTC CORE 账本结算的成交为 null。
+- 成交的 swap_type 表示结算方式：BLOCK_SWAP 在自己的比特币交易中结算，INSTANT_SWAP 在 AIBTC CORE 账本结算。btc_txid 只有该笔比特币交易能读回并匹配时才有值，因此 btc_txid 为 null 本身不代表即时 Swap。
 - 快照正常约每 60 秒刷新。快照刷新时间不表示某个市场刚刚发生了新交易。
 - 每个 IP 的数据额度每秒补充 1 次，最多连续突发 3 次；API 与 MCP 数据调用共享该额度。
 - 名称查找后再读详情，通常会用到两次数据读取。使用原 market_key 可以直接读取。

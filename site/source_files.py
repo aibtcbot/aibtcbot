@@ -1,9 +1,16 @@
 """Render the same Markdown on GitHub and the docs site; copy public downloads unchanged."""
 import re
+import subprocess
+import sys
 from pathlib import Path
 from mkdocs.structure.files import File, Files
 
 ROOT = Path(__file__).resolve().parent.parent
+
+def on_pre_build(config):
+    generator = ROOT / "scripts/generate-llms.py"
+    subprocess.run([sys.executable, str(generator), "--check"], cwd=ROOT, check=True)
+
 
 def on_files(files, config):
     paths = [ROOT / p for p in (

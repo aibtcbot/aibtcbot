@@ -14,9 +14,9 @@ Use the [public verification method](verification/METHOD_v2.en.md) to recompute 
 
 ## From your wallet to a Swap
 
-Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough.
-
 Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet.
+
+Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough.
 
 ```text
 Deposit if needed → AiBTC account balance → Instant Swap → Optional withdrawal

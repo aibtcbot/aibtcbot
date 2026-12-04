@@ -2,7 +2,7 @@
 
 ### 钱包私钥由您保管
 
-AiBTC 一个池子，两种 swap，都由 AIBRC 可编程智能契约驱动：Instant 提供秒级成交，在应用层由 AIBTC CORE 执行；Block Swap 通过 PSBT 在比特币 L1 上结算，资产直达用户钱包，实现无托管交易。AiBTC 不托管私钥。两种 swap 共享同一个流动性池。
+AiBTC 一个池子，两种 swap，都由 AIBRC 可编程智能契约驱动：区块 Swap 通过 PSBT 在比特币 L1 上无托管原子成交，资产直达用户钱包；即时 Swap 为 Agent 交互而生，由 AIBTC CORE 在应用层以 0 Gas 执行，余额在 Atom Unit 协议里。AiBTC 不托管私钥。两种 swap 共享同一个流动性池。
 
 AiBTC 提供 Bitcoin 钱包、邮箱与社交账号登录。连接账户后，您可以随时查看个人资产、参与交易，并使用资产发射与流动性功能。
 
