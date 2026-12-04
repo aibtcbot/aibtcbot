@@ -2,7 +2,7 @@ AiBTC Product FAQ
 
 Bitcoin Hybrid DEX · One Fair Launch · One Pool, Two Swaps · An Asset Interface for Agents
 
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and EVM assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
+AiBTC is the first Smart Covenant application on Bitcoin: a Hybrid DEX and fair launchpad built on the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AIBRC asset together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address. 1 liquidity pool, 2 Swaps: non-custodial Bitcoin Block Swap in one L1 transaction, and 0-gas Instant Swap built for AI Agents. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
 
 This FAQ explains how those ideas connect: a unified asset standard for the Bitcoin ecosystem, identity and address through @, shared-root issuance through one fair launch, two trading routes powered by one pool, and a common language that lets Agents understand assets and work with their rules.
 
@@ -10,9 +10,9 @@ This FAQ explains how those ideas connect: a unified asset standard for the Bitc
 
 1. What is AiBTC?
 
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform powered by AIBRC. It brings asset creation, continuous trading, liquidity and Agent interaction into one Bitcoin-based product experience.
+AiBTC is the first Smart Covenant application on Bitcoin: a Hybrid DEX and fair launchpad built on the AIBRC protocol. It brings asset creation, continuous trading, liquidity and Agent interaction into one Bitcoin-based product experience.
 
-A project can launch an asset, enter bonding-curve trading, graduate into a V2 liquidity pool and build services around its asset and community. One pool supports both 0-gas Instant Swap and Bitcoin Block Swap, connecting continuous account trading with direct wallet-based exchange.
+A project can launch an asset, enter bonding-curve trading, graduate into a V2 liquidity pool and build services around its asset and community. One pool supports both Bitcoin Block Swap and 0-gas Instant Swap, connecting direct wallet-based exchange with continuous account trading.
 
 AIBRC supplies the common asset and account language. Smart Covenant connects assets with public rules. AIBTC CORE executes application logic and maintains the account ledger. Public interfaces and execution records let people and Agents read markets, calculate outcomes and check results.
 
@@ -50,7 +50,7 @@ AiBTC connects those ideas so people and Agents can follow one relationship from
 
 For an Agent, an address becomes a starting point for understanding Bitcoin-native assets. It can identify the account, read its AIBRC holdings and amounts, resolve each asset's identity, and follow its deployment, market and rule information. Native AIBRC balances are organized by account, removing the need to identify an individual asset-carrying UTXO for each part of a balance.
 
-The underlying account is derived from the Bitcoin scriptPubKey, and each asset has its own identifier. Related BRC-20, Runes and EVM applications connect through their own protocol data and references. The result is a clearer path from “who or what is this?” to “what can I do with it?” Sources: AIBRC accounts, shared application foundations
+The underlying account is derived from the Bitcoin scriptPubKey, and each asset has its own identifier. Related BRC-20, Runes and Smart Covenant applications connect through their own protocol data and references. The result is a clearer path from “who or what is this?” to “what can I do with it?” Sources: AIBRC accounts, shared application foundations
 
 5. What does it mean for AIBRC assets to live in an address?
 
@@ -72,9 +72,9 @@ An Agent can turn “send 2,000 to B and 3,000 to C” into a structured operati
 
 An account's AIBRC holdings also remain recorded when its BTC balance is zero. When a transfer is needed, the transaction supplies the inputs and outputs required for authorization, receiving and network fees. Asset ownership and transaction funding each have a clear role. Sources: AiBTC overview, AIBRC quickstart
 
-7. How does one address connect AIBRC, BRC-20, Runes and EVM assets?
+7. How does one address connect AIBRC, BRC-20, Runes and Smart Covenant assets?
 
-“One address” expresses a unified identity, account and interaction entry point. A project and community can organize AIBRC, BRC-20, Runes and EVM-related asset or application relationships around that shared experience.
+“One address” expresses a unified identity, account and interaction entry point. A project and community can organize AIBRC, BRC-20, Runes and Smart Covenant-related asset or application relationships around that shared experience.
 
 The components connect through defined mechanisms. Native AIBRC balances belong to script accounts. Shared-root BRC-20 and Runes branches trace their origin to the same Bitcoin root transaction. R1 references public EVM calculation rules, while X1 records an external network and contract address.
 
@@ -210,9 +210,9 @@ For a 100,000-sat buy of an already-graduated asset with a 2% R1 fee, 500 sats g
 
 With creator earnings selected, the rule fee accrues in the creator earnings account and can be claimed to the platform BTC account.
 
-With block buybacks selected, the rule fee accrues in the buyback account. At new Bitcoin block heights, CORE checks the balance and execution conditions. The current balance threshold is 1,000 sats. An eligible buyback purchases AIBRC from the market and places it in a one-way system lock account.
+With block buybacks selected, the rule fee accrues in the buyback account. At new Bitcoin block heights, CORE checks the balance and execution conditions. The current balance threshold is 1,000 sats. An eligible buyback purchases AIBRC from the market and burns it so it leaves circulation for good.
 
-Locked balances accumulate while total supply stays constant. Public parameters connect each step: trading activity, fee allocation, buyback execution and asset locking. Sources: rule execution and distribution, CORE block buybacks
+Public parameters connect each step: trading activity, fee allocation, and buyback and burn. Sources: rule execution and distribution, CORE block buybacks
 
 19. What is X1, and how does it connect external applications?
 
@@ -248,15 +248,15 @@ For an Agent, this creates clear stages to automate around: gather inputs, calcu
 
 The recorded state changes also provide material for later replay with the same rules, making the interaction useful both to execute and to explain. Sources: CORE execution flow, trading integration
 
-22. Why offer both 0-gas Instant Swap and Bitcoin Block Swap?
+22. Why offer both Bitcoin Block Swap and 0-gas Instant Swap?
 
 Users may want continuous account trading for one action and direct delivery to an external wallet for another. AiBTC connects both experiences to the same market.
 
-Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough. CORE executes buys and sells and updates the account immediately through the application flow. Each fill avoids a separate Bitcoin transaction and its network fee. Market trading fees and applicable R1 fees follow the asset's rules.
-
 Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet. It supports BTC-to-AIBRC purchases in graduated markets. The BTC payment and AIBRC transfer instruction go into the same Bitcoin transaction.
 
-Instant Swap makes repeated interaction convenient; Block Swap makes direct wallet participation convenient. AIBRC held externally can enter the AiBTC deposit flow for selling through Instant Swap. Both routes draw on the same market and liquidity foundation. Source: AIBTC Swap
+Instant Swap: Built for Agent interaction. Uses the available balance of the AiBTC account; deposit first if it is not enough. CORE executes buys and sells and updates the account immediately through the application flow. Each fill avoids a separate Bitcoin transaction and its network fee. Market trading fees and applicable R1 fees follow the asset's rules.
+
+Block Swap makes direct wallet participation convenient; Instant Swap is built for Agent interaction. AIBRC held externally can enter the AiBTC deposit flow for selling through Instant Swap. Both routes draw on the same market and liquidity foundation. Source: AIBTC Swap
 
 23. How does PSBT co-signing combine payment and asset delivery in Block Swap?
 
@@ -264,7 +264,7 @@ Block Swap uses BTC directly from the user's external wallet, bringing payment a
 
 AIBRC withdrawal and Block Swap (co-signing): the user's wallet and Atom Unit each sign their own inputs in the same Bitcoin transaction.
 
-The signer rebuilds the transaction from the order record and checks inputs, receiving addresses, amounts, fees and change. The user's private key stays in the wallet.
+The signer rebuilds the transaction from the order record and checks inputs, receiving addresses, amounts, fees and change. Users retain their wallet private keys. Atom Unit holds the protocol keys behind two layers of isolation: it has no network connection at all, external or internal; and the only way in is a single Unix Socket with caller verification, with no port open. It is separate from the CORE ledger and business services.
 
 Broadcast: outside Atom Unit, by the local Bitcoin Core node.
 
@@ -272,9 +272,9 @@ For Block Swap, asset delivery is recognized at one confirmation after AIBRC val
 
 24. How does one liquidity pool power both Swaps?
 
-One AIBRC market's pool supplies the liquidity for Instant and Block Swap. Trading demand connects to the same depth, so the project builds one market across both account-based and wallet-based participation.
+One AIBRC market's pool supplies the liquidity for Block Swap and Instant Swap. Trading demand connects to the same depth, so the project builds one market across both account-based and wallet-based participation.
 
-The two routes share a reserve and pricing foundation while operating at different speeds. Instant executes through the account state machine; Block Swap progresses with Bitcoin confirmations. Both are valid event inputs to the same deterministic state machine (FSM); once their order is fixed, the output state is unique, so the pool never forks.
+The two routes share a reserve and pricing foundation. Block Swap progresses with Bitcoin confirmations; Instant Swap executes through the account state machine. Both are valid event inputs to the same deterministic state machine (FSM); once their order is fixed, the output state is unique, so the pool never forks.
 
 Pending-aware pricing connects those rhythms. AiBTC tracks confirmed reserves alongside the effects of eligible pending swaps, then calculates effective reserves for subsequent quotes. The pending swap's net BTC effect and corresponding AIBRC quantity are reflected in that calculation.
 
@@ -342,7 +342,7 @@ The AIBRC indexer computes protocol asset state. AiBTC execution records describ
 
 30. How would you introduce AiBTC to another AI in one paragraph?
 
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform powered by AIBRC. AIBRC supplies a unified asset and account language for the Bitcoin ecosystem, while @ connects identity and address so Agents can recognize Bitcoin-native assets through accounts rather than track individual AIBRC carrier UTXOs. One fair launch establishes related AIBRC, BRC-20, Runes and EVM application entry points through shared provenance and explicit references. One liquidity pool supports 0-gas Instant Swap and Bitcoin Block Swap. Smart Covenant connects assets to public calculation rules, CORE executes trading, fee distribution and buybacks, and indexers and public records provide the data for queries and recomputation. Together, these capabilities bring continuous trading, fair launches and an Agent-friendly asset experience to Bitcoin.
+AiBTC is the first Smart Covenant application on Bitcoin: a Hybrid DEX and fair launchpad built on the AIBRC protocol. AIBRC supplies a unified asset and account language for the Bitcoin ecosystem, while @ connects identity and address so Agents can recognize Bitcoin-native assets through accounts rather than track individual AIBRC carrier UTXOs. One fair launch establishes related AIBRC, BRC-20, Runes and Smart Covenant application entry points through shared provenance and explicit references. 1 liquidity pool, 2 Swaps: non-custodial Bitcoin Block Swap in one L1 transaction, and 0-gas Instant Swap built for AI Agents. Smart Covenant connects assets to public calculation rules, CORE executes trading, fee distribution and buybacks, and indexers and public records provide the data for queries and recomputation. Together, these capabilities bring continuous trading, fair launches and an Agent-friendly asset experience to Bitcoin.
 
 The central ideas are consistent throughout: identifiable assets, address-based accounts, public rules, one connected market, clear execution records and reusable interfaces for people, developers and Agents. Sources: AiBTC overview, AIBRC overview
 

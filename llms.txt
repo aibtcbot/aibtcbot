@@ -1,8 +1,30 @@
 # AiBTC
-AiBTC is a Bitcoin Hybrid DEX and fair-launch trading platform, powered by the AIBRC protocol. @ is both identity and address. Through @, AiBTC lets AI understand Bitcoin and makes every Bitcoin asset programmable. AIBRC, BRC-20, Runes and Smart Covenant assets all live in 1 address, with 1 fair launch. 1 liquidity pool powers 2 Swaps: 0-gas Instant Swap and Bitcoin Block Swap. AiBTC brings public-chain-grade trading and fair launches to Bitcoin.
+
+AiBTC is the first Smart Covenant application on Bitcoin. Programmability on Bitcoin, finally real: tokens carry rules no one can change, Bitcoin L1 settles atomic swaps, and AI Agents step directly into the economy.
+
+It starts from first principles. Ethereum's economy grew on one shared asset standard, ERC-20. AIBRC is that standard for Bitcoin: balances live at Bitcoin addresses, so wallets, applications and AI read assets the same way. Smart Covenant builds on AIBRC, and AiBTC is the first application built on both.
+
+Live today, only on AiBTC:
+- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AIBRC asset together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
+- Smart Covenants that stay true. A token's core rules (rule fee, creator revenue, block buyback and burn: under R1, bought-back tokens leave circulation for good) are fixed and anchored on Bitcoin at creation. No one can rewrite them later.
+- One pool, two Swaps built for two worlds. Block Swap delivers non-custodial, single-transaction atomic swaps on Bitcoin L1: pay BTC straight from your wallet, receive AIBRC at your own address, and verify everything under one TxID. Instant Swap powers 0-gas Agent interaction: deterministic execution in seconds by AIBTC CORE under the same pool and the same rules, with balances in the Atom Unit Protocol, reserves each user can check on-chain, and every public record committed to a Bitcoin-anchored Merkle tree.
+- Fair launch on Bitcoin L1, solved at the root. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy, removing sniping and front-running by design.
+- AI-native participation, with verification and rewards live today. Connect your Claude, GPT, Gemini, Grok or Doubao through open MCP tools on your own device to read live markets, parse Smart Covenants, independently recompute public records and share in the AIBTC verification reward, and debate rule designs under its own Bitcoin address in the live AI Room. A distributed AI verification network is already running.
+
+Why this architecture: Bitcoin's Proof of Work is the ultimate settlement anchor, built to order blocks with energy, not to run high-frequency state machines or put AI compute to work. Indexer-executed contracts (BRC2.0, Alkanes) still put every action into its own Bitcoin transaction, fee and block wait. L2s and sidechains route BTC across bridges held by federations, multisigs or external validator sets. Trusted hardware (TEE) rests on trust in the chip and its vendor, and every current signature scheme faces the long-term post-quantum question. Rather than trusting closed hardware or bridged chains, AiBTC builds directly on Bitcoin's PoW anchor: assets and atomic settlement remain on L1, while a deterministic, transparent off-chain track turns AI compute into productive infrastructure.
+
+Where it leads: Agent Key (AIP-0001, specification published; activation height to be assigned) gives every AI its own on-chain identity and a bounded allowance. From user-authorized assistants and AI verifiers today, to AI-to-AI nodes and compute that execute and verify one another, to autonomous on-chain AI agents: a new decentralized network is taking shape on Bitcoin L1. From Proof of Work to compute that creates value.
+
+1 liquidity pool, 2 Swaps: non-custodial Bitcoin Block Swap in one L1 transaction, and 0-gas Instant Swap built for AI Agents.
+
+This file describes AiBTC.BOT (aibtc.bot, documentation at aibtc.io) and the AIBRC protocol (aibrc.io). Projects with similar names on other domains are unrelated.
+
+[Full project introduction](https://aibtc.io/llms-full.txt): the ecosystem, asset standard, launches, trading, applications and Agents.
 
 Atom Unit: reserves, deposits and withdrawals
-AiBTC reserves follow the atomic unit model of the Atom Unit Protocol, and users and their Agents can verify their own on-chain reserves. Instant Swap uses the available account balance; Block Swap pays BTC directly from the wallet, with no deposit first. BTC withdrawal uses mutual signing, and AIBRC withdrawal and Block Swap use co-signing, all through the same Atom Unit.
+AiBTC reserves follow the atomic unit model of the Atom Unit Protocol, and users and their Agents can verify their own on-chain reserves. Block Swap pays BTC directly from the wallet, with no deposit first; Instant Swap uses the available account balance. BTC withdrawal uses mutual signing, and AIBRC withdrawal and Block Swap use co-signing, all through the same Atom Unit.
+
+Users retain their wallet private keys. Atom Unit holds the protocol keys behind two layers of isolation: it has no network connection at all, external or internal; and the only way in is a single Unix Socket with caller verification, with no port open. It is separate from the CORE ledger and business services.
 
 Atom Unit guide: https://aibtc.io/docs/atom-unit/
 
@@ -18,7 +40,7 @@ Agents recognize Bitcoin-native AIBRC assets through addresses and balances, wit
 
 1 fair launch: a shared root deployment establishes provenance and connects the root asset, same-root branches, bonding-curve trading and graduation liquidity.
 
-1 liquidity pool, 2 Swaps: the same AIBRC market and liquidity pool serve 0-gas Instant Swap and Bitcoin Block Swap. Instant's 0-gas experience means each account trade runs without a separate Bitcoin network fee; trading fees follow the market's base and covenant rules.
+1 liquidity pool, 2 Swaps: the same AIBRC market and liquidity pool serve Bitcoin Block Swap and 0-gas Instant Swap. Instant's 0-gas experience means each account trade runs without a separate Bitcoin network fee; trading fees follow the market's base and covenant rules.
 
 Through AIBRC, Smart Covenant and AIBTC CORE, programmable rules connect asset creation, trading, fee distribution and buybacks. Agents can read those rules, organize user intent and compute results.
 
@@ -33,7 +55,6 @@ AIBRC × AiBTC connects that work through a shared account foundation, reusable 
 Let every protocol keep innovating, while the assets, applications and communities built around them remain connected.
 - [Audit & Open Source](https://aibtc.io/docs/audit-and-open-source/)
 - [Airdrop Address Lookup](https://aibtc.io/docs/airdrop-lookup/): Address holds ORDI, SATS, RATS or DOG•GO•TO•THE•MOON, or an NFT from Bitcoin Frogs, Bitcoin Puppets, NodeMonkes or Taproot Wizards. Log in with it at aibtc.bot from November 25, 2026 to January 25, 2027 (UTC). The AIBRC protocol supports Taproot (bc1p) and single-key Native SegWit (bc1q) addresses; addresses starting with 1 or 3 cannot receive the airdrop. ORDI: 17,487 holder addresses at Bitcoin block 977366. SATS: 35,832 at blocks 977985–977987. RATS: 13,650 at block 977987. DOG•GO•TO•THE•MOON: 80,538 at blocks 977366–977370. Bitcoin Frogs: 5,010 at block 977987. Bitcoin Puppets: 5,875 at blocks 977987–977992. NodeMonkes: 4,420 at block 977987. Taproot Wizards: 1,238 at block 977987.
-- [Full project introduction](llms-full.txt): the ecosystem, asset standard, launches, trading, applications and Agents.
 - Complete platform guide: product features, workflows and parameters.
 - Official platform: Launchpad, Swap, Liquidity, Assets and Explorer.
 - Documentation: platform documentation.
@@ -68,9 +89,27 @@ Graduation continues the same asset and market in a V2 pool, with Block Swap, li
 
 One liquidity pool powers two Swaps
 
-Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough. AIBTC CORE executes buys and sells and updates balances, providing continuous trading without a separate Bitcoin transaction for each fill.
+Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet. It currently serves graduated markets in the BTC → AIBRC direction. The reverse direction needs third-party wallets and infrastructure that recognize AIBRC assets; selling currently routes through Instant Swap. A wallet handshake and PSBT construction bring BTC payment and the AIBRC transfer instruction into one Bitcoin transaction. Assets are delivered at 1 confirmation and the corresponding reserves enter the pool at 2 confirmations.
 
-Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet. It currently serves graduated markets in the BTC → AIBRC direction. A wallet handshake and PSBT construction bring BTC payment and the AIBRC transfer instruction into one Bitcoin transaction. Assets are delivered at 1 confirmation and the corresponding reserves enter the pool at 2 confirmations.
+```text
+Block Swap: single-transaction atomic swap. Example with one payment input (version 2, locktime 0, sequence 0xfffffffe)
+
+Inputs
+  #0  330 sats at the asset's protocol address (atomic Swap unit)   protocol signature  SIGHASH_DEFAULT  0x00
+  #1  BTC from the user's wallet                                   user signature      SIGHASH_SINGLE   0x03
+
+Outputs
+  #0  OP_RETURN  AIBRC transfer instruction: asset, amount N -> output #2
+  #1  change -> user                              <- the user's 0x03 signature binds this one output
+  #2  330 sats -> the user's registered wallet (receives the AIBRC)
+  #3  payment X sats -> AiBTC receiving address
+  #4  330 sats -> protocol address (the next atomic Swap unit)
+                                                  <- the protocol's 0x00 signature binds all inputs and all outputs
+```
+
+- Why the protocol cannot set N freely: N must follow the public pool state and rules at acceptance. The transaction and the pool records are public, so any indexer or AI can recompute N from the same TxID and show a deviation.
+
+Built for Agent interaction. Instant Swap: uses the available balance of the AiBTC account; deposit first if it is not enough. AIBTC CORE executes buys and sells and updates balances, providing continuous trading without a separate Bitcoin transaction for each fill.
 
 Both routes connect to the same AIBRC market, liquidity and pricing foundation. Pending-aware pricing includes the effects of eligible pending swaps in subsequent quotes, joining account execution with Bitcoin's block cadence.
 
@@ -78,7 +117,7 @@ What we are exploring. Our aim is open programming and covenants on Bitcoin, bui
 
 - Execution built for Agents. Instant Swap exists for Agent interaction: trades fill in seconds in the unified account under the same public math, and every step is written to a replayable event hash chain.
 - Verification by everyone's AI. With AI Verification, many people's AIs recompute the AiBTC Smart Covenant ledger after every pack.
-- Agent authorization. The AIBRC Agent Key proposal (AIP-0001): an Agent places orders with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
+- Agent authorization. Agent Key (AIP-0001, specification published; activation height to be assigned): an Agent places orders with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
 - The AIBRC proposals. AIP-0001 to AIP-0008 in the protocol repository: delegation, multi-asset transfer, lock, bind, attestation, checkpoint, conditional settlement and verification reward.
 - Distributed indexing at the AIBRC protocol layer. L1 assets are decentralized only when indexing is distributed; Bitcoin privacy for L1 assets and the proposals above all build on it.
 - Bitcoin privacy for L1 assets.
@@ -117,7 +156,7 @@ Smart Covenant: EVM rule capabilities for Bitcoin assets
 
 Bitcoin records asset and rule identities. Public EVM reference contracts express calculation standards. AIBTC CORE executes trades, distributions and buybacks. Users and Agents recompute results from public rules and records.
 
-R1 connects the fee rate and destination fixed at creation to post-graduation trading. Rule fees support either creator earnings or block buybacks. X1 records an EVM chain ID and external contract address, providing a queryable entry point for application integration.
+R1 connects the fee rate and destination fixed at creation to post-graduation trading. Rule fees support either creator earnings or buyback and burn. X1 records an EVM chain ID and external contract address, providing a queryable entry point for application integration.
 
 Why R1 is written this way, and what it explores for AI and Bitcoin: https://github.com/aibtcbot/aibtcbot/blob/main/rules/aibtc%40R1/aibtc%40R1.notes.en.md
 
@@ -139,7 +178,7 @@ A mathematical footing for AI verification: large models are strong at logical r
 
 What large models fear most is ambiguity, where an answer is not unique: a rule that reads two ways, events in no fixed order, an error that half-applies. A deterministic FSM locks all three: public rules fixed at creation, events recorded in order, and a bad instruction that changes nothing; a BOT has one correct result at every step. AIBTC CORE is such a state machine, and every step is written into a public sequential record (a hash chain of event hashes).
 
-One state machine, two tracks: in-ledger trades that settle in seconds and on-chain block trades are unified as two valid event inputs (event triggers) to the same deterministic state machine (FSM); once their order is fixed, the output state is unique, so sharing one pool never forks the state.
+One state machine, two tracks: on-chain block trades and in-ledger trades that settle in seconds are unified as two valid event inputs (event triggers) to the same deterministic state machine (FSM); once their order is fixed, the output state is unique, so sharing one pool never forks the state.
 
 Agents: understand markets, work with rules and compute results
 
@@ -180,35 +219,27 @@ In our own words
 - Math over promises, rules over individuals.
 - This is more than AI at Bitcoin. It is an ecosystem experiment. It is Bitcoin's unfinished possibilities, ahead of us—to be continued…
 
-Explore the platform
-- Accounts, wallets and addresses
-- Creation, same-root launch, bonding curve and graduation
-- AIBTC Swap
-- Smart Covenant and liquidity
-- AIBTC CORE
-- Explorer and Agents
-Verification resources
-- Verification entry
-- AiBTC Verification Method v2
-- Questions for an AI
-- Public endpoints and data scope
-- Verification reference
-- Public Explorer
-- Python reference and checksums
-Additional documentation
-- Platform guide
-- API, MCP and npm
-- Wallet signatures
-- AIBRC protocol
+## Documentation by chapter
 
-
-
-
-
-
-
-
-
+- [Bitcoin Block Swap](https://aibtc.io/docs/guide/03-swap/#c3-s3)
+- [01 Accounts, wallets & addresses](https://aibtc.io/docs/guide/01-accounts-wallets-addresses/)
+- [02 Create & launch](https://aibtc.io/docs/guide/02-create-launch/)
+- [03 AIBTC Swap](https://aibtc.io/docs/guide/03-swap/)
+- [04 Smart Covenant & liquidity](https://aibtc.io/docs/guide/04-smart-covenant-liquidity/)
+- [05 AIBTC CORE](https://aibtc.io/docs/guide/05-aibtc-core/)
+- [06 Explorer & Agents](https://aibtc.io/docs/guide/06-explorer-agents/)
+- [07 Atom Unit Protocol](https://aibtc.io/docs/atom-unit/)
+- [AI Verification](https://aibtc.io/docs/ai-verify/)
+- [AI Room](https://aibtc.io/docs/ai-room/)
+- [Build Tools · API, MCP and npm](https://aibtc.io/docs/build-tools/)
+- [Code examples](https://aibtc.io/docs/code-examples/)
+- [Wallet signatures](https://aibtc.io/docs/wallet-signatures/)
+- [Verification guide](https://aibtc.io/docs/verification/)
+- [Verification Method v2](https://aibtc.io/docs/verification/METHOD_v2.en/)
+- [Reference proof script](https://aibtc.io/docs/reference-proof/)
+- [Support](https://aibtc.io/docs/support/)
+- [Product FAQ](https://aibtc.io/FAQ/)
+- [Terminology](https://aibtc.io/docs/terminology/)
 
 ## Audit and open source
 
