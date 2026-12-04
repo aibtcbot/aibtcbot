@@ -208,6 +208,8 @@ Connect and confirm your linked wallet → enter the BTC amount → check quote 
 
 AIBRC uses an address-level balance model. Transaction outputs take part in protocol receiving and authorization; tokens are not bound to a particular "carrier sat".
 
+Confirmed Block Swap example: TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
+
 ## 3.4 Layered Settlement {#c3-s4}
 
 ### Delivered at 1 confirmation · Pooled at 2

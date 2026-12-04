@@ -184,6 +184,19 @@ Both use the same Atom Unit. AIBRC withdrawal opens after graduation.
 
 Broadcast: outside Atom Unit, by the local Bitcoin Core node.
 
+AIBTC CORE keeps the ledger and never touches keys. Atom Unit keeps the keys and verifies for itself. They talk only through one Unix Socket: order plus proof material in, a signed transaction or a refusal out.
+
+Today, for Block Swap and AIBRC withdrawals, Atom Unit rebuilds the transaction from the frozen order and verifies the user's signature before it signs; anything that does not match is refused. For BTC withdrawals, it checks the withdrawal manifest against the signing policy and verifies the unsigned PSBT against the manifest before signing.
+
+In progress: before signing, Atom Unit will also
+
+  1. read the Bitcoin blocks itself (on-chain proof);
+  2. check Merkle consistency: the ledger is append-only and unaltered;
+  3. recompute the reserves and confirm the numbers match;
+  4. let two local AI models review the order, and either one can veto.
+
+Steps 1 to 3 are deterministic checks. The AI can only veto: it can refuse a signature, but it can never approve one, sign, move funds or change any balance.
+
 Check the original record and its TxID to follow confirmations. See [withdrawal instructions](https://aibtc.io/docs/support/#support-s7).
 
 Source: https://aibtc.io/docs/guide/01-accounts-wallets-addresses/
@@ -530,6 +543,8 @@ Connect and confirm your linked wallet → enter the BTC amount → check quote 
 - Account view: your on-platform AIBRC balance does not increase as well
 
 AIBRC uses an address-level balance model. Transaction outputs take part in protocol receiving and authorization; tokens are not bound to a particular "carrier sat".
+
+Confirmed Block Swap example: TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
 
 ## 3.4 Layered Settlement {#c3-s4}
 

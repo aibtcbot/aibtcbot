@@ -211,6 +211,19 @@ AIBTC CORE                   Unix Socket                    Atom Unit
 - 签名前核验：按冻结订单逐字节确定性重建交易；核对用户签名与最低获得。
 - 广播：Atom Unit 之外，本机 Bitcoin Core 节点。
 
+AIBTC CORE 记账，从不碰钥匙；Atom Unit 持有钥匙，自己核验。两者只通过一个 Unix Socket 交互：进去的是订单和证明材料，出来的是签好的交易，或者拒签。
+
+现在：区块 Swap 和 AIBRC 提取时，Atom Unit 按冻结的订单重建交易，核对用户的签名，然后才签；对不上的一律拒签。BTC 提取时，Atom Unit 按签名策略核对提取清单，再核对未签名的 PSBT 与清单一致，然后才签。
+
+推进中：签名之前，Atom Unit 还将
+
+  1. 自己读取比特币区块（链上证明）；
+  2. 核对默克尔一致：账本只追加、没有被改动；
+  3. 重算储备，核对数字一致；
+  4. 由两个本地 AI 模型审核订单，任何一个都可以否决。
+
+第 1 到 3 步是确定性检查。AI 只能否决：它可以拒绝签名，但永远不能批准签名、自己签名、移动资金或改变任何余额。
+
 Source: https://aibtc.io/zh/docs/guide/01-accounts-wallets-addresses/
 
 # 01 账户、钱包与地址
@@ -527,6 +540,8 @@ BTC 支付与 AIBRC 转移指令共同写入同一笔交易，避免将付款和
 - 账户口径：不会同时增加站内账户的 AIBRC 余额
 
 AIBRC 采用地址级余额模型。交易输出参与协议接收与授权，不代表代币被绑定在某一枚“载币聪”上。
+
+已确认的区块 Swap 实例：交易号 [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) 收录于比特币区块 978649。核对 BTC 付款时，查看从 0 开始编号的输出 #3，金额为 120,177 聪。核对资产交付时，解码输出 #0 的 OP_RETURN 中的 AIBRC Transfer 指令。资产定位 (976766, 811) 对应 AIBTC，该指令将 7,710,351,452,608 基础单位（77,103.51452608 AIBTC）分配给输出 #2。[AiBTC 浏览器记录 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) 记录了同一交易号和金额。
 
 ## 3.4 确认分层 · Layered Settlement {#c3-s4}
 

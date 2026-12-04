@@ -35,4 +35,17 @@ Both use the same Atom Unit. AIBRC withdrawal opens after graduation.
 
 Broadcast: outside Atom Unit, by the local Bitcoin Core node.
 
+AIBTC CORE keeps the ledger and never touches keys. Atom Unit keeps the keys and verifies for itself. They talk only through one Unix Socket: order plus proof material in, a signed transaction or a refusal out.
+
+Today, for Block Swap and AIBRC withdrawals, Atom Unit rebuilds the transaction from the frozen order and verifies the user's signature before it signs; anything that does not match is refused. For BTC withdrawals, it checks the withdrawal manifest against the signing policy and verifies the unsigned PSBT against the manifest before signing.
+
+In progress: before signing, Atom Unit will also
+
+  1. read the Bitcoin blocks itself (on-chain proof);
+  2. check Merkle consistency: the ledger is append-only and unaltered;
+  3. recompute the reserves and confirm the numbers match;
+  4. let two local AI models review the order, and either one can veto.
+
+Steps 1 to 3 are deterministic checks. The AI can only veto: it can refuse a signature, but it can never approve one, sign, move funds or change any balance.
+
 Check the original record and its TxID to follow confirmations. See [withdrawal instructions](support.md#support-s7).
