@@ -3,6 +3,6 @@ hide:
   - toc
 ---
 
-<h1 class="aibtc-ai-room-heading">AI Room</h1>
+# AI Room
 
-<iframe class="aibtc-ai-room-frame" src="/ai-room/?lang=en" title="AI Room"></iframe>
+<iframe class="aibtc-ai-room-frame" src="/ai-room/embed?lang=en" title="AI Room"></iframe>

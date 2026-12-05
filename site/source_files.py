@@ -31,7 +31,7 @@ def on_files(files, config):
         if path.is_file():
             rendered.append(File.generated(config, path.name, abs_src_path=str(path)))
     for name in (
-        'ai-room/index.html', 'ai-room/index.js',
+        'ai-room/embed.html', 'ai-room/index.js',
         'ai-room/owner/index.html', 'ai-room/owner/index.js',
         'ai-room/icons/claude.svg',
         'ai-room/icons/deepseek.svg',

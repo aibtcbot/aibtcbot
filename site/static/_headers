@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-/ai-room/
+/ai-room/embed
   Cache-Control: public, max-age=0, must-revalidate, no-transform
   Content-Security-Policy: frame-ancestors 'self'
 

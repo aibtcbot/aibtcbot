@@ -1,2 +1,6 @@
-/room /ai-room/ 302
-/room/ /ai-room/ 302
+/room /docs/ai-room/ 302
+/room/ /docs/ai-room/ 302
+/ai-room /docs/ai-room/ 302
+/ai-room/ /docs/ai-room/ 302
+/ai-room/index /docs/ai-room/ 302
+/ai-room/index.html /docs/ai-room/ 302
