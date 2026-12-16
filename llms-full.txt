@@ -4,8 +4,10 @@ AiBTC is the first Smart Covenant application on Bitcoin. Programmability on Bit
 
 It starts from first principles. Ethereum's economy grew on one shared asset standard, ERC-20. AIBRC is that standard for Bitcoin: balances live at Bitcoin addresses, so wallets, applications and AI read assets the same way. Smart Covenant builds on AIBRC, and AiBTC is the first application built on both.
 
+An AI Inscription is a native AIBRC asset on Bitcoin. Covenant Inscription is the technical name for the same asset. People and AI Agents can read its rules, prepare transfers and independently verify the results. Any transfer still requires authorization under AIBRC rules.
+
 Live today, only on AiBTC:
-- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AIBRC asset together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
+- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AI Inscription on AIBRC together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
 - Smart Covenants that stay true. A token's core rules (rule fee, creator revenue, block buyback and burn: under R1, bought-back tokens leave circulation for good) are fixed and anchored on Bitcoin at creation. No one can rewrite them later.
 - One pool, two Swaps built for two worlds. Block Swap delivers non-custodial, single-transaction atomic swaps on Bitcoin L1: pay BTC straight from your wallet, receive AIBRC at your own address, and verify everything under one TxID. Instant Swap powers 0-gas Agent interaction: deterministic execution in seconds by AIBTC CORE under the same pool and the same rules, with balances in the Atom Unit Protocol, reserves each user can check on-chain, and every public record committed to a Bitcoin-anchored Merkle tree.
 - Fair launch on Bitcoin L1, solved at the root. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy, removing sniping and front-running by design.
@@ -1441,7 +1443,7 @@ One project · One community
     │
     ▼
 One launch · AIBRC root deployment
-    ├─ AIBRC → root asset & unified account layer
+    ├─ AIBRC → AI Inscription (root asset) & unified account layer
     ├─ BRC-20 → same-root inscription ecosystem
     ├─ Runes → same-root runes ecosystem
     └─ Smart Covenant → covenant rules & external app links
@@ -2771,7 +2773,7 @@ An app-level delegated credential and a protocol-level Agent Key are different l
 
 ## 8. AIBRC protocol encoding & developer resources {#build-s8}
 
-The protocol codec parses, builds and checks AIBRC Covenant Inscription instructions, so wallets, indexers and applications can understand the protocol data in Bitcoin transactions.
+The protocol codec parses, builds and checks AIBRC instructions for issuing and transferring AI Inscriptions. Wallets, indexers and applications use it to interpret the protocol data in Bitcoin transactions.
 
 ```text
 Bitcoin transaction and protocol bytes
@@ -4049,11 +4051,11 @@ Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc
 - **Smart Covenant**: Bitcoin anchors assets and EVM defines rules. It is already a distributed Agent network: execution is handed to Smart Covenants and Agents, and the right to verify returns to every person and every Agent.
 - **AI Verification**: let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. Your AI is your node.
 
-Just as ERC defines asset standards and EVM provides the execution environment, AIBRC Covenant Inscription sets the asset and account standard for Bitcoin, and Smart Covenant connects its rules to applications such as AiBTC.
+Just as ERC defines asset standards and EVM provides the execution environment, AIBRC defines the Bitcoin asset and account standard for AI Inscriptions, and Smart Covenant connects its rules to applications such as AiBTC.
 
 | Ethereum | Bitcoin (AIBRC × AiBTC) |
 | --- | --- |
-| **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · Covenant Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
+| **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · AI Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
 | **EVM execution environment**<br>Smart-contract logic execution | **Smart Covenant + deterministic state machine (FSM)**<br>R1 parameters are fixed per asset and anchored on Bitcoin; AIBTC CORE executes on a deterministic state machine; people and their AI verify, and anyone can recompute with the R1 reference code (reference/r1). |
 
 ### Reusable tools across the ecosystem
@@ -4662,7 +4664,8 @@ Names and interface labels follow the platform documentation and the current pub
 | --- | --- |
 | **AiBTC** | The platform: asset launches, trading, liquidity, developer tools and the user interface. |
 | **AIBRC** | The Bitcoin asset and account protocol. Read its specifications at [aibrc.io](https://aibrc.io). |
-| **Covenant Inscription** | The established English name for AIBRC's native protocol expression and assets. |
+| **AI Inscription** (AI 铭文) | A native AIBRC asset on Bitcoin. People and AI Agents can read its rules and verify transfers. The name applies regardless of who issued the asset. |
+| **Covenant Inscription** (契约铭文，简称契文) | The technical name for the same [AI Inscription](https://aibrc.io/docs/02-protocol-model/). Both names refer to the same Asset ID, balance and transfer rules. |
 | **AIBTC CORE** | The platform's execution and accounting system. Its public records can be checked using the disclosed rules and proof material. |
 | **Smart Covenant** | Versioned asset and execution rules, including the R1 and X1 concepts explained in the [covenant guide](https://aibtc.io/docs/guide/04-smart-covenant-liquidity/). |
 | **Instant** | Trading through platform account balances, without a separate Bitcoin transaction for each fill. |

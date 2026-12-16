@@ -17,7 +17,7 @@ One project · One community
     │
     ▼
 One launch · AIBRC root deployment
-    ├─ AIBRC → root asset & unified account layer
+    ├─ AIBRC → AI Inscription (root asset) & unified account layer
     ├─ BRC-20 → same-root inscription ecosystem
     ├─ Runes → same-root runes ecosystem
     └─ Smart Covenant → covenant rules & external app links

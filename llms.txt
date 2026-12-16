@@ -4,8 +4,10 @@ AiBTC is the first Smart Covenant application on Bitcoin. Programmability on Bit
 
 It starts from first principles. Ethereum's economy grew on one shared asset standard, ERC-20. AIBRC is that standard for Bitcoin: balances live at Bitcoin addresses, so wallets, applications and AI read assets the same way. Smart Covenant builds on AIBRC, and AiBTC is the first application built on both.
 
+An AI Inscription is a native AIBRC asset on Bitcoin. Covenant Inscription is the technical name for the same asset. People and AI Agents can read its rules, prepare transfers and independently verify the results. Any transfer still requires authorization under AIBRC rules.
+
 Live today, only on AiBTC:
-- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AIBRC asset together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
+- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AI Inscription on AIBRC together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
 - Smart Covenants that stay true. A token's core rules (rule fee, creator revenue, block buyback and burn: under R1, bought-back tokens leave circulation for good) are fixed and anchored on Bitcoin at creation. No one can rewrite them later.
 - One pool, two Swaps built for two worlds. Block Swap delivers non-custodial, single-transaction atomic swaps on Bitcoin L1: pay BTC straight from your wallet, receive AIBRC at your own address, and verify everything under one TxID. Instant Swap powers 0-gas Agent interaction: deterministic execution in seconds by AIBTC CORE under the same pool and the same rules, with balances in the Atom Unit Protocol, reserves each user can check on-chain, and every public record committed to a Bitcoin-anchored Merkle tree.
 - Fair launch on Bitcoin L1, solved at the root. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy, removing sniping and front-running by design.
@@ -63,7 +65,7 @@ Core components
 
 AIBRC: a shared asset and account standard
 
-AIBRC Covenant Inscription identifies protocol accounts by the scriptPubKey of a Bitcoin address and records assets as address-level balances.
+AIBRC identifies accounts by the scriptPubKey of a Bitcoin address and records AI Inscriptions as address-level balances.
 
 Asset operations express addresses, amounts and authorization rules. The model supports balance-based transfers and allocation to multiple addresses in one transaction.
 

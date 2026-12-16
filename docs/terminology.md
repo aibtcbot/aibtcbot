@@ -6,7 +6,8 @@ Names and interface labels follow the platform documentation and the current pub
 | --- | --- |
 | **AiBTC** | The platform: asset launches, trading, liquidity, developer tools and the user interface. |
 | **AIBRC** | The Bitcoin asset and account protocol. Read its specifications at [aibrc.io](https://aibrc.io). |
-| **Covenant Inscription** | The established English name for AIBRC's native protocol expression and assets. |
+| **AI Inscription** (AI 铭文) | A native AIBRC asset on Bitcoin. People and AI Agents can read its rules and verify transfers. The name applies regardless of who issued the asset. |
+| **Covenant Inscription** (契约铭文，简称契文) | The technical name for the same [AI Inscription](https://aibrc.io/docs/02-protocol-model/). Both names refer to the same Asset ID, balance and transfer rules. |
 | **AIBTC CORE** | The platform's execution and accounting system. Its public records can be checked using the disclosed rules and proof material. |
 | **Smart Covenant** | Versioned asset and execution rules, including the R1 and X1 concepts explained in the [covenant guide](guide/04-smart-covenant-liquidity.md). |
 | **Instant** | Trading through platform account balances, without a separate Bitcoin transaction for each fill. |

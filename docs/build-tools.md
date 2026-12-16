@@ -249,7 +249,7 @@ An app-level delegated credential and a protocol-level Agent Key are different l
 
 ## 8. AIBRC protocol encoding & developer resources {#build-s8}
 
-The protocol codec parses, builds and checks AIBRC Covenant Inscription instructions, so wallets, indexers and applications can understand the protocol data in Bitcoin transactions.
+The protocol codec parses, builds and checks AIBRC instructions for issuing and transferring AI Inscriptions. Wallets, indexers and applications use it to interpret the protocol data in Bitcoin transactions.
 
 ```text
 Bitcoin transaction and protocol bytes

@@ -7,8 +7,10 @@ AiBTC is the first Smart Covenant application on Bitcoin. Programmability on Bit
 
 It starts from first principles. Ethereum's economy grew on one shared asset standard, ERC-20. AIBRC is that standard for Bitcoin: balances live at Bitcoin addresses, so wallets, applications and AI read assets the same way. Smart Covenant builds on AIBRC, and AiBTC is the first application built on both.
 
+An AI Inscription is a native AIBRC asset on Bitcoin. Covenant Inscription is the technical name for the same asset. People and AI Agents can read its rules, prepare transfers and independently verify the results. Any transfer still requires authorization under AIBRC rules.
+
 Live today, only on AiBTC:
-- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AIBRC asset together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
+- One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AI Inscription on AIBRC together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
 - Smart Covenants that stay true. A token's core rules (rule fee, creator revenue, block buyback and burn: under R1, bought-back tokens leave circulation for good) are fixed and anchored on Bitcoin at creation. No one can rewrite them later.
 - One pool, two Swaps built for two worlds. Block Swap delivers non-custodial, single-transaction atomic swaps on Bitcoin L1: pay BTC straight from your wallet, receive AIBRC at your own address, and verify everything under one TxID. Instant Swap powers 0-gas Agent interaction: deterministic execution in seconds by AIBTC CORE under the same pool and the same rules, with balances in the Atom Unit Protocol, reserves each user can check on-chain, and every public record committed to a Bitcoin-anchored Merkle tree.
 - Fair launch on Bitcoin L1, solved at the root. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy, removing sniping and front-running by design.
@@ -46,11 +48,11 @@ Protocol repo: [github.com/aibrc-code/aibrc](https://github.com/aibrc-code/aibrc
 - **Smart Covenant**: Bitcoin anchors assets and EVM defines rules. It is already a distributed Agent network: execution is handed to Smart Covenants and Agents, and the right to verify returns to every person and every Agent.
 - **AI Verification**: let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. Your AI is your node.
 
-Just as ERC defines asset standards and EVM provides the execution environment, AIBRC Covenant Inscription sets the asset and account standard for Bitcoin, and Smart Covenant connects its rules to applications such as AiBTC.
+Just as ERC defines asset standards and EVM provides the execution environment, AIBRC defines the Bitcoin asset and account standard for AI Inscriptions, and Smart Covenant connects its rules to applications such as AiBTC.
 
 | Ethereum | Bitcoin (AIBRC × AiBTC) |
 | --- | --- |
-| **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · Covenant Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
+| **ERC asset standard**<br>Asset issuance & interaction interfaces | **AIBRC Protocol · AI Inscription**<br>Bitcoin L1 assets & address-level unified accounts |
 | **EVM execution environment**<br>Smart-contract logic execution | **Smart Covenant + deterministic state machine (FSM)**<br>R1 parameters are fixed per asset and anchored on Bitcoin; AIBTC CORE executes on a deterministic state machine; people and their AI verify, and anyone can recompute with the R1 reference code (reference/r1). |
 
 ### Reusable tools across the ecosystem
