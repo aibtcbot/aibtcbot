@@ -17,6 +17,7 @@ INTRO_END = "<!-- llms-intro:end -->"
 # Keep swap structure and asset context in the first reading window. Use the
 # original English page where the site has no Chinese counterpart.
 PAGES = (
+    "docs/ai-feed-iao.md",
     "docs/aibtc-asset.md",
     "docs/atom-unit.md",
     "docs/guide/01-accounts-wallets-addresses.md",
@@ -100,11 +101,32 @@ def titled_page(path, body, prefix):
 
 def render(prefix):
     readme = read(prefix + "README.md")
+    # Include the bilingual lead once, in the same order as the AI entry point.
+    header, start, rest = readme.partition("<!-- creator-intro:start -->")
+    home_intro, end, rest = rest.partition("<!-- creator-intro:end -->")
+    if not start or not end:
+        raise ValueError(f"Missing creator introduction in {prefix}README.md")
+    readme = header.rstrip() + "\n\n" + rest.lstrip()
     before, intro_start, rest = readme.partition(INTRO_START)
     introduction, intro_end, after = rest.partition(INTRO_END)
     if not intro_start or not intro_end or not introduction.strip():
         raise ValueError(f"{prefix}README.md must contain the full LLMS introduction")
-    index = read(prefix + "llms.txt").split("\n\n")
+    short = read(prefix + "llms.txt")
+    chapter = page_url(prefix + "docs/ai-feed-iao.md")
+    lead, link, linked = short.partition("\n\n[")
+    if not link or "](" + chapter + ")" not in linked.partition("\n")[0]:
+        raise ValueError(f"Missing creator chapter in {prefix}llms.txt")
+    heading = "## Create with AI on AiBTC"
+    preface, marker, instructions = short.partition(heading)
+    setup = preface.rstrip().rsplit("\n\n", 1)[-1]
+    if "https://aibtc.bot/ai-publish.txt" not in setup or not marker or heading in instructions:
+        raise ValueError(f"Missing creator instructions in {prefix}llms.txt")
+    creator_guide = (heading + instructions).strip() + "\n\n" + read("scripts/ai-creator-full.txt").strip()
+    lead_lines = set(lead.splitlines())
+    for line in home_intro.splitlines():
+        if line and not line.startswith(("## ", "[")) and line.removeprefix("### ") not in lead_lines:
+            raise ValueError(f"Creator introduction differs in {prefix}README.md and llms.txt")
+    index = short.split("\n\n")
     identity = [p for p in index if p.startswith("This file describes AiBTC.BOT")]
     if len(identity) != 1:
         raise ValueError(f"{prefix}llms.txt must identify AiBTC.BOT once")
@@ -114,12 +136,15 @@ def render(prefix):
     if not structure:
         raise ValueError(f"PSBT structure is missing in {swaps}")
     sections = [
-        "# AiBTC",
+        lead + "\n\n" + chapter,
         introduction.strip(),
         *[p for p in index if p.startswith("1 liquidity pool, 2 Swaps:")],
         identity[0],
         titled_page(swaps, structure[0].rstrip(), prefix),
     ]
+    # Some complete paragraphs also appear in the creator chapter or Build page.
+    # Keep the original introduction and agent guide verbatim, each only once.
+    shared_copy = lead_lines | set(creator_guide.splitlines()) | set(setup.splitlines())
     for page in PAGES:
         path = localized(page, prefix)
         body = read(path)
@@ -127,12 +152,15 @@ def render(prefix):
             body = before.rstrip() + "\n\n" + after.lstrip()
         elif page == BUILD and MARKET_DATA in body:
             body = body.split(MARKET_DATA, 1)[0].rstrip()
+        if page in ("docs/ai-feed-iao.md", BUILD):
+            body = "\n\n".join(p for p in body.split("\n\n") if p not in shared_copy)
         sections.append(titled_page(path, body, prefix))
 
     _, separator, reference = read(BUILD).partition(MARKET_DATA)
     if not separator:
         raise ValueError(f"{MARKET_DATA} section is missing in {BUILD}")
     sections.append(titled_page(BUILD, separator + reference, prefix))
+    sections.extend([setup, creator_guide])
     return ("\n\n".join(sections) + "\n").encode("utf-8")
 
 

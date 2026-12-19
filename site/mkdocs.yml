@@ -35,6 +35,7 @@ hooks:
 extra:
   zh_nav:
     - 快速了解: zh/README.md
+    - "刷 AI 与 IAO": zh/docs/ai-feed-iao.md
     - 平台指南:
         - 账户、钱包与地址: zh/docs/guide/01-accounts-wallets-addresses.md
         - 创建发射: zh/docs/guide/02-create-launch.md
@@ -67,6 +68,7 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Quick guide: README.md
+  - "AI Feed & IAO": docs/ai-feed-iao.md
   - Platform guide:
       - Accounts, wallets & addresses: docs/guide/01-accounts-wallets-addresses.md
       - Create & launch: docs/guide/02-create-launch.md
