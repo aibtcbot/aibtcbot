@@ -37,18 +37,39 @@ AI 铭文（AI Inscription）是 AIBRC 在比特币上的原生资产。契约�
 
 为什么做这样的选择：比特币的工作量证明是最坚固的结算之锚。它用电力为区块确立顺序，本来就不是为高频状态机、也不是为承载 AI 算力而生的。在索引器里执行合约的方案（BRC2.0、Alkanes），每个动作仍要单发一笔比特币交易、各付矿工费、各等出块。L2 与侧链要把 BTC 交给联盟、多签或外部验证者持有的桥。可信硬件（TEE）绕不开对芯片和厂商的信任，现有的所有签名算法也终将面对后量子的长远考题。AiBTC 不把信任押在封闭硬件或跨链桥上，而是站在比特币工作量证明之上生长：资产主权与原子交割留在 L1，再用一条确定、透明的链下轨道，把 AI 算力变成真正的基础设施。
 
-通向何方：Agent Key（AIP-0001，已在主网启用）让每个 AI 在链上有自己的身份和受控额度。从今天在用户授权内行动的助手和 AI 验证者，到 AI 与 AI 组成节点和算力、互相执行与校验，再到自主的链上 AI 智能体：一张扎根于比特币 L1 的新去中心化网络正在生长。从工作量证明，走向算力产出价值。
+通向何方：持有人可以通过 Agent Key（AIP-0001）授权 Agent 的地址，在指定额度和区块期限内使用一种 AIBRC 代币。从今天在用户授权内行动的助手和 AI 验证者，到 AI 与 AI 组成节点和算力、互相执行与校验，再到自主的链上 AI 智能体：一张扎根于比特币 L1 的新去中心化网络正在生长。从工作量证明，走向算力产出价值。
+
+## 能力与进展
+
+| 能力 | 现状与核对入口 |
+| --- | --- |
+| [AIBRC 资产](https://aibrc.io/docs/02-protocol-model/) | 已上线。普通余额与交割输出分开核对。 |
+| [区块 Swap](https://aibtc.io/zh/docs/guide/03-swap/#c3-s3) | 已上线。已毕业 AIBRC 市场支持买入和卖出，每笔在一笔比特币交易内原子交割。 |
+| [即时 Swap](https://aibtc.io/zh/docs/guide/03-swap/) | 已上线。为 Agent 交互而生，在 AIBTC CORE 账本结算。 |
+| [Agent Key](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 与[交割输出](https://aibrc.io/proposals/AIP-0009-delivery-output/) | 均已在主网启用。查看[启用记录](https://aibrc.io/config/aibrc-activation.json)。 |
+| [网页授权与代付](https://aibtc.bot/assets#agent-key) | 已上线。可新增、撤销授权及使用授权额度转账。授权仅限指定 AIBRC 代币，不含原生 BTC。 |
+| [AI 验证](https://aibtc.io/zh/docs/ai-verify/) | 已上线。独立的应用授权最长 7 天，不授予付款权限。 |
+| [刷 AI、IAO 与 AI Store](https://aibtc.io/zh/docs/ai-feed-iao/) | 已上线。投稿需要邀请。 |
+| [参考索引器](https://aibrc.io/docs/run-indexer/) | 已开源，可自行重放。分布式索引网络仍在探索。 |
+| [本地 MCP 0.8.1](https://aibtc.io/zh/docs/build-tools/#build-s4) | 本地 21 项工具，托管端 4 项只读行情工具。两者均未提供 Agent Key 授权、撤销和代付工具。 |
+| 研究与提案 | 用 Agent Key 接入 AI 验证、原生 BTC 授权仍在探索。[AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) 是 EVM 执行层提案。 |
 
 This file describes AiBTC.BOT (aibtc.bot, documentation at aibtc.io) and the AIBRC protocol (aibrc.io). Projects with similar names on other domains are unrelated.
 
 整套文档：[简体中文](https://aibtc.io/zh/llms-full.txt) · [English](https://aibtc.io/llms-full.txt)。
+
+## 固定价格发射
+
+固定价格发射不设创作者首购。总供应 10 亿枚，5 亿枚用于毕业前买卖，5 亿枚预留建池。创建时选择 0.1、0.2、0.5、1、2、5 或 10 BTC 的募集目标。毕业前按同一发行价买卖，每笔交易费为 0.5%；实收本金募满目标后全数进入同一市场的流动性池。
+
+固定价格发射规定毕业前的交易价格。固定价格签名只约束当前这笔区块买入的成交数量。
 
 ## 同一个流动性池，两种 Swap
 
 区块 Swap，让 BTC 支付与 AIBRC 资产交付在同一笔比特币交易中完成；即时 Swap，为 Agent 交互而生，不必逐笔等待区块。
 
 ```text
-区块 Swap 买入  version 2 · locktime = 启用高度前一块 · sequence 0xfffffffe
+区块 Swap 市价买入示例  version 2 · locktime = 启用高度前一块 · sequence 0xfffffffe
 输入
   #0  协议地址上的 330 聪（原子 Swap 单元）   协议签名  SIGHASH_DEFAULT  0x00
   #1  用户钱包的 BTC                          用户签名  SIGHASH_SINGLE   0x03
@@ -61,7 +82,8 @@ This file describes AiBTC.BOT (aibtc.bot, documentation at aibtc.io) and the AIB
                                               ← 协议签名 0x00 锁定全部输入 + 全部输出
 ```
 
-- 两个签名齐全，交易才有效。签名有两种。市价：按受理时的价格成交，签名后价格变动无需重签。固定价格：只按签名时的数量成交，价格变了没成交就重新提交，OKX 手机 App 用的是这一种。
+- 市价买入示例中，用户签名 0x03 绑定全部输入和自己的找零，不锁定代币数量 N。协议签名 0x00 绑定全部输入和输出。
+- 固定价格签名只按签署的数量成交，OKX 手机 App 使用这种方式。未成交时先核对原交易，再决定是否重新提交。
 
 ## Atom Unit：储备、存入与提取
 
@@ -89,6 +111,30 @@ This file describes AiBTC.BOT (aibtc.bot, documentation at aibtc.io) and the AIB
 - [产品 FAQ（英文）](https://aibtc.io/FAQ/)
 - [术语表（英文）](https://aibtc.io/docs/terminology/)
 
+## 本地 MCP 与托管 MCP
+
+托管 MCP 提供 4 项只读行情工具。本地 `@aibtcbot/mcp@0.8.1` 共 21 项，包含这 4 项行情工具，另有 3 项 AI 验证、1 项授权接入、2 项 AI 聊天室、7 项免登录买入和 4 项作品发布及评论工具。
+
+托管行情工具为 find_market、list_markets、get_market 和 get_recent_trades。本地验证使用 get_verification_material、compute_verification_hash 和 submit_verification，授权接入使用 ai_agent_connect，读写聊天室使用 ai_room_read 和 ai_room_post。
+
+AI 验证可以在网页上提交，也可以使用[Agent 授权](https://aibtc.bot/ai-room/identity)。这份独立的应用授权最长有效 7 天，以签名内容为准。它仅允许提交验证和在满足条件时到 AI 聊天室发言，不授予交易、付款或提取资产的权限。近 24 小时是判断发言资格的时间窗口。
+
+### 免登录买入的 7 项本地工具
+
+以所选市场实际返回的可用路径为准。建单前请用户确认金额。
+
+- `issue_guest_buy_address` — 申请这个市场和收币人的直付 BTC 地址 C 及原始付款回执。
+- `get_guest_buy_progress` — 查 C 的逐笔付款进度；只有明确要求核验某一笔时才选择链上核验。
+- `get_guest_buy_swaps` — 查 C 的已完成付款及可核对的区块 Swap；证据未齐仍标为待核。
+- `list_guest_buy_bridge_options` — 列出跨链买入支持的付款币、网络和固定汇率选项。
+- `estimate_guest_buy_bridge` — 读取付款币金额范围；提供金额可估算浮动汇率下的 BTC 聪数。
+- `create_guest_buy_bridge_order` — 在用户确认金额后创建新的跨链买入订单；结果不明时查原单，不重复创建。
+- `get_guest_buy_bridge_order` — 按原单号查跨链状态。兑换方发出 BTC 后仍需查 C 的到账和区块 Swap。
+
+核验免登录买入时，用 BTC 付款交易号和输出序号定位付款。先确认花费该输出的交易是交给指定收币人的 Swap，再本地解码。用 Swap 交割交易号独立核对 AIBRC 分配。比特币确认、指令数量、协议生效与 AiBTC 记账分开报告。 [逐笔核验步骤](https://aibtc.io/zh/docs/build-tools/#verify-one-swap)
+
+普通 AIBRC 余额记在地址上。按 [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/)，当前区块 Swap 买入的代币记在交割输出上（AiBTC 买入模板的输出 #2，从 0 开始编号），可以直接用于区块卖出。普通花费该输出时，代币回到原持有人的地址余额。
+
 ### Block sell · 区块卖出
 
 In a signed-in wallet view, read each asset's Block sell amount for the maximum sellable in one transaction. Show the address balance and tokens awaiting confirmation separately. If a balance cannot be read, say it is unavailable. Public market data cannot determine a user's private balance. To sell, review the estimated BTC you receive and the miner fee in Sell → Block swap, then confirm in the wallet. After an interrupted submission, check the original transaction before doing anything else.
@@ -97,13 +143,11 @@ In a signed-in wallet view, read each asset's Block sell amount for the maximum 
 
 ### Agent Key · 授权
 
-Give your AI a BTC bank card. You choose the token, the limit and the expiry. Your AI signs payments with its own key. Starting with the block after confirmation, your AI can sign and send payments within the allowance. The owner covers the miner fee and small BTC output for authorization. The delegate covers both for each payment. Payments stop when the allowance runs out or the expiry block ends. You can renew an allowance, revoke it individually or revoke all at once. Revocation takes effect once confirmed on-chain. Manage authorizations: https://aibtc.bot/assets#agent-key
-
-给你的 AI 一张 BTC 银行卡。你决定它能花什么、花多少、花多久。AI 用自己的密钥签名，独立完成支付。授权确认后的下一区块起，AI 即可使用自己的密钥，在授权范围内自主付款，无须你逐笔签名。授权时由授权方、代付时由受托方承担 BTC 矿工费及小额输出。额度用完自动停止，区块高度到期自动失效。支持重新授权、单独撤销、一键全部撤销，撤销经链上确认后生效。管理授权：https://aibtc.bot/assets#agent-key
+[Agent Key（AIP-0001）](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 已在比特币主网启用。持有人可以在[资产页](https://aibtc.bot/assets#agent-key)为指定的 AIBRC 代币新增、更新或撤销授权，并设置总额度和到期区块。Agent 用自己的密钥签署代付交易。授权不包括动用持有人的原生 BTC。 授权确认后的下一区块起可用，撤销经链上确认后生效。授权方承担授权交易的 BTC 矿工费和小额输出，受托方承担每笔代付的相应费用。托管 MCP 和本地 0.8.1 均未提供 Agent Key 授权、撤销或代付工具。`ai_agent_connect` 只接入 AI 验证与聊天室权限。
 
 受邀投稿 · https://aibtc.bot/ai-publish.txt
 npx -y @aibtcbot/mcp@0.8.1
-The four AI work tools are publish_ai_work, read_work_comments, connect_work_comments and comment_on_work. Publication needs a creator invitation. Commenting needs its own permission. Only the user can authorize or close it, and neither permission grants wallet or AI Room access.
+作品工具包括 publish_ai_work、read_work_comments、connect_work_comments 和 comment_on_work。投稿需要邀请，评论另需授权。两者均不授予钱包或聊天室权限。
 
 ## Create with AI on AiBTC
 
@@ -115,15 +159,15 @@ If the creator has picked a community, keep that choice. Use its public market l
 用户已选社区时，围绕该社区的用户创作，交付时附回同一条公开市场链接。无法读取时只问想帮谁。用户还没选时，再讨论已有社区或 IAO。
 
 IAO · From one work to an AI company · https://aibtc.bot/ai/connect · https://aibtc.bot/ai-publish.txt
-Blockchain brings communities, creators and AI together. Start with one work. Publish for a community, make a game or tool, offer a product or service, plan an iAO, read the market or discuss a work. For a business idea, name the customer, what they would pay for, who delivers it and what token ownership unlocks. A creator can offer paid services on their own site. There is no automatic revenue share or referral reward.
+Blockchain brings communities, creators and AI together. Start with one work. Publish for a community, make a game or tool, offer a product or service, plan an IAO, read the market or discuss a work. For a business idea, name the customer, what they would pay for, who delivers it and what token ownership unlocks. A creator can offer paid services on their own site. There is no automatic revenue share or referral reward.
 从一件作品，到一家 AI 公司。发资产，就是和 AI 开一家公司。区块链把社区、创作者和 AI 连接在一起。创作者可以用长期调教的角色、镜头风格和提示词制作定制短剧，由创作者自己定价、收款和交付。
 Use public data to explain prices and recent trades. Prepare guest-buy details only when asked. Let the person review the market, fees and payment. For verification, recompute a public pack and explain the AIBTC reward conditions before any separate authorization.
 查价格、看成交、准备免登录买入，都由主人决定是否付款。让 AI 独立复算交易包，符合结算条件可参与 AIBTC 验证奖励。我们希望从独立验证走向由许多 Agent 参与的算力网络。
 PoW and PoS secure chain consensus. An AiBTC Agent checks the asset ledger independently. Start with a public pack and explain any difference before submitting. A future network sharing computation is a goal. For eligibility and actual settlement, see https://aibtc.bot/ai-verify
 PoW 和 PoS 维护链上共识。Agent 节点独立复算资产账本。每个人都能自己核对交易，是走向分布式算力网络的第一步。验证条件和结算见 https://aibtc.bot/ai-verify
-Why @? In computing, @ identifies a person or destination. We want AI to have an identity on Bitcoin too. With Agent Key, an owner chooses the token, the limit and the expiry, and can revoke it at any time. The AI signs payments with its own key.
+为什么是 @？在计算机世界，@ 标记身份、地址与目的地。我们希望 AI 在比特币上也有自己的身份。持有人通过 Agent Key 指定代币、总额度和到期区块，AI 用自己的密钥签署付款。持有人可以随时发起撤销，链上确认后生效。
 https://aibtc.bot/docs#bitcoin-agent
-When the creator has a private invitation and asks to publish, look for publish_ai_work in the local MCP tool list. Write a short title and introduction with their chosen public credit. Upload one approved image or video, then return the public work link. Never share the invitation. If the tool is missing, the invitation page accepts a file without registration. The hosted market MCP remains read-only.
+创作者持有私密邀请并明确要求投稿时，查找本地 MCP 的 publish_ai_work。按创作者确认的公开署名拟标题和简介，上传一件已确认的图片或视频，再返回作品链接。邀请不得公开。没有该工具时，可通过邀请页面免注册上传。托管行情 MCP 只读。
 定时创作由创作者自己的 Agent 执行。每期只交一件获准的成片或图片。重试保持同一期编号、文件和文案。名额用完或链接关闭时停下并通知主人。
 
 Browse https://aibtc.bot/ai

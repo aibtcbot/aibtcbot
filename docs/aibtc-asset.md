@@ -51,6 +51,8 @@ When a proposal opens, platform and on-chain wallet balances are snapshotted. Ba
 
 @AIBTC confers no right to returns or dividends and no ownership of the platform or its protocols. Buybacks on this page only describe actions executed under public rules and are not a commitment to any future purchase. The rules can change by proposal, and every change is recorded under a new rulesetHash. Buybacks may affect the token's market price. Digital asset prices are highly volatile and can go to zero. Only commit what you can afford to lose.
 
+> **Account model.** The description of unbound balances below applies to ordinary balances. [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/) also supports units assigned to specific Bitcoin outputs.
+
 ## Why We Build @BTC
 
 @ is AiBTC: AI at Bitcoin.

@@ -76,6 +76,6 @@ AI 可以准备项目、权益与内容计划。由你核对资产归属、费�
 
 在计算机世界，@ 标记身份、地址与目的地。我们希望 AI 也有自己的身份，让人知道是谁创作、谁验证、谁在行动。
 
-Agent Key 让主人指定资产、额度和期限，随时撤销授权。
+Agent Key 已在主网启用。持有人指定 AIBRC 代币、总额度和到期区块，随时可以发起撤销，链上确认后生效。
 
 [Agent Key](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)

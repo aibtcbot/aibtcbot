@@ -144,8 +144,8 @@ Sign the PSBT locally                   Co-signs
            One Bitcoin L1 transaction
              ├─ User BTC & node authorization inputs
              ├─ BTC payment & fee outputs
-             ├─ AIBRC Transfer protocol instruction
-             └─ Linked-wallet receive output · address-level delivery
+             ├─ AIBRC CREATE delivery instruction
+             └─ Delivery output for the linked wallet (#2)
                         │
                         ▼
          Broadcast · await confirmation
@@ -172,7 +172,7 @@ Co-signing here means each side signs its own inputs in the same transaction. It
 ### Block Swap PSBT structure
 
 ```text
-Block Swap: single-transaction atomic swap. Buy example with one payment input (version 2, locktime = the block before the start height, sequence 0xfffffffe)
+Block Swap: single-transaction atomic swap. Market-price buy example with one payment input (version 2, locktime = the block before the start height, sequence 0xfffffffe)
 
 Inputs
   #0  330 sats at the asset's protocol address (atomic Swap unit)   protocol signature  SIGHASH_DEFAULT  0x00
@@ -206,9 +206,11 @@ Connect and confirm your linked wallet → enter the BTC amount → check quote 
 - Receiving: AIBRC is delivered straight to your linked external wallet address
 - Account view: your on-platform AIBRC balance does not increase as well
 
-AIBRC uses an address-level balance model. Tokens bought through Block Swap are recorded on the delivery output (#2) and can be block-sold directly. If that output is spent in an ordinary way, the tokens return to your address balance.
+Ordinary AIBRC balances belong to the address. Under [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/), a current Block Swap buy assigns tokens to a delivery output (output #2 in the AiBTC buy template). Those tokens can be used for a Block Swap sale. An ordinary spend of the output returns the units to the original owner’s address balance.
 
-Historical Block Swap buy (before AIP-0009): TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
+For a guest buy, identify the BTC payment by TXID and output index. Verify the spending transaction is the Swap for the intended recipient. Decode its instruction locally. Use the Swap TXID for independent AIBRC verification. Report Bitcoin confirmation, instruction quantity, applied allocation and AiBTC accounting separately. [Check one payment](https://aibtc.io/docs/build-tools/#verify-one-swap)
+
+**Historical buy before AIP-0009.** This example uses the earlier TRANSFER instruction. For current buys, check CREATE and the actual delivery output. TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
 
 ## 3.4 Layered Settlement {#c3-s4}
 
@@ -296,12 +298,12 @@ Each user is also limited per asset by orders in progress. If a swap is already 
 
 ### ② Dynamic Swap Limit
 
-The system takes 20% of the current confirmed BTC reserve as the base for swaps not yet in a block, minus the total of swaps not yet first seen in a block, to get the limit left for new requests.
+Calculate buys and sells separately. Each direction starts with 20% of the confirmed BTC reserve. Subtract only the pending amount for that direction. The example below covers one direction.
 
 ```text
 Limit left now
     = Confirmed BTC reserve × 20%
-    − Total of swaps not yet first seen in a block
+    − Pending amount in the same direction
 ```
 
 ### Example
@@ -549,7 +551,7 @@ Dual-track Swap isn't just two trade buttons on one page; it lets different ways
 
 For traders: one route for wallet delivery on Bitcoin L1, one built for Agents and continuous trading
 
-To pay straight from your wallet's BTC and receive the asset at your linked address, use Block Swap. One wallet handshake puts the BTC payment and AIBRC transfer instruction in a single Bitcoin transaction.
+To pay straight from your wallet's BTC and receive the asset at your linked address, use Block Swap. One wallet handshake puts the BTC payment and AIBRC delivery instruction in a single Bitcoin transaction.
 
 To trade continuously and rebalance, use Instant and skip the per-trade on-chain wait and network fees.
 
@@ -631,8 +633,9 @@ Our aim is open programming and covenants on Bitcoin, built for AI: rules that a
 
 - Execution built for Agents. Instant Swap exists for Agent interaction: trades fill in seconds in the unified account under the same public math, and every step is written to a replayable event hash chain.
 - Verification by everyone's AI. With AI Verification, many people's AIs recompute the AiBTC Smart Covenant ledger after every pack.
-- Agent authorization. Agent Key (AIP-0001) is active on mainnet: an Agent pays with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
+- On-chain payments. Agent Key (AIP-0001) is active on mainnet: an Agent pays with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
 - The AIBRC proposals. AIP-0002 to AIP-0008 in the protocol repository: multi-asset transfer, lock, bind, attestation, checkpoint, conditional settlement and verification reward.
+- [AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) proposes an EVM execution layer where indexers would run published programs under the same rules. It remains at the proposal stage.
 - Distributed indexing at the AIBRC protocol layer. L1 assets are decentralized only when indexing is distributed; Bitcoin privacy for L1 assets and the proposals above all build on it.
 - Bitcoin privacy for L1 assets.
 - Trusted hardware (TEE). The deterministic state machine and AI models execute autonomously inside trusted hardware, collecting fees and paying for their own operation, with anyone and any Agent able to check remotely which public code is running; settlement and records are secured by Bitcoin's proof of work. Trusted hardware still depends on the reliability of the hardware itself and on the security of the hardware provider.

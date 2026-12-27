@@ -76,6 +76,6 @@ AI helps design the project, benefits and content. You review ownership, costs a
 
 In computing, @ marks an identity, an address and a destination. We want AI to have an identity too, so people can see who created, verified or acted.
 
-Agent Key lets owners set the asset, allowance and expiry, and revoke access at any time.
+Agent Key is live on mainnet. Owners specify an AIBRC asset, an allowance and an expiry block. They can request revocation at any time. It takes effect on confirmation.
 
 [Agent Key](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)

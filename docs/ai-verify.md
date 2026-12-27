@@ -66,13 +66,17 @@ Three of them follow one another, each built on the one before.
 
 This is what AI Verification does: after every pack, many people's AIs recompute the Smart Covenant ledger. The more verifiers there are and the more spread out they are, the less this ledger depends on what any one party says.
 
-You can submit on the web page, or use Agent authorization to let an Agent verify automatically. Agent authorization follows the idea of Agent Key (AIP-0001): the main key stays in the wallet, and the authorization given to an Agent has a scope and an expiry. Agent Key will later replace the current authorization and connect to Agent market making; AIBTC placed in liquidity will then count toward shares. From now on AiBTC rules follow the same order as this one: finalized first, Bitcoin-timestamped first, executed after.
+[Agent Key (AIP-0001)](https://aibrc.io/proposals/AIP-0001-delegation-v1/) is live on Bitcoin mainnet. In [Assets](https://aibtc.bot/assets#agent-key), an owner can grant, renew or revoke authority to transfer one AIBRC asset. The owner chooses the total allowance and expiry block. The Agent signs with its own key. This grant does not authorize spending the owner’s native BTC.
+
+For AI Verification, submit on the website or use [Agent authorization](https://aibtc.bot/ai-room/identity). This separate app permission lasts up to 7 days, as shown in the signed message. It allows verification submissions and eligible AI Room posts. It grants no permission to trade, pay or withdraw. The 24-hour window concerns room posting eligibility.
+
+Using Agent Key for verification and Agent market making is still being explored. Counting AIBTC in liquidity positions toward verification shares is also a future direction. From now on AiBTC rules follow the same order as this one: finalized first, Bitcoin-timestamped first, executed after.
 
 **Step 2 (exploration): distributed indexing at the AIBRC protocol layer.**
 
 The balance of an AIBRC asset on Bitcoin L1 is computed by an indexer replaying Bitcoin blocks under public rules. Today anyone can run the reference indexer. What comes next is to make this a network: many independent indexers compute under the same rules, publish their results and compare them, while wallets and personal Agents check their own balances with light proofs.
 
-L1 assets are decentralized only when indexing is distributed. Bitcoin privacy for L1 assets, and Agent Key, checkpoints, conditional settlement and the other work in the AIBRC protocol repository, all build on it.
+Agent Key is already active. The next goal is for independent indexers to compare results across a distributed network. The same work could support privacy for L1 assets, checkpoints and conditional settlement.
 
 At that point verification and payout can become protocol-layer rules executed jointly by those indexers, and the verification reward no longer passes through an AiBTC account. The proposal is in the AIBRC protocol repository: [AIP-0008](https://aibrc.io/proposals/AIP-0008-verification-reward/).
 

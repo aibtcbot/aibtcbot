@@ -146,8 +146,8 @@ AIBTC双轨 Swap 不只是提供两种操作入口，而是让账户交易的效
             同一笔 Bitcoin L1 交易
              ├─ 用户 BTC 与 Atom Unit 授权输入
              ├─ BTC 支付及相关费用输出
-             ├─ AIBRC Transfer 协议指令
-             └─ 绑定钱包接收输出与地址级交付
+             ├─ AIBRC CREATE 交割指令
+             └─ 绑定钱包的交割输出（#2）
                       │
                       ▼
                 广播 · 等待确认
@@ -172,7 +172,7 @@ AIBTC双轨 Swap 不只是提供两种操作入口，而是让账户交易的效
 ### 区块 Swap 的 PSBT 结构
 
 ```text
-区块 Swap 买入  version 2 · locktime = 启用高度前一块 · sequence 0xfffffffe
+区块 Swap 市价买入示例  version 2 · locktime = 启用高度前一块 · sequence 0xfffffffe
 输入
   #0  协议地址上的 330 聪（原子 Swap 单元）   协议签名  SIGHASH_DEFAULT  0x00
   #1  用户钱包的 BTC                          用户签名  SIGHASH_SINGLE   0x03
@@ -204,9 +204,11 @@ AIBTC双轨 Swap 不只是提供两种操作入口，而是让账户交易的效
 - 资产接收：AIBRC 直接交付至绑定的外部钱包地址
 - 账户口径：不会同时增加站内账户的 AIBRC 余额
 
-AIBRC 采用地址级余额模型。区块 Swap 买到的代币先记在交割输出（#2）上，可以直接用来区块卖出；这枚输出被普通花掉时，代币自动回到你的地址余额。
+普通 AIBRC 余额记在地址上。按 [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/)，当前区块 Swap 买入的代币记在交割输出上（AiBTC 买入模板的输出 #2，从 0 开始编号），可以直接用于区块卖出。普通花费该输出时，代币回到原持有人的地址余额。
 
-历史买入示例（AIP-0009 启用前）：交易号 [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) 收录于比特币区块 978649。核对 BTC 付款时，查看从 0 开始编号的输出 #3，金额为 120,177 聪。核对资产交付时，解码输出 #0 的 OP_RETURN 中的 AIBRC Transfer 指令。资产定位 (976766, 811) 对应 AIBTC，该指令将 7,710,351,452,608 基础单位（77,103.51452608 AIBTC）分配给输出 #2。[AiBTC 浏览器记录 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) 记录了同一交易号和金额。
+核验免登录买入时，用 BTC 付款交易号和输出序号定位付款。先确认花费该输出的交易是交给指定收币人的 Swap，再本地解码。用 Swap 交割交易号独立核对 AIBRC 分配。比特币确认、指令数量、协议生效与 AiBTC 记账分开报告。 [逐笔核验步骤](https://aibtc.io/zh/docs/build-tools/#verify-one-swap)
+
+**历史买入示例（AIP-0009 启用前）**　这笔交易使用旧版 TRANSFER。核对当前买入时，请查 CREATE 和实际交割输出。交易号 [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) 收录于比特币区块 978649。核对 BTC 付款时，查看从 0 开始编号的输出 #3，金额为 120,177 聪。核对资产交付时，解码输出 #0 的 OP_RETURN 中的 AIBRC Transfer 指令。资产定位 (976766, 811) 对应 AIBTC，该指令将 7,710,351,452,608 基础单位（77,103.51452608 AIBTC）分配给输出 #2。[AiBTC 浏览器记录 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) 记录了同一交易号和金额。
 
 ## 3.4 确认分层 · Layered Settlement {#c3-s4}
 
@@ -294,12 +296,12 @@ AiBTC 通过待入池感知定价，将已确认储备与有效待入池影响�
 
 ### ② 动态兑换额度 · Dynamic Swap Limit
 
-系统以当前已确认 BTC 储备的 20% 作为未入块兑换的额度基础，减去尚未首次观察到入块的兑换总额占用，计算新请求可使用的剩余额度。
+买入与卖出分别计算。每个方向的额度基础都是已确认 BTC 储备的 20%，只扣除该方向尚未首次入块的占用。下例按一个方向计算。
 
 ```text
 当前剩余额度
     ＝ 已确认 BTC 储备 × 20%
-    － 尚未首次观察入块的兑换总额占用
+    － 同方向尚未首次入块的兑换总额占用
 ```
 
 ### 计算示例
@@ -594,6 +596,8 @@ AIBRC 根资产承接核心交易与流动性，同源协议与外部应用保�
 Agent 交互与独立验证属于持续演进方向，不代表当前已向任意第三方 Agent 开放全部接口或自动交易权限。用户授权仍是执行边界。
 
 让账户交易连接链上价值，让钱包授权连接共同市场，让人与 Agent 围绕同一套资产语言参与比特币生态
+
+[AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) 提议由索引器按相同规则执行公开程序。这项 EVM 执行层设计仍处于提案阶段。
 
 ## 3.12 区块 Swap：交易被替换（RBF）、双花或遇到区块重组，会怎样？ {#c3-s12}
 
