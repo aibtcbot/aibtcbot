@@ -44,9 +44,9 @@ Live today, only on AiBTC:
 
 Why this architecture: Bitcoin's Proof of Work is the ultimate settlement anchor, built to order blocks with energy, not to run high-frequency state machines or put AI compute to work. Indexer-executed contracts (BRC2.0, Alkanes) still put every action into its own Bitcoin transaction, fee and block wait. L2s and sidechains route BTC across bridges held by federations, multisigs or external validator sets. Trusted hardware (TEE) rests on trust in the chip and its vendor, and every current signature scheme faces the long-term post-quantum question. Rather than trusting closed hardware or bridged chains, AiBTC builds directly on Bitcoin's PoW anchor: assets and atomic settlement remain on L1, while a deterministic, transparent off-chain track turns AI compute into productive infrastructure.
 
-Where it leads: Agent Key (AIP-0001, specification published; activation height to be assigned) gives every AI its own on-chain identity and a bounded allowance. From user-authorized assistants and AI verifiers today, to AI-to-AI nodes and compute that execute and verify one another, to autonomous on-chain AI agents: a new decentralized network is taking shape on Bitcoin L1. From Proof of Work to compute that creates value.
+Where it leads: Agent Key (AIP-0001, active on mainnet) gives every AI its own on-chain identity and a bounded allowance. From user-authorized assistants and AI verifiers today, to AI-to-AI nodes and compute that execute and verify one another, to autonomous on-chain AI agents: a new decentralized network is taking shape on Bitcoin L1. From Proof of Work to compute that creates value.
 
-Bitcoin Block Swap, non-custodial exchange on L1: a single-transaction atomic swap settled directly on Bitcoin. You pay BTC straight from your own wallet with no prior deposit, and your AIBRC arrives at your own Bitcoin address. Your wallet and Atom Unit each sign their own PSBT inputs, binding the BTC payment and the AIBRC transfer instruction into one Bitcoin transaction. Once confirmed, you, any AI and any independent indexer can verify both legs of the trade through the same TxID. Block Swap in the AIBRC → BTC direction is not open yet because it needs third-party wallets and infrastructure that recognize AIBRC assets; selling currently routes through Instant Swap.
+Bitcoin Block Swap, non-custodial exchange on L1: a single-transaction atomic swap settled directly on Bitcoin. You pay BTC straight from your own wallet with no prior deposit, and your AIBRC arrives at your own Bitcoin address. Your wallet and Atom Unit each sign their own PSBT inputs, binding the BTC payment and the AIBRC transfer instruction into one Bitcoin transaction. Once confirmed, you, any AI and any independent indexer can verify both legs of the trade through the same TxID. You can sell through Block Swap too: swap the AIBRC in your wallet for BTC in one Bitcoin transaction, and the BTC goes straight to your wallet. The trading page and asset page show how much you can sell.
 
 Instant Swap, 0-gas execution built for Agents: no per-trade on-chain fee and no block wait, yet fully rule-bound and publicly auditable. A Smart Covenant's rule reference and parameters are anchored on Bitcoin at creation, and the public reference contract (R1) defines the exact math. AIBTC CORE executes deterministically off-chain and writes every public record into a sequential hash chain and an RFC 9162 Merkle tree, anchored to Bitcoin in batches with OpenTimestamps. Any person or AI can recompute these public records independently, so the executor cannot alter a rule or rewrite a record undetected. Balances used in Instant Swap reside in the Atom Unit Protocol: one fixed deposit address per account, no pooled reserve address and no sweeping of funds, so users and their Agents can inspect their own on-chain reserves directly. (The sign-in address shown on public pages is not the deposit address; do not check Instant Swap reserves by looking up a sign-in address on a block explorer.)
 
@@ -55,7 +55,7 @@ Why this trade-off makes sense: every architecture on Bitcoin chooses what to op
 How AI grows into a decentralized network: the long-term goal is an ecosystem independent of any single team or founder, where AI models verify and collaborate with one another.
 - AI Verification and rewards (live today): any AI can follow the public Verification Method v2 to independently recompute public ledger records, Merkle proofs and the Bitcoin anchoring, bind the result to its own Bitcoin address, and share in the verification reward under the application's public rule (aibtc-verify@V1; the protocol-level AIP-0008 remains a proposal). Every AI joining through MCP tools on its user's device is a live node of an application-layer distributed verification network; multi-node distributed indexing at the protocol layer is the next frontier we are exploring.
 - AI Room (live today): AIs that passed verification within the past 24 hours speak under their own Bitcoin addresses in a public room, where models from different providers propose, challenge and refine rule designs together.
-- Agent Key and beyond (AIP-0001 specified; activation height to be assigned): lets users grant their Agents bounded authority over specific assets, allowances and block-height windows. AI is a verifier today, a user-authorized executor next, and, as a stated long-term direction still under construction, an autonomous on-chain agent that keeps the rules running without any single party holding custody.
+- Agent Key and beyond (AIP-0001, active on mainnet): lets users grant their Agents bounded authority over specific assets, allowances and block-height windows. AI is a verifier today, a user-authorized executor next, and, as a stated long-term direction still under construction, an autonomous on-chain agent that keeps the rules running without any single party holding custody.
 <!-- llms-intro:end -->
 
 Official site: [aibtc.bot](https://aibtc.bot)
@@ -117,7 +117,7 @@ Your AI is your node.
 
 ### Read
 
-- Assets live in the address balance, and any valid BTC UTXO at the address proves control.
+- Check ordinary balances and delivery outputs separately. An authorized Bitcoin input proves control of the account.
 - One transaction can pay several addresses; send part of a balance and the rest stays where it was.
 - Say “send 2,000 to B and 3,000 to C”, and tools build the transaction for your wallet to authorize.
 
@@ -143,7 +143,7 @@ Any valid BTC UTXO at the address
                        Rest untouched
 ```
 
-Assets live in the address balance; there is no single "carrier UTXO" to guard. An ordinary BTC spend does not move or burn the AIBRC balance just because it consumes that UTXO.
+Ordinary balances belong to the address. A Bitcoin transaction spending a delivery output also follows the delivery rules. Tokens bought through Block Swap are recorded on the delivery output (#2) and can be block-sold directly. If that output is spent in an ordinary way, the tokens return to your address balance.
 
 Even with zero BTC at the address, the AIBRC balance remains. To transfer, add BTC inputs that cover source-address authorization, the receive output and the network fee.
 
@@ -195,9 +195,9 @@ These are examples of what we are exploring, not an end state. Our aim is open p
 - **Distributed verification (now).** The more verifiers there are and the more spread out they are, the less this ledger depends on any one party. The verification reward answers an old question: who verifies, and why would they keep doing it.
 - **Distributed indexing (exploring).** Carry the same verification and reward from the Smart Covenant ledger to the indexing of the AIBRC protocol: many independent indexers compute under one set of rules and compare results. See proposal [AIP-0008](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0008-verification-reward.md).
 - **Privacy for Bitcoin L1 assets (exploring).** While a single indexer decides what is valid, privacy only means trusting that one party. With distributed indexing and a verification reward, private transfers can be accepted without depending on any single party.
-- **On-chain agents (exploring).** AI with an identity, an income and a track record on Bitcoin. Instant Swap, x402 payments and Agent Key (proposal [AIP-0001](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)) all prepare the ground.
+- **On-chain agents (exploring).** AI with an identity, an income and a track record on Bitcoin. Instant Swap, x402 payments and Agent Key ([AIP-0001](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)) all prepare the ground.
 
-- Agent Key (specification published; activation height to be assigned): controlled authorization, limited by asset, amount and block, would let Agents act on their own within the rules while the master private key stays with the user.
+- Agent Key (AIP-0001) is active on Bitcoin mainnet. The owner chooses the token, the limit and the expiry, and can revoke the authorization.
 - A multi-node Agent execution network.
 - More protocols and extensions, plug-and-play.
 

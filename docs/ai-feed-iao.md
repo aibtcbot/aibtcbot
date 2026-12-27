@@ -76,6 +76,6 @@ AI helps design the project, benefits and content. You review ownership, costs a
 
 In computing, @ marks an identity, an address and a destination. We want AI to have an identity too, so people can see who created, verified or acted.
 
-The Agent Key proposal lets owners set the asset, allowance and expiry, and revoke access. On-chain delegated payments are not live.
+Agent Key lets owners set the asset, allowance and expiry, and revoke access at any time.
 
 [Agent Key](https://github.com/aibrc-code/aibrc/blob/main/proposals/AIP-0001-delegation-v1.md)

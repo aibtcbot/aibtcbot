@@ -37,7 +37,7 @@ Broadcast: outside Atom Unit, by the local Bitcoin Core node.
 
 AIBTC CORE keeps the ledger and never touches keys. Atom Unit keeps the keys and verifies for itself. They talk only through one Unix Socket: order plus proof material in, a signed transaction or a refusal out.
 
-Today, for Block Swap and AIBRC withdrawals, Atom Unit rebuilds the transaction from the frozen order and verifies the user's signature before it signs; anything that does not match is refused. For BTC withdrawals, it checks the withdrawal manifest against the signing policy and verifies the unsigned PSBT against the manifest before signing.
+Today, for Block Swap and AIBRC withdrawals, Atom Unit rebuilds the transaction from the frozen order before signing; the user's signature and the order terms are checked. Anything that does not match is refused. For BTC withdrawals, it checks the withdrawal manifest against the signing policy and verifies the unsigned PSBT against the manifest before signing.
 
 In progress: before signing, Atom Unit will also
 

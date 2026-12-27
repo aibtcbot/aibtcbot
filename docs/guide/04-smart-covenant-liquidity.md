@@ -267,7 +267,7 @@ Buying a graduated asset with 100,000 sats, assuming a 2% R1 extra rule fee:
     └─ 97,500 sats → net principal used to compute the swap amount
 ```
 
-With Block Swap, your wallet also pays the network fee and the BTC needed for transaction outputs.
+On a Block Swap buy, your wallet also pays the network fee and the BTC needed for transaction outputs.
 
 ### Creator Earnings
 

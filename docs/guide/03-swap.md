@@ -4,7 +4,7 @@ Hybrid DEX Engine
 
 ### One pool, two Swaps
 
-Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet.
+Block Swap supports buying and selling AIBRC in graduated markets directly from an external wallet, with no deposit first.
 
 Instant Swap: Built for Agent interaction. Uses the available balance of the AiBTC account; deposit first if it is not enough.
 
@@ -16,9 +16,9 @@ Block Swap and Instant Swap serve different needs. They share the market and its
               ┌─────────────────┴─────────────────┐
               ▼                                   ▼
  Block Swap                               Instant Swap
- Wallet BTC → PSBT co-signing             Deposit if needed → account balance
+ Wallet BTC or AIBRC → PSBT co-signing    Deposit if needed → account balance
  │                                        │
- AIBRC → linked wallet                    Buy or sell → CORE updates balances
+ AIBRC or BTC → linked wallet             Buy or sell → CORE updates balances
  Delivered at 1 confirmation              Optional withdrawal
  Pooled at 2 confirmations
  │                                        │
@@ -31,7 +31,7 @@ Block Swap and Instant Swap serve different needs. They share the market and its
 
 | Trading route | How you trade | Where it completes |
 | --- | --- | --- |
-| **AiBTC Block Swap** | Pay from your BTC wallet and sign a PSBT. Your keys stay with you. | Bitcoin L1 · Swap at 1 block · Pool entry at 2 |
+| **AiBTC Block Swap** | Buy or sell from your Bitcoin wallet and sign a PSBT. Your keys stay with you. | Bitcoin L1 · Swap at 1 block · Pool entry at 2 |
 | **AiBTC Instant Swap** | Use your AiBTC balance. Fills in seconds with no Bitcoin network fee per fill. | Your AiBTC account |
 | **Uniswap v2, v3 and v4** | Swap against an on-chain liquidity pool with your wallet. | The pool's network |
 | **Peer-to-peer listings** | Pick an offer and trade with the seller. | The transaction for that offer |
@@ -42,18 +42,18 @@ Block Swap and Instant Swap serve different needs. They share the market and its
 
 ### Block Swap · Your wallet takes part directly
 
-For users who want to pay with BTC from an external wallet and keep the AIBRC they receive in their linked wallet.
+For users who want to buy and sell straight from an external wallet, with the BTC or AIBRC they receive staying in their linked wallet.
 
-- Funds: BTC in your external wallet. No deposit to AiBTC first.
-- Direction now: BTC → AIBRC
+- Funds: BTC or AIBRC in your external wallet, with no deposit to AiBTC first
+- Direction: buy and sell
 - Available for: graduated AIBRC markets
 - Authorization: wallet handshake, PSBT construction and co-signing by both sides
 - Asset goes to: your linked external wallet
-- Network fee: your wallet pays the network fee for that Bitcoin transaction
+- Network fee: on a buy, your wallet pays the network fee for that Bitcoin transaction; on a sell, the fee comes out of the BTC you receive
 
 During the bonding-curve stage, trade with Instant under curve rules; un-graduated AIBRC can't be withdrawn. After graduation the market moves to the V2 liquidity pool, and Block Swap and protocol withdrawal open.
 
-Block Swap in the AIBRC → BTC direction is not open yet because it needs third-party wallets and infrastructure that recognize AIBRC assets; selling currently routes through Instant Swap.
+You can sell through Block Swap too: swap the AIBRC in your wallet for BTC in one Bitcoin transaction, and the BTC goes straight to your wallet. The trading page and asset page show how much you can sell.
 
 To sell AIBRC from your wallet with Instant, first deposit it into your account through the AIBRC deposit flow.
 
@@ -127,9 +127,9 @@ Execution and on-chain confirmation each do their own job, so frequent trading d
 
 ## 3.3 Wallet Handshake & Single-transaction Swap · Block Swap {#c3-s3}
 
-Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet.
+The following example shows a wallet purchase with BTC.
 
-The BTC payment and AIBRC transfer instruction go into the same Bitcoin transaction.
+The BTC payment and AIBRC delivery instruction go into the same Bitcoin transaction.
 
 ```text
 Your external wallet                    Atom Unit
@@ -172,14 +172,14 @@ Co-signing here means each side signs its own inputs in the same transaction. It
 ### Block Swap PSBT structure
 
 ```text
-Block Swap: single-transaction atomic swap. Example with one payment input (version 2, locktime 0, sequence 0xfffffffe)
+Block Swap: single-transaction atomic swap. Buy example with one payment input (version 2, locktime = the block before the start height, sequence 0xfffffffe)
 
 Inputs
   #0  330 sats at the asset's protocol address (atomic Swap unit)   protocol signature  SIGHASH_DEFAULT  0x00
   #1  BTC from the user's wallet                                   user signature      SIGHASH_SINGLE   0x03
 
 Outputs
-  #0  OP_RETURN  AIBRC transfer instruction: asset, amount N -> output #2
+  #0  OP_RETURN  AIBRC delivery instruction: asset, amount N -> output #2
   #1  change -> user                              <- the user's 0x03 signature binds this one output
   #2  330 sats -> the user's registered wallet (receives the AIBRC)
   #3  payment X sats -> AiBTC receiving address
@@ -188,16 +188,16 @@ Outputs
 ```
 
 - User signature 0x03: signs the user's own BTC input; binds all inputs and the user's own change. It does not bind the amount N.
-- Protocol signature 0x00: at acceptance, N is set from the pool at that moment and is not below the user's stated minimum (within slippage). Atom Unit verifies, then signs the protocol input, binding all inputs and all outputs.
-- The transaction is valid only with both signatures. One TxID then verifies the BTC payment and a valid AIBRC transfer; whether the transfer is valid is decided by the AIBRC rules (settlement conditions: https://aibrc.io/docs/05-cross-protocol/#settlement-conditions-four-separate-questions). Beyond the slippage limit there is no fill and the user's BTC does not move.
-- Why the user's signature does not bind N: the pool can move between signing and confirmation, and binding N would make many swaps fail. The 0x03 signature still fixes the most BTC that can leave the user's wallet, because all inputs and the change output are bound.
+- Protocol signature 0x00: at acceptance, N is set from the pool at that moment. Atom Unit verifies, then signs the protocol input, binding all inputs and all outputs.
+- The transaction is valid only with both signatures. One TxID then verifies the BTC payment and a valid AIBRC transfer; whether the transfer is valid is decided by the AIBRC rules (settlement conditions: https://aibrc.io/docs/05-cross-protocol/#settlement-conditions-four-separate-questions).
+- There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The 0x03 signature still fixes the most BTC that can leave the user's wallet, because all inputs and the change output are bound.
 - Why the protocol cannot set N freely: N must follow the public pool state and rules at acceptance. The transaction and the pool records are public, so any indexer or AI can recompute N from the same TxID and show a deviation.
 
 ### Swap in One Bitcoin Transaction
 
-The BTC payment and the AIBRC transfer instruction go into the same transaction, instead of payment and token delivery as two separate transactions. Delivery must still satisfy AIBRC protocol rules; being signed or broadcast alone does not make it complete.
+On a buy, the BTC payment and the AIBRC delivery instruction go into the same transaction, instead of payment and token delivery as two separate transactions. Delivery must still satisfy AIBRC protocol rules; being signed or broadcast alone does not make it complete.
 
-### Requirements & Where Assets Go
+### Buying · Requirements & Where Assets Go
 
 Connect and confirm your linked wallet → enter the BTC amount → check quote & fees → sign in wallet → Atom Unit co-signs → Bitcoin Core broadcasts → delivered on-chain
 
@@ -206,9 +206,9 @@ Connect and confirm your linked wallet → enter the BTC amount → check quote 
 - Receiving: AIBRC is delivered straight to your linked external wallet address
 - Account view: your on-platform AIBRC balance does not increase as well
 
-AIBRC uses an address-level balance model. Transaction outputs take part in protocol receiving and authorization; tokens are not bound to a particular "carrier sat".
+AIBRC uses an address-level balance model. Tokens bought through Block Swap are recorded on the delivery output (#2) and can be block-sold directly. If that output is spent in an ordinary way, the tokens return to your address balance.
 
-Confirmed Block Swap example: TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
+Historical Block Swap buy (before AIP-0009): TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
 
 ## 3.4 Layered Settlement {#c3-s4}
 
@@ -348,7 +348,7 @@ Swap fees consist of the base trading fee, the covenant rule fee and the Bitcoin
 
 - Base rate: 0.5% (50 bps)
 - Buy or BTC → AIBRC swap: the fee comes out of the gross input; the net principal sets the swap amount
-- Instant sell: BTC output before fees is computed first, then the fee is deducted to settle net BTC
+- Sell: BTC output before fees is computed first, then the fee is deducted to settle net BTC
 
 ### Covenant Fee
 
@@ -365,7 +365,7 @@ For example, a 0.5% base fee plus a 2% R1 rule fee makes a 2.5% total trading fe
 
 Instant runs in the account state machine and does not broadcast a Bitcoin transaction per fill, so there's no on-chain network fee per trade.
 
-Block Swap broadcasts a Bitcoin mainnet transaction, and your external wallet pays the network fee.
+Block Swap broadcasts a Bitcoin mainnet transaction. On a buy, your wallet pays the network fee. On a sell, the fee comes out of the BTC you receive.
 
 - Default suggested rate: recommended fast rate +1 sat/vB
 - Minimum rate: 2 sat/vB
@@ -376,7 +376,7 @@ Block Swap broadcasts a Bitcoin mainnet transaction, and your external wallet pa
 Once you confirm a custom rate, the system won't raise it automatically if the recommended rate goes up later. A rate that is too low may mean a longer wait or fail submission checks; the result of that attempt is what counts.
 
 ```text
-Block Swap wallet spend
+Block Swap buy · wallet spend
     ├─ Gross swap amount
     │    ├─ Net swap principal
     │    ├─ 0.5% base trading fee
@@ -536,7 +536,6 @@ Recovery keeps the original trade constraints: it never raises the charge, and n
 
 - Quote expired: get a new quote, check it, then confirm.
 - Too many pending block swaps. Try again shortly.
-- The pending total is over 20% of pool liquidity. Try again shortly.
 - Order already in progress: handle or check the original order first.
 - Wallet signing failed: check the wallet and the original request to see whether a transaction was created.
 - Broadcast but unconfirmed: track the original transaction; don't pay again.
@@ -604,7 +603,7 @@ Block Swap settles the BTC payment and the AIBRC delivery in one Bitcoin transac
 
 ### 1. Funds and assets
 
-There is no "BTC paid, asset not received", and no "asset taken, BTC not paid".
+Payment and delivery are written into the same Bitcoin transaction, and one TxID verifies both.
 
 ### 2. Replacement or double-spend
 
@@ -616,7 +615,7 @@ An unconfirmed Block Swap is a public on-chain transaction that anyone can obser
 
 ### 4. The initial 20% limit
 
-Block Swaps not yet in a block are capped at 20% of the confirmed BTC reserve. The limit addresses swaps that are submitted and then cancelled, and bounds their effect on quotes. 20% is the initial value. The ratio will later follow market conditions and be decided by community proposals. Instant Swap is not subject to this limit.
+Block Swaps not yet in a block are capped at 20% of the confirmed BTC reserve, buys and sells counted separately. The limit addresses swaps that are submitted and then cancelled, and bounds their effect on quotes. 20% is the initial value. The ratio will later follow market conditions and be decided by community proposals. Instant Swap is not subject to this limit.
 
 ### 5. Reorgs
 
@@ -624,7 +623,7 @@ Delivered at 1 confirmation · pooled at 2, adding a confirmation buffer to pool
 
 ### 6. Price protection
 
-Price protection constrains the minimum received for your own trade.
+A fixed-price signature executes only at the amount you signed.
 
 ## What we are exploring
 
@@ -632,8 +631,8 @@ Our aim is open programming and covenants on Bitcoin, built for AI: rules that a
 
 - Execution built for Agents. Instant Swap exists for Agent interaction: trades fill in seconds in the unified account under the same public math, and every step is written to a replayable event hash chain.
 - Verification by everyone's AI. With AI Verification, many people's AIs recompute the AiBTC Smart Covenant ledger after every pack.
-- Agent authorization. Agent Key (AIP-0001, specification published; activation height to be assigned): an Agent places orders with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
-- The AIBRC proposals. AIP-0001 to AIP-0008 in the protocol repository: delegation, multi-asset transfer, lock, bind, attestation, checkpoint, conditional settlement and verification reward.
+- Agent authorization. Agent Key (AIP-0001) is active on mainnet: an Agent pays with its own working key, within an allowance and a validity period, while the main key stays in the wallet.
+- The AIBRC proposals. AIP-0002 to AIP-0008 in the protocol repository: multi-asset transfer, lock, bind, attestation, checkpoint, conditional settlement and verification reward.
 - Distributed indexing at the AIBRC protocol layer. L1 assets are decentralized only when indexing is distributed; Bitcoin privacy for L1 assets and the proposals above all build on it.
 - Bitcoin privacy for L1 assets.
 - Trusted hardware (TEE). The deterministic state machine and AI models execute autonomously inside trusted hardware, collecting fees and paying for their own operation, with anyone and any Agent able to check remotely which public code is running; settlement and records are secured by Bitcoin's proof of work. Trusted hardware still depends on the reliability of the hardware itself and on the security of the hardware provider.

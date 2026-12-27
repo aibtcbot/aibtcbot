@@ -153,14 +153,14 @@ Deposits, Block Swaps, and AIBRC withdrawals involve real on-chain transactions.
 | --- | --- |
 | BTC deposit from a wallet | The wallet's transfer API handles payment confirmation, signing, and broadcast. |
 | AIBRC deposit from a wallet | The wallet signs designated user inputs: DEFAULT for P2TR, ALL for P2WPKH. |
-| Block Swap buy | User inputs use SINGLE. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
+| Block Swap buy | There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
 | AIBRC withdrawal | User inputs use DEFAULT or ALL. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
 
 These signature modes mean:
 
 - **ALL (`0x01`):** commits to every output in the transaction, including its amount and destination script.
 - **DEFAULT (`0x00`):** the default Taproot signature mode, which also commits to every output.
-- **SINGLE (`0x03`):** commits to the output at the same index as the signed input. Block Swap buys currently use this mode without `ANYONECANPAY`.
+- **SINGLE (`0x03`):** commits to the output at the same index as the signed input. Market-price Block Swap buys use this mode without `ANYONECANPAY`.
 
 **“ALL” refers to the outputs of this transaction, not all the assets in your wallet.** These are existing Bitcoin signature rules; see [BIP-341](https://bips.dev/341/).
 
@@ -186,7 +186,7 @@ result = await waitForWalletOperation(
 );
 ```
 
-For a Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. The platform also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
+For a market-price Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. The platform also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
 
 The output checks include:
 

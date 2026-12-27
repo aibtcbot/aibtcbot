@@ -11,7 +11,7 @@ Names and interface labels follow the platform documentation and the current pub
 | **AIBTC CORE** | The platform's execution and accounting system. Its public records can be checked using the disclosed rules and proof material. |
 | **Smart Covenant** | Versioned asset and execution rules, including the R1 and X1 concepts explained in the [covenant guide](guide/04-smart-covenant-liquidity.md). |
 | **Instant** | Trading through platform account balances, without a separate Bitcoin transaction for each fill. |
-| **Block Swap** | The wallet-based route combining BTC payment and an AIBRC transfer instruction in one Bitcoin transaction. The guide explains its current direction and confirmation stages. |
+| **Block Swap** | Buy and sell AIBRC in graduated markets from an external wallet. One Bitcoin transaction combines BTC payment and AIBRC delivery. |
 | **Trade Session** | A platform authorization with specific in-app permission scopes and an expiry. It is not a Bitcoin transaction signature. |
 | **PSBT** | Partially Signed Bitcoin Transaction: transaction data passed between the parties that construct and sign a Bitcoin transaction. |
 | **Co-signing** | Each participant signs the inputs it is responsible for in the same transaction. The handshake is not a generic 2-of-2 script covering every input. |

@@ -290,7 +290,7 @@ A signature is not a broadcast, and a broadcast is not a confirmation. When the 
 
 The change in your wallet's assets and the pool accounting don't necessarily finish at the same time. A stage that is still waiting does not mean you need to pay again.
 
-If you see “Too many pending block swaps. Try again shortly.” or “The pending total is over 20% of pool liquidity. Try again shortly.”, wait for conditions to change before checking again. For an expired quote, review a new quote; if an order already exists, recover the original order first.
+If you see “Too many pending block swaps. Try again shortly.”, wait for conditions to change before checking again. For an expired quote, review a new quote; if an order already exists, recover the original order first.
 
 ### 4.6 A launch creation is stuck, or the page shows an unknown result
 

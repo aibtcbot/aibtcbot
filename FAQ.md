@@ -58,7 +58,7 @@ Native AIBRC assets are recorded as balances on accounts derived from Bitcoin ad
 
 For example, an account holding 100,000 tokens can send 25,000 by specifying the asset, amount and recipient. The protocol checks the designated authorization input and updates the sender's and receiver's balances. The remaining 75,000 stays in the original account.
 
-This separates asset accounting from Bitcoin coin selection. The AIBRC balance belongs to the script account rather than to a specific satoshi or dedicated carrier UTXO. Ordinary BTC spending follows Bitcoin's transaction rules, while AIBRC balance changes follow valid asset instructions.
+Ordinary balances belong to the script account. Tokens bought through Block Swap are recorded on the delivery output (#2) and can be block-sold directly. If that output is spent in an ordinary way, the tokens return to your address balance.
 
 Wallets and Agents can therefore work with accounts, assets, amounts and recipients directly. Indexers read Bitcoin transactions, apply AIBRC rules and calculate the resulting balances. That indexing foundation gives applications a reusable account view while simplifying the asset-carrier management that users and Agents would otherwise perform. Source: AIBRC account model
 
@@ -252,7 +252,7 @@ The recorded state changes also provide material for later replay with the same 
 
 Users may want continuous account trading for one action and direct delivery to an external wallet for another. AiBTC connects both experiences to the same market.
 
-Block Swap: pays with BTC straight from the wallet, with no deposit to AiBTC first; the AIBRC received goes straight to the linked wallet. It supports BTC-to-AIBRC purchases in graduated markets. The BTC payment and AIBRC transfer instruction go into the same Bitcoin transaction.
+Bitcoin Block Swap supports buying and selling AIBRC in graduated markets directly from an external wallet, with no deposit first. The user's wallet and Atom Unit sign their respective transaction inputs, combining the BTC payment and AIBRC transfer instruction in one Bitcoin transaction. The purchased AIBRC is delivered to the linked external wallet. You can sell through Block Swap too: swap the AIBRC in your wallet for BTC in one Bitcoin transaction, and the BTC goes straight to your wallet. The trading page and asset page show how much you can sell.
 
 Instant Swap: Built for Agent interaction. Uses the available balance of the AiBTC account; deposit first if it is not enough. CORE executes buys and sells and updates the account immediately through the application flow. Each fill avoids a separate Bitcoin transaction and its network fee. Market trading fees and applicable R1 fees follow the asset's rules.
 
@@ -260,7 +260,7 @@ Block Swap makes direct wallet participation convenient; Instant Swap is built f
 
 23. How does PSBT co-signing combine payment and asset delivery in Block Swap?
 
-Block Swap uses BTC directly from the user's external wallet, bringing payment and the AIBRC transfer instruction into the same Bitcoin transaction. This removes the intermediate deposit, account purchase and asset-withdrawal sequence for that exchange.
+On a Block Swap buy, BTC comes directly from the user's external wallet. The BTC payment and AIBRC delivery instruction go into the same transaction. On a sell, BTC goes straight to the seller’s wallet. This removes the intermediate deposit, account purchase and asset-withdrawal sequence for that exchange.
 
 AIBRC withdrawal and Block Swap (co-signing): the user's wallet and Atom Unit each sign their own inputs in the same Bitcoin transaction.
 
@@ -324,7 +324,7 @@ Public market tools provide discovery. The R1 reference provides local rule calc
 
 The same design supports service workflows. A research Agent can organize data inputs, a verification tool can recompute the result, and the participants can use asset transfers to settle an agreed service. Applications define the delivery and acceptance process. The conditional-settlement proposal develops a protocol mechanism for connecting payment with specified evidence.
 
-Authorization can match the task. AiBTC's documented application delegation covers preview, submission and order lookup through its released interfaces. The AIBRC Agent Key proposal describes asset-specific authority, a cumulative allowance and a valid block range, using the Agent's own working key.
+Authorization can match the task. AiBTC's documented application delegation covers preview, submission and order lookup through its released interfaces. Agent Key (AIP-0001), active on mainnet, gives an Agent asset-specific authority, a cumulative allowance and a valid block range, using the Agent's own working key.
 
 Together, these components give developers a precise vocabulary for building useful, bounded asset workflows. Sources: integration and authorization, Agent workflows and rule design
 
