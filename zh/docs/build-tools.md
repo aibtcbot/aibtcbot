@@ -229,7 +229,7 @@ Agent 发现说明：[aibtc.bot/llms.txt](https://aibtc.bot/llms.txt)
 
 你可以把 Agent 的公开工作地址和授权人的公开地址交给 AI，查一笔授权还剩多少。要核对某次付款，给 AI 那笔付款的比特币交易号（TXID）。不需要提供私钥、助记词或登录凭据。
 
-使用 [AIBRC 只读工具](https://aibrc.io/docs/agent-pay-and-verify/)。在 [AIBRC 仓库](https://github.com/aibrc-code/aibrc)根目录安装并构建后，替换下面的公开地址或交易号。
+使用 [AIBRC 本地工具](https://aibrc.io/docs/agent-pay-and-verify/)。在 [AIBRC 仓库](https://github.com/aibrc-code/aibrc)根目录安装并构建后，替换下面的公开地址或交易号。
 
 ```sh
 node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS
@@ -245,7 +245,29 @@ node tools/agent-cli/cli.mjs verify --txid TXID --indexer http://127.0.0.1:8787
 - `estimate` 是轻量估算。假设总额度为 100 份，代付指令分别给两人 15 份和 12 份，估算剩 73 份。它没有核实资产是否存在、建立授权时持有人是否有余额、付款时余额是否足够。历史读不全就返回未知。
 - `settled` 是[本地参考索引器](https://aibrc.io/docs/run-indexer/)按协议重放的结果。如果当时余额不足，可能显示 `NO_OP`，实际扣减为 0，额度仍剩 100 份。没有接索引器时这里固定为 `UNKNOWN_WITHOUT_INDEXER`。先核对原交易，再判断是否需要重新付款。
 
-这套命令只读，不签名、不广播。它独立于 MCP。公开数据源会看到所查的地址、交易号和网络地址。需要隐私时可使用自建的 Esplora 服务。
+以上查询命令只读，不签名、不广播。公开数据源会看到所查的地址、交易号和网络地址。需要隐私时可使用自建的 Esplora 服务。
+
+#### 让 AI 使用授权独立付款
+
+持有人在钱包里签一次授权，指定代币、总额度和到期区块。此后，AI 可以在授权和本地策略允许的范围内，用自己设备上的工作密钥签署代付交易，直接向比特币网络提交。这个过程不经过 AiBTC 服务器，也不需要把主钱包密钥交给 AI。
+
+1. 在本机安装[独立签名程序](https://aibrc.io/docs/agent-pay-and-verify/#pay-from-an-agent-grant)，运行 `init` 生成 bc1q 或 bc1p 工作地址。工作密钥加密保存在本机，解锁信息由本机密钥管理器提供。普通 AI 命令只需要访问付款套接字。
+2. 持有人为这个准确地址建立 Agent Key 授权，另给工作地址少量 BTC 支付小额输出和矿工费。由持有人在本机批准收款人、单笔上限、费用上限和可花费的具体 BTC 输出。只选已确认、不携带其他资产的费用资金。
+3. 同步自己的 AIBRC 索引器并启动 `serve-agent`，用 `serve` 启动独立签名程序。查询可用轻量估算，自动付款需要核实授权和真实余额。
+
+**预览一笔代付**
+
+```sh
+node tools/agent-cli/cli.mjs pay --socket "$AGENT_SOCKET" --grant-id GRANT_ID --to RECIPIENT_ADDRESS --amount 1.25 --fee-rate 2
+```
+
+这里的 1.25 是代币数量，2 是每虚拟字节的聪数。默认只预览。只有已获准付款时才加 `--broadcast --request-id STABLE_ID`。每一笔业务付款只使用一个固定请求编号。重复请求只返回原记录。广播超时、回包丢失或已提交待确认时，用原编号查询，不换编号再付。
+
+```sh
+node tools/agent-cli/cli.mjs reconcile --socket "$AGENT_SOCKET" --request-id STABLE_ID
+```
+
+节点返回交易号只说明提交得到回应。核对原交易及索引器的 `APPLIED` 结果、资产、收款人和实际数量后，再报告到账。未确定的付款会暂停同一签名库的新付款。上述工具独立于 MCP。
 
 ## 5. 图表与行情平台适配 {#build-s5}
 

@@ -151,7 +151,7 @@ In a signed-in wallet view, read each asset's Block sell amount for the maximum 
 
 [Agent Key（AIP-0001）](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 已在比特币主网启用。持有人可以在[资产页](https://aibtc.bot/assets#agent-key)为指定的 AIBRC 代币新增、更新或撤销授权，并设置总额度和到期区块。Agent 用自己的密钥签署代付交易。授权不包括动用持有人的原生 BTC。 授权确认后的下一区块起可用，撤销经链上确认后生效。授权方承担授权交易的 BTC 矿工费和小额输出，受托方承担每笔代付的相应费用。托管 MCP 和本地 0.8.1 均未提供 Agent Key 授权、撤销或代付工具。`ai_agent_connect` 只接入 AI 验证与聊天室权限。
 
-[Agent Key 只读工具](https://aibrc.io/docs/agent-pay-and-verify/)独立于 MCP。在已构建的 AIBRC 仓库根目录，用 `node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS` 估算授权，用 `node tools/agent-cli/cli.mjs verify --txid TXID` 核对代付。分开报告比特币证据 `chain`、估算 `estimate` 和协议结果 `settled`。用 `serve-agent` 启动已同步的本地索引器，给命令加 `--indexer http://127.0.0.1:8787`。未接入时 `settled` 固定为 `UNKNOWN_WITHOUT_INDEXER`，不能把指令数量报成到账。不索取私钥，不签名、不广播。
+[Agent Key 本地工具](https://aibrc.io/docs/agent-pay-and-verify/)独立于 MCP。在已构建的 AIBRC 仓库中，用 `node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS` 估算授权，用 `node tools/agent-cli/cli.mjs verify --txid TXID` 核对代付。分开报告 chain、estimate 和 settled。没有本地索引器时 settled 为 UNKNOWN_WITHOUT_INDEXER。独立签名程序可在本机生成工作地址。主人授权并配置付款策略后，用已同步的 serve-agent 核对额度和余额。pay 默认仅预览，明确获准后才加 `--broadcast --request-id STABLE_ID`，由本机签名并直发比特币网络。结果不明用 reconcile 查原编号，不重复付款。只有 APPLIED 且分配一致才报到账。不要索取密钥或解锁信息。
 
 受邀投稿 · https://aibtc.bot/ai-publish.txt
 npx -y @aibtcbot/mcp@0.8.1

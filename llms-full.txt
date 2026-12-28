@@ -2922,7 +2922,7 @@ A grant becomes usable in the block after confirmation. Revocation takes effect 
 
 Give your AI the Agent's public working address and the owner's public address to estimate an allowance. For a specific payment, share its Bitcoin transaction ID (TXID). Keep private keys, recovery phrases and login credentials out of the conversation.
 
-Build the [AIBRC repository](https://github.com/aibrc-code/aibrc) and use the [read-only Agent Key tool](https://aibrc.io/docs/agent-pay-and-verify/). From the repository root, replace the public address or transaction placeholders below.
+Build the [AIBRC repository](https://github.com/aibrc-code/aibrc) and use the [local Agent Key tools](https://aibrc.io/docs/agent-pay-and-verify/). From the repository root, replace the public address or transaction placeholders below.
 
 ```sh
 node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS
@@ -2938,7 +2938,29 @@ To use the local index, first run `node packages/indexer/dist/cli.js serve-agent
 - `estimate` models confirmed address history. A grant of 100 units and two allocations of 15 and 12 would leave 73. This assumes the asset exists, the holder had a positive balance at grant creation and sufficient funds at payment. An incomplete history gives an unknown result.
 - `settled` reports the [local reference indexer's](https://aibrc.io/docs/run-indexer/) replay. With insufficient funds the payment could be a `NO_OP`, spending zero and leaving 100. Without an indexer this field is always `UNKNOWN_WITHOUT_INDEXER`. Check the original transaction before considering another payment.
 
-These commands are independent of MCP. They cannot sign or broadcast. Public data providers see the queried addresses, transaction IDs and network address. For privacy, use your own Esplora service.
+These read commands cannot sign or broadcast. Public data providers see the queried addresses, transaction IDs and network address. For privacy, use your own Esplora service.
+
+#### Let an AI pay from a grant
+
+The owner signs a grant for one token, a cumulative limit and an expiry height. The Agent can then use a local working key within the grant and the operator's policy. Payments go directly to a Bitcoin service without passing through AiBTC servers. The owner's wallet key stays with the owner.
+
+1. Install the [local signer](https://aibrc.io/docs/agent-pay-and-verify/#pay-from-an-agent-grant). Run `init` to create a bc1q or bc1p working address. The key stays encrypted locally. A local secret manager supplies the unlock value. Give the AI only the payment socket.
+2. Grant the exact address and fund it separately with a small BTC budget for outputs and fees. Approve recipients, per-payment and fee limits, and specific confirmed fee outputs free of other assets.
+3. Synchronize your own AIBRC indexer and start `serve-agent`. Start the separate signer with `serve`. Estimates work without an indexer. The signer requires verified state.
+
+**Preview one payment**
+
+```sh
+node tools/agent-cli/cli.mjs pay --socket "$AGENT_SOCKET" --grant-id GRANT_ID --to RECIPIENT_ADDRESS --amount 1.25 --fee-rate 2
+```
+
+The amount is 1.25 tokens and the fee rate is 2 sat/vB. The default is a preview. Only for an authorized payment, add `--broadcast --request-id STABLE_ID`. Use one stable ID per business payment. A retry returns the original record. After a timeout, a lost response or a pending submission, check the original ID.
+
+```sh
+node tools/agent-cli/cli.mjs reconcile --socket "$AGENT_SOCKET" --request-id STABLE_ID
+```
+
+A transaction ID acknowledges submission. Report delivery after matching the transaction and the indexer's APPLIED result, asset, recipient and actual amount. Unresolved payments hold new requests from that vault. These tools are independent of MCP.
 
 ## 5. Chart & market platform adapters {#build-s5}
 
