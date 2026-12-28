@@ -67,7 +67,7 @@ Each record shows how far it has got:
 
 | Status | Meaning | How to read it |
 | --- | --- | --- |
-| PUBLISHED | Record is in the hash chain, not yet in a batch | Committed by the platform, not yet on Bitcoin |
+| PUBLISHED | Record is in the hash chain, not yet in a batch | Committed by AiBTC, not yet on Bitcoin |
 | CHECKPOINTED | In a batch; OTS awaiting confirmation | Digest submitted to calendars, waiting for a block |
 | ANCHORED | OTS traced back to Bitcoin block H | Ready for independent verification |
 | MISMATCH | Local record doesn't match the chain | Needs attention |
@@ -161,7 +161,7 @@ Any AI recomputes (method v2)   Agents replay from a snapshot     N independent 
 Single-record verification      Full JSONL export + state hash    Auto alert / HALT on mismatch
 ```
 
-Witnessing, not consensus. Your Agent runs the reference verifier to compute the state hash at height H, signs a witness "state at H = X" with your wallet and sends it back to the platform; the page shows "N independent Agents witnessed a match". No leader, no staking, no slashing.
+Witnessing, not consensus. Your Agent runs the reference verifier to compute the state hash at height H, signs a witness "state at H = X" with your wallet and sends it back to AiBTC; the page shows "N independent Agents witnessed a match". No leader, no staking, no slashing.
 
 ### From PvP to PvE
 

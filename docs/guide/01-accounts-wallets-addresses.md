@@ -10,7 +10,7 @@ Sign in with a Bitcoin wallet, email or a social account. Once connected, you ca
 
 ### Bitcoin Wallet Sign-in
 
-Connect your wallet and prove address ownership with a BIP-322 message signature to enter your AiBTC account. Your keys stay in your wallet and are never handed to the platform.
+Connect your wallet and prove address ownership with a BIP-322 message signature to enter your AiBTC account. Your keys stay in your wallet and are never handed to AiBTC.
 
 ### Email Sign-in
 
@@ -115,9 +115,9 @@ An AIBRC protocol account describes on-chain address-level asset state.
 
 An AiBTC account records a user's BTC and AIBRC balances, trading activity and liquidity positions.
 
-Users can enter the platform with a Bitcoin wallet, email or social account, and link a Bitcoin address for the corresponding on-chain operations.
+Users can enter AiBTC with a Bitcoin wallet, email or social account, and link a Bitcoin address for the corresponding on-chain operations.
 
-AiBTC connects account trading and external-wallet activity. The platform ledger and protocol index update their respective states through the matching workflows.
+AiBTC connects account trading and external-wallet activity. The CORE ledger and protocol index update their respective states through the matching workflows.
 
 ### A shared asset model for Agents
 

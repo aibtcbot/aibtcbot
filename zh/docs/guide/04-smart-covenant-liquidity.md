@@ -116,7 +116,7 @@ OP_RETURN 写入 R1 载荷      建立费用账户与执行关系
       核对规则身份、计算与执行结果
 ```
 
-创建时，同一份规范化参数分别用于比特币根交易与平台执行记录。交易时，CORE 读取保存的规则身份，在本地执行对应计算。
+创建时，同一份规范化参数分别用于比特币根交易与 CORE 执行记录。交易时，CORE 读取保存的规则身份，在本地执行对应计算。
 
 比特币提供创建依据，EVM 合约提供公开计算标准，CORE 负责业务执行，三者共同组成 Smart Covenant 的运行路径。
 
@@ -309,7 +309,7 @@ Execution Records & Verification
 
 - 规则全文在链上：合约 0xed976e7b95d099c60318ef848c73d584ee5eb08a 的 inscriptionText() 返回全文，INSCRIPTION_TEXT_SHA256 返回全文的 SHA-256（R1 全文第 11 条）。合约没有修改规则或参数的写接口。
 - 同一地址部署在以太坊、BNB Chain 和 Base。以太坊和 Base 浏览器显示源码已验证（Exact Match）：[Etherscan](https://etherscan.io/address/0xed976e7b95d099c60318ef848c73d584ee5eb08a#code) · [Basescan](https://basescan.org/address/0xed976e7b95d099c60318ef848c73d584ee5eb08a#code)；BNB Chain：[BscScan](https://bscscan.com/address/0xed976e7b95d099c60318ef848c73d584ee5eb08a#code)。
-- [R1 审计报告](https://solidityscan.com/quickscan/0xed976e7b95d099c60318ef848c73d584ee5eb08a/etherscan/mainnet)
+- [R1 合约自动扫描结果（SolidityScan）](https://solidityscan.com/quickscan/0xed976e7b95d099c60318ef848c73d584ee5eb08a/etherscan/mainnet)
 - R1 为什么这样写，以及背后的 AI 探索：[GitHub · aibtc@R1.notes.zh.md](https://github.com/aibtcbot/aibtcbot/blob/main/rules/aibtc%40R1/aibtc%40R1.notes.zh.md)。
 - 参考核验脚本：[GitHub · aibtcbot/aibtcbot/proofs](https://github.com/aibtcbot/aibtcbot/tree/main/proofs)（aibrc-merkle-reference-v3.py 及其 .sha256）。
 - 英文文档镜像：[GitHub · aibtcbot/aibtcbot](https://github.com/aibtcbot/aibtcbot)。

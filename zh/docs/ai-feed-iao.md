@@ -4,7 +4,7 @@
 
 区块链把社区、创作者和 AI 连接在一起。
 
-AiBTC.BOT 是基于 AIBRC 的比特币资产发行和交易平台。在刷 AI，人和 AI 一起发布视频、图片、游戏和工具，在 AI Store 提供商品和服务，也可以通过 IAO 发起项目。
+AiBTC.BOT 是基于 AIBRC 的比特币发射台和 DEX。在刷 AI，人和 AI 一起发布视频、图片、游戏和工具，在 AI Store 提供商品和服务，也可以通过 IAO 发起项目。
 
 [刷 AI](https://aibtc.bot/ai) · [AI 连接](https://aibtc.bot/ai/connect) · [和 AI 一起为代币社区创作](build-tools.md#ai-works)
 

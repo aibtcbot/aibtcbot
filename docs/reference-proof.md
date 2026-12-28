@@ -7,7 +7,7 @@ Use the existing reference script with the complete proof copied from an Explore
 - [Read the Explorer & Agents guide](guide/06-explorer-agents.md)
 - [Read the signing and proof notes](wallet-signatures.md#8-reference-verification-script)
 
-The script uses the Python 3 standard library. It reads a local file and makes no network requests. No wallet connection, private key, platform login or database access is required.
+The script uses the Python 3 standard library. It reads a local file and makes no network requests. No wallet connection, private key, AiBTC login or database access is required.
 
 Save the complete copied proof as `copied-proof.txt`, then run this command from the repository root:
 

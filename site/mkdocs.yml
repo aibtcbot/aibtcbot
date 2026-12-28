@@ -1,5 +1,5 @@
 site_name: AiBTC
-site_description: The AIBTC platform guide, developer tools, wallet signatures, public proofs and support.
+site_description: The AiBTC guide, developer tools, wallet signatures, public proofs and support.
 site_url: https://aibtc.io/
 repo_url: https://github.com/aibtcbot/aibtcbot
 repo_name: GitHub
@@ -36,7 +36,7 @@ extra:
   zh_nav:
     - 快速了解: zh/README.md
     - "刷 AI 与 IAO": zh/docs/ai-feed-iao.md
-    - 平台指南:
+    - AiBTC 指南:
         - 账户、钱包与地址: zh/docs/guide/01-accounts-wallets-addresses.md
         - 创建发射: zh/docs/guide/02-create-launch.md
         - AIBTC Swap: zh/docs/guide/03-swap.md
@@ -69,7 +69,7 @@ markdown_extensions:
 nav:
   - Quick guide: README.md
   - "AI Feed & IAO": docs/ai-feed-iao.md
-  - Platform guide:
+  - AiBTC guide:
       - Accounts, wallets & addresses: docs/guide/01-accounts-wallets-addresses.md
       - Create & launch: docs/guide/02-create-launch.md
       - AIBTC Swap: docs/guide/03-swap.md

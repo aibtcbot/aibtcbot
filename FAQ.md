@@ -30,7 +30,7 @@ Projects can connect new capabilities to an existing asset family, market and co
 
 3. How do AiBTC and AIBRC work together?
 
-AIBRC provides the unified asset standard and account foundation. AiBTC turns that foundation into a fair-launch platform, Hybrid DEX, liquidity system and interface for Agents.
+AIBRC provides the unified asset standard and account foundation. AiBTC turns that foundation into a fair launchpad, Hybrid DEX, liquidity system and interface for Agents.
 
 AIBRC defines native asset creation, account identity, transfer authorization and deterministic asset-state calculation. Wallets, indexers, markets and Agents can implement the same public rules. External protocols connect through their own adapters, preserving their native identities and validity rules.
 
@@ -90,7 +90,7 @@ For users and Agents, the benefit is less repeated discovery and identity matchi
 
 One fair launch organizes issuance, creator participation, public trading and graduation into a continuous process. Supply allocation, bonding-curve calculations and graduation conditions are defined in advance. The creator's optional first buy is a paid purchase calculated through the same curve mechanism.
 
-Shared-root issuance gives that launch a common origin across protocols. The AIBRC root asset supports the platform's core trading and liquidity. BRC-20 and Runes branches establish related starting points in their own ecosystems, while covenant references connect rules and external applications.
+Shared-root issuance gives that launch a common origin across protocols. The AIBRC root asset supports AiBTC's core trading and liquidity. BRC-20 and Runes branches establish related starting points in their own ecosystems, while covenant references connect rules and external applications.
 
 A project can explain where its related assets came from and how they connect to one community. Wallets and Agents can follow that provenance through transaction relationships.
 
@@ -126,7 +126,7 @@ The launch then progresses through root deployment and the corresponding protoco
 
 The current AiBTC launch template uses a total supply of 1 billion tokens with 8 display decimals: 800 million for bonding-curve allocation and 200 million reserved for graduation liquidity. Graduation occurs when the current real BTC reserve reaches 0.1 BTC. AIBRC's underlying deployment model supports fixed-supply assets as a general protocol capability.
 
-New launches currently have zero platform creation fee. Bitcoin network fees follow the creation quote, and the creator's optional first buy is a separate purchase.
+New launches currently have zero creation fee. Bitcoin network fees follow the creation quote, and the creator's optional first buy is a separate purchase.
 
 The result is one connected process for presentation, provenance, initial trading and ongoing liquidity. Sources: creation, curve and graduation, AIBRC assets
 
@@ -150,7 +150,7 @@ Graduation progress follows that current real reserve. Buy principal increases i
 
 At 0.1 BTC in real reserve, graduation connects the asset to the V2 liquidity stage. Actual BTC and the remaining AIBRC form the pool reserves, and LP shares are initialized. Existing holdings continue to represent the same asset throughout the transition.
 
-During the curve stage, users buy and sell through their platform accounts. After graduation, V2 trading, Block Swap, liquidity participation and AIBRC protocol withdrawals become available under their respective conditions.
+During the curve stage, users buy and sell through their AiBTC accounts. After graduation, V2 trading, Block Swap, liquidity participation and AIBRC protocol withdrawals become available under their respective conditions.
 
 This creates a continuous market lifecycle: an asset starts with an accessible issuance mechanism, builds real reserves through participation, then moves into a liquidity pool that supports ongoing trading. Source: bonding curve and graduation
 
@@ -208,7 +208,7 @@ An eligible trade produces swap principal, a base trading fee and the asset's se
 
 For a 100,000-sat buy of an already-graduated asset with a 2% R1 fee, 500 sats goes to the base trading fee, 2,000 sats to the R1 fee and 97,500 sats becomes swap principal. A Block Swap also includes its Bitcoin network fee and transaction-output requirements.
 
-With creator earnings selected, the rule fee accrues in the creator earnings account and can be claimed to the platform BTC account.
+With creator earnings selected, the rule fee accrues in the creator earnings account and can be claimed to the AiBTC BTC account.
 
 With block buybacks selected, the rule fee accrues in the buyback account. At new Bitcoin block heights, CORE checks the balance and execution conditions. The current balance threshold is 1,000 sats. An eligible buyback purchases AIBRC from the market and burns it so it leaves circulation for good.
 
@@ -286,7 +286,7 @@ When the swap reaches formal pool-entry conditions, its effect moves from pendin
 
 The result is a continuous market experience: both routes use the same liquidity base, and each quote reflects the effective reserves and conditions at that point in the market. Source: pending-aware pricing
 
-25. What role does liquidity play in the platform?
+25. What role does liquidity play in AiBTC?
 
 Liquidity connects initial issuance with a continuing market. At graduation, actual BTC and remaining AIBRC establish V2 reserves and initial LP shares. Additional liquidity participation supports ongoing trading depth.
 
@@ -370,7 +370,7 @@ Choose the asset on the Assets page and check the amount, receiving address and 
 
 34. Is AiBTC audited?
 
-Yes. AiBTC is built for trustless audit. The R1 smart contract is deployed at the same address on Ethereum, BNB Chain and Base (0xed976e7b95d099c60318ef848c73d584ee5eb08a), with verified source (Exact Match) on Etherscan and Basescan and a public R1 audit report. Every public record enters an RFC 9162 Merkle tree and each batch is anchored to Bitcoin with OpenTimestamps. With Verification Method v2 and the Python reference script, users, Agents and any third party recompute the result independently.
+Yes. AiBTC is built for trustless audit. The R1 smart contract is deployed at the same address on Ethereum, BNB Chain and Base (0xed976e7b95d099c60318ef848c73d584ee5eb08a), with verified source (Exact Match) on Etherscan and Basescan and a public R1 contract automated scan (SolidityScan). Every public record enters an RFC 9162 Merkle tree and each batch is anchored to Bitcoin with OpenTimestamps. With Verification Method v2 and the Python reference script, users, Agents and any third party recompute the result independently.
 
 35. What can I check myself, and where is the code?
 

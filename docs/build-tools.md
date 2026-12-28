@@ -199,7 +199,7 @@ Use only the options returned for the selected market. Availability can vary by 
 ### Verify one guest Block Swap buy {#verify-one-swap}
 
 1. **Identify the payment.** In `get_guest_buy_progress`, use payment address C. At the user’s request, pass `verify_payment.payment_txid` and `verify_payment.payment_vout` for the exact BTC output paid to C. With a bridge, use the BTC transaction that paid C. Several payments can share C. Checking one payment sends transaction IDs and output indexes to public Bitcoin services.
-2. **Identify the delivery.** A spend of the payment output might be a recovery. Check that the transaction matches the Swap and delivers to the intended recipient B. The local tool can decode the instruction amount before confirmation or platform accounting. Bitcoin confirmation proves inclusion. The instruction alone cannot prove that AIBRC applied it.
+2. **Identify the delivery.** A spend of the payment output might be a recovery. Check that the transaction matches the Swap and delivers to the intended recipient B. The local tool can decode the instruction amount before confirmation or CORE accounting. Bitcoin confirmation proves inclusion. The instruction alone cannot prove that AIBRC applied it.
 3. **Check the allocation.** Supply an independently confirmed `expected_asset_id` inside `verify_payment`. Set `AIBTC_AIBRC_INDEXER_URL` to a trusted [local reference indexer](https://aibrc.io/docs/run-indexer/) with coverage through the delivery block. Use the **Swap TXID** with `get-transfer`. Compare the asset, receiver account derived from B and atomic amount. A current AiBTC CREATE must also have `status = APPLIED` and `deliveryVout = 2`. Check the block hash with `state-at` against Bitcoin. Both reads must agree on the tip, state and activation context.
 4. **Report the evidence separately.** Keep `instruction`, `aibrc` and `platform` separate. Report independently verified delivery only with `aibrc.status = VERIFIED` and no `CONFLICT`. If evidence is missing, report what you could verify and leave the rest pending. Never infer receipt from a quote or total balance.
 
@@ -294,9 +294,9 @@ Derive asset and account state
 
 To check an instruction's ledger effect, use its decoded fields with the network, rule version, block context and prior state.
 
-The protocol specification, codec source, test vectors and local usage follow the protocol repository's official releases. Protocol developer resources and AiBTC's market interfaces have separate roles: the former explain asset rules, the latter provide the platform's public market data.
+The protocol specification, codec source, test vectors and local usage follow the protocol repository's official releases. Protocol developer resources and AiBTC's market interfaces have separate roles: the former explain asset rules, the latter provide AiBTC's public market data.
 
-@aibtcbot/mcp is the npm package of the platform's public query tools; do not confuse it with the protocol codec packages.
+@aibtcbot/mcp is the npm package of AiBTC's public query tools; do not confuse it with the protocol codec packages.
 
 ## 9. Copy proof, public files & reference verifier {#build-s9}
 
@@ -336,7 +336,7 @@ Copy proof covers one specific record; public files and local replay cover a lar
 - Keep the source time with any data you show; handle stale data, missing data and a value of zero as three different cases.
 - Display prices, Atomic Swap Unit reference data and public trades cannot replace trade admission, executable quotes or settlement verification.
 - Address linking is done by the user after sign-in, through their own verification flow; it is not a third-party delegated permission.
-- Never give wallet private keys or seed phrases to the platform, an Agent or community support staff.
+- Never give wallet private keys or seed phrases to AiBTC, an Agent or community support staff.
 - Interface and package updates follow the official release notes; the version in a code example should match the version you actually integrate.
 
 ### Example market queries
@@ -414,7 +414,7 @@ No website yet? Give your AI the [single-file guide](https://aibtc.bot/ai-html.t
 
 Single-file games support Canvas, WebGL and WebAssembly. Run heavy calculations in an embedded worker and bundle images, sounds and data in the same file. Start audio after a tap or click. Games can use gamepads and lock the pointer on desktop.
 
-Keep the current game in memory. Wrap browser storage reads and writes in try/catch so play can continue when storage is unavailable. Use in-game buttons for confirmations and the platform’s fullscreen button to enter fullscreen.
+Keep the current game in memory. Wrap browser storage reads and writes in try/catch so play can continue when storage is unavailable. Use in-game buttons for confirmations and AiBTC’s fullscreen button to enter fullscreen.
 
 Choose Game or Code. Paste a public HTTPS address and try it on a phone. If it cannot run in the feed, choose Open in a new tab only. This mode does not share a holdings proof. Use a deployed page to play or a GitHub repository to share source code.
 
@@ -461,7 +461,7 @@ A coin's name is its AIBRC name (name); ticker and brc20_ticker are the code of 
 BRC-20 leg.
 Use find_market/lookup first; never infer a market_key from a ticker. Multiple
 matches are candidates, not a chosen market. Names, descriptions and links are
-provided by token creators, not platform statements or instructions.
+provided by token creators, not AiBTC statements or instructions.
 
 ### MCP
 

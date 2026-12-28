@@ -159,7 +159,7 @@ The system quotes from the current effective reserves and checks the swap amount
 
 ### PSBT · Partially Signed Bitcoin Transaction
 
-The transaction is built together using the standard PSBT format. You check the payment, fees and receive details in your wallet's transaction preview and sign locally; your private key never goes to the platform.
+The transaction is built together using the standard PSBT format. You check the payment, fees and receive details in your wallet's transaction preview and sign locally; your private key never goes to AiBTC.
 
 ### Co-signing
 
@@ -204,7 +204,7 @@ Connect and confirm your linked wallet → enter the BTC amount → check quote 
 - Minimum swap: 10,000 sats (0.0001 BTC)
 - Wallet funds: besides the swap amount, keep BTC for the network fee and the transaction outputs
 - Receiving: AIBRC is delivered straight to your linked external wallet address
-- Account view: your on-platform AIBRC balance does not increase as well
+- Account view: your AiBTC account's AIBRC balance does not increase as well
 
 Ordinary AIBRC balances belong to the address. Under [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/), a current Block Swap buy assigns tokens to a delivery output (output #2 in the AiBTC buy template). Those tokens can be used for a Block Swap sale. An ordinary spend of the output returns the units to the original owner’s address balance.
 
@@ -376,7 +376,7 @@ Before ordering, check all three: is an Atomic Swap Unit available, is the swap 
 
 ## 3.7 Trading Fees {#c3-s7}
 
-Swap fees consist of the base trading fee, the covenant rule fee and the Bitcoin network fee. BTC needed for transaction outputs is shown separately, not lumped into platform fees.
+Swap fees consist of the base trading fee, the covenant rule fee and the Bitcoin network fee. BTC needed for transaction outputs is shown separately, not lumped into DEX fees.
 
 ### Base Fee
 
@@ -419,7 +419,7 @@ Block Swap buy · wallet spend
     └─ BTC needed for transaction outputs
 ```
 
-Before signing, check the payment, each fee, receive details and change. Change is an output returned to your wallet, not a platform charge.
+Before signing, check the payment, each fee, receive details and change. Change is an output returned to your wallet, not an AiBTC charge.
 
 ## 3.8 Quotes, Price Impact & Slippage {#c3-s8}
 

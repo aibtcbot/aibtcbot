@@ -6,16 +6,16 @@
 
 | Type | Entry |
 | --- | --- |
-| Main platform domain | [aibtc.bot](https://aibtc.bot) |
+| Main AiBTC domain | [aibtc.bot](https://aibtc.bot) |
 | Documentation | [aibtc.io](https://aibtc.io) |
-| Platform backup entry | [aibrc.fun](https://aibrc.fun) |
+| AiBTC backup entry | [aibrc.fun](https://aibrc.fun) |
 | AIBRC protocol site | [aibrc.io](https://aibrc.io) |
 | Telegram · community | [t.me/aibtc](https://t.me/aibtc) |
 | X · announcements & news | [x.com/aibtc_bot](https://x.com/aibtc_bot) |
 | GitHub · wallet signatures & public proofs | [github.com/aibtcbot/aibtcbot](https://github.com/aibtcbot/aibtcbot) |
 | Support email | [aibtc.bot@aibtc.bot](mailto:aibtc.bot@aibtc.bot) |
 
-Use the main domain first; if you have trouble reaching it, check the platform announcements or a backup entry. The protocol site is for the AIBRC specification and developer resources; do not confuse it with platform account pages.
+Use the main domain first; if you have trouble reaching it, check AiBTC announcements or a backup entry. The protocol site is for the AIBRC specification and developer resources; do not confuse it with AiBTC account pages.
 
 Telegram and X are for community chat and announcements. Send account issue details to the support email. Keep sensitive information out of public group chats.
 
@@ -45,7 +45,7 @@ Use a subject such as “Issue type | original order ID or txid”. The original
 
 **No one, including people claiming to be AiBTC support, community volunteers or wallet staff, should ever ask for your seed phrase, private key, password, verification code or cookie.** Never enter these into so-called “verify”, “fix”, “sync” or “unfreeze” pages.
 
-Wallet addresses and txids are public on-chain identifiers. You can give them to the community volunteers and the platform Agent when really needed, but consider the privacy impact once they are linked to your identity. They are not the same kind of information as the private keys and seed phrases that control assets.
+Wallet addresses and txids are public on-chain identifiers. You can give them to the community volunteers and the AiBTC Agent when really needed, but consider the privacy impact once they are linked to your identity. They are not the same kind of information as the private keys and seed phrases that control assets.
 
 Check the full domain even when your browser shows a secure HTTPS connection. Watch for extra characters, look-alike letters and different suffixes. In aibtc.bot.example.com, the domain is example.com.
 
@@ -139,13 +139,13 @@ Link a Bitcoin address you control
 Use the features that need wallet authorization
 ```
 
-Before linking, check the address type and make sure you can keep using that wallet. Email sign-in cannot replace transaction signing, and it never gives the platform your external wallet's private key.
+Before linking, check the address type and make sure you can keep using that wallet. Email sign-in cannot replace transaction signing, and it never gives AiBTC your external wallet's private key.
 
 ### 2.3 I don't see my earlier assets after signing in
 
 First confirm you are using your original sign-in method, account and linked address. Do not deposit again or link another address just because the display looks different.
 
-If you still have questions after checking, keep the original records and report as described in section 5. Switching wallet software or addresses does not automatically move your platform account or its linked address.
+If you still have questions after checking, keep the original records and report as described in section 5. Switching wallet software or addresses does not automatically move your AiBTC account or its linked address.
 
 ## 3. Deposits & crediting {#support-s6}
 
@@ -327,7 +327,7 @@ If fraud or theft is involved, keep the relevant evidence and seek help from the
 
 ### 5.3 Support services
 
-Support is provided jointly by community volunteers and the platform Agent, who help investigate server faults, service anomalies and technical issues whose cause is not yet confirmed.
+Support is provided jointly by community volunteers and the AiBTC Agent, who help investigate server faults, service anomalies and technical issues whose cause is not yet confirmed.
 
 AiBTC: 1 Pool, 2 Swaps, both driven by AIBRC programmable Smart Covenant. Block Swap for self-custody: settles on Bitcoin L1 via PSBT, delivering assets directly to your wallet without custody. Instant Swap for Agent interaction: 0 gas, executed at the application layer by AIBTC CORE. AiBTC never holds your private keys. Both swaps share one liquidity pool.
 
@@ -346,7 +346,7 @@ If you run into a suspected server fault or an unknown technical anomaly, email 
 
 ### 5.5 Guard against fake sites, DMs and malicious files
 
-- Bookmark the platform domains listed on this page and open them from your bookmarks; don't judge authenticity from search results or ads alone.
+- Bookmark the AiBTC domains listed on this page and open them from your bookmarks; don't judge authenticity from search results or ads alone.
 - Check the full URL and where it actually redirects; watch for look-alike spellings, extra characters and fake suffixes. A change in letter case alone is not how you spot a fake site.
 - Check X and Telegram through the links on this page. Use third-party directories and market data sites as secondary references.
 - Verify unsolicited DMs through the official channels on this page, even if the profile, voice or video looks familiar.
@@ -357,11 +357,11 @@ If you run into a suspected server fault or an unknown technical anomaly, email 
 
 ### 5.6 Third-party projects and external links
 
-Asset names, descriptions, websites and community links are provided by the project creators. An asset appearing on the platform or in the public API does not mean AiBTC vouches for its team, its promises of returns or the safety of its external services.
+Asset names, descriptions, websites and community links are provided by the project creators. An asset appearing on AiBTC or in the public API does not mean AiBTC vouches for its team, its promises of returns or the safety of its external services.
 
 Before entering an external website or using a third-party swap, wallet or Agent tool, re-check the provider and the scope of authorization. Do not skip signature checks or hand over wallet secrets just because a link comes from a token's profile page.
 
-For account, delivery or service problems with a third-party product, also contact that product's official support; for the part that involves an original AiBTC order, report to this platform with the original record.
+For account, delivery or service problems with a third-party product, also contact that product's official support; for the part that involves an original AiBTC order, report to AiBTC with the original record.
 
 ### 5.7 What should I include when I report an issue?
 
@@ -390,11 +390,11 @@ Keep replying in the same email thread for follow-ups. Treat unsolicited DMs tha
 
 **Keeping AIBTC secure together**
 
-We welcome security researchers who report potential vulnerabilities responsibly, helping protect users' assets, privacy and the platform's services.
+We welcome security researchers who report potential vulnerabilities responsibly, helping protect users' assets, privacy and AiBTC's services.
 
 ### Scope
 
-Account authentication, wallet connection, signing and permission control; deposits, withdrawals, trading and ledger consistency; the platform's website, APIs and user data protection; security issues in the protocol implementation, public verification materials and key dependencies.
+Account authentication, wallet connection, signing and permission control; deposits, withdrawals, trading and ledger consistency; AiBTC's website, APIs and user data protection; security issues in the protocol implementation, public verification materials and key dependencies.
 
 ### Research boundaries
 

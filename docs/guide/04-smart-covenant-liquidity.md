@@ -116,7 +116,7 @@ OP_RETURN carries the R1 payload  Sets up fee accounts & execution
   Check rule identity, calculation & results
 ```
 
-At creation, the same normalized parameters go into both the Bitcoin root transaction and the platform's execution record. At trade time, CORE reads the stored rule identity and runs the calculation locally.
+At creation, the same normalized parameters go into both the Bitcoin root transaction and the CORE execution record. At trade time, CORE reads the stored rule identity and runs the calculation locally.
 
 Bitcoin provides the creation record, the EVM contract provides the public calculation standard, and CORE runs the business; together they form Smart Covenant's operating path.
 
@@ -273,7 +273,7 @@ On a Block Swap buy, your wallet also pays the network fee and the BTC needed fo
 
 ### Creator Earnings
 
-Rule fee → creator earnings vault → verify & claim → on-platform BTC account
+Rule fee → creator earnings vault → verify & claim → AiBTC BTC account
 
 Earnings accrue separately and the creator claims them to the account; to receive them externally, use the BTC withdrawal flow.
 

@@ -44,7 +44,7 @@ def on_page_context(context, *, page, config, nav):
         context["config"] = {
             **config,
             "theme": {**config.theme, "language": "zh"},
-            "site_description": "AiBTC 平台指南、构建工具、钱包签名、公开验证与支持。",
+            "site_description": "AiBTC 指南、构建工具、钱包签名、公开验证与支持。",
             "extra": extra,
         }
 

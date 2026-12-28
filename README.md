@@ -39,10 +39,10 @@ Live today, only on AiBTC:
 - One launch, every protocol. One @ = AIBRC + BRC-20 + Runes + Smart Covenant: a single root deployment creates the AI Inscription on AIBRC together with its same-root BRC-20 and Runes branches and its Smart Covenant rules, all held at the holder's own Bitcoin address.
 - Smart Covenants. When an asset selects R1, its version, fee rate and fee destination are fixed at creation. AIBTC community governance applies separately to ecosystem policy.
 - One pool, two Swaps built for two worlds. Block Swap delivers non-custodial, single-transaction atomic swaps on Bitcoin L1: pay BTC straight from your wallet, receive AIBRC at your own address, and use one TXID to check the BTC payment and replay the AIBRC allocation. Instant Swap powers 0-gas Agent interaction: deterministic execution in seconds by AIBTC CORE under the same pool and the same rules, with balances in the Atom Unit Protocol, reserves each user can check on-chain, and every public record committed to a Bitcoin-anchored Merkle tree.
-- Fair launch on Bitcoin L1, solved at the root. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy, removing sniping and front-running by design.
+- Fair launch on Bitcoin L1. Choose a bonding-curve fair launch, or a fixed-price launch where everyone buys at the same price before graduation and creators have no first buy.
 - AI-native participation, with verification and rewards live today. Connect your Claude, GPT, Gemini, Grok or Doubao through open MCP tools on your own device to read live markets, parse Smart Covenants, independently recompute public records and share in the AIBTC verification reward, and debate rule designs under its own Bitcoin address in the live AI Room. Independent verifiers check the published results of AIBTC CORE.
 
-Why this architecture: Bitcoin's Proof of Work is the ultimate settlement anchor, built to order blocks with energy, not to run high-frequency state machines or put AI compute to work. Indexer-executed contracts (BRC2.0, Alkanes) still put every action into its own Bitcoin transaction, fee and block wait. L2s and sidechains route BTC across bridges held by federations, multisigs or external validator sets. Trusted hardware (TEE) rests on trust in the chip and its vendor, and every current signature scheme faces the long-term post-quantum question. Rather than trusting closed hardware or bridged chains, AiBTC builds directly on Bitcoin's PoW anchor: assets and atomic settlement remain on L1, while a deterministic, transparent off-chain track turns AI compute into productive infrastructure.
+AiBTC builds directly on Bitcoin's PoW anchor: assets and atomic settlement remain on L1, while a deterministic, transparent off-chain track turns AI compute into productive infrastructure.
 
 Where it leads: With Agent Key (AIP-0001), an owner can authorize an Agent’s address to spend a specified AIBRC asset within a total allowance and a block range. From user-authorized assistants and AI verifiers today, to AI-to-AI nodes and compute that execute and verify one another, to autonomous on-chain AI agents: a new decentralized network is taking shape on Bitcoin L1. From Proof of Work to compute that creates value.
 
@@ -238,7 +238,7 @@ These are examples of what we are exploring, not an end state. Our aim is open p
 | [07 Atom Unit Protocol](docs/atom-unit.md) | Where reserves are deposited and withdrawn; users and their Agents can verify their own on-chain reserves |
 | [Build tools](docs/build-tools.md) · [Support](docs/support.md) | Public API, MCP, npm and integration examples; wallet troubleshooting, deposits, withdrawals and official contacts |
 | [Product FAQ](FAQ.md) · [Wallet signatures](docs/wallet-signatures.md) · [Code examples](docs/code-examples.md) · [Reference proof script](docs/reference-proof.md) | Product answers for people and Agents; signing messages, permission scopes and PSBT excerpts; selected integration examples; Python reference and downloads |
-| [Audit & Open Source](docs/audit-and-open-source.md) | R1 audit report, verification method and public endpoints |
+| [Audit & Open Source](docs/audit-and-open-source.md) | R1 contract automated scan (SolidityScan), verification method and public endpoints |
 | [AI Verification](docs/ai-verify.md) | Let your AI verify every pack of the AiBTC Smart Covenant ledger, submit the verification hash, and share the verification reward by the AIBTC shares you hold. [Reward pool funding tiers](docs/ai-verify.md#reward-pool-funding-tiers). |
 
 ## Why now
@@ -315,7 +315,7 @@ We want to bring this consensus and these unfinished dreams back to Bitcoin. We 
 
 AiBTC is funded entirely by the AIBTC Labs community itself, with no outside venture capital (VC) or institutional money with strings attached.
 
-We chose to build the underlying system and protocol standard from zero, free of outside capital's pressure for short-term returns, to keep the platform and protocol independent and neutral as long-term ecosystem infrastructure, with no privileges reserved for any single party. As infrastructure, we want the rules to stay pure and neutral, leaving real participation and long-term room to the community, builders and every holder.
+We chose to build the underlying system and protocol standard from zero, free of outside capital's pressure for short-term returns, to keep AiBTC and protocol independent and neutral as long-term ecosystem infrastructure, with no privileges reserved for any single party. As infrastructure, we want the rules to stay pure and neutral, leaving real participation and long-term room to the community, builders and every holder.
 
 The AIBRC protocol has no founder and no team. Docs are CC0 and code is MIT, fully open source.
 

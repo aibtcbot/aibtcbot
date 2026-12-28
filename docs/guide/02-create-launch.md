@@ -352,7 +352,7 @@ The target contract runs on the EVM network identified by the reference.
 
 ### Fees
 
-- Platform creation fee: none for new launches at present
+- Creation fee: none for new launches at present
 - Bitcoin network fee: paid at the create page's quote, from your balance or directly from your wallet by signing; the two differ slightly, so the page shows a range
 - Creator first buy: optional, separate from creation fees, charged when you execute it
 - Later trading fees: per the bonding-curve or post-graduation trading rules

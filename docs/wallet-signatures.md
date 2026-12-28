@@ -41,7 +41,7 @@ Implementation reference: `apps/web/lib/wallet-adapters.ts`.
 
 ## 2. Signing in
 
-Wallet sign-in uses **[BIP-322 message signing](https://bips.dev/322/)**. The platform creates a one-time challenge, your wallet signs the message, and the server verifies the signature against the address and challenge.
+Wallet sign-in uses **[BIP-322 message signing](https://bips.dev/322/)**. AiBTC creates a one-time challenge, your wallet signs the message, and the server verifies the signature against the address and challenge.
 
 ```text
 Select your wallet and address
@@ -52,7 +52,7 @@ Sign the message in your wallet
     ↓
 The server verifies and marks the challenge as used
     ↓
-Your platform session begins
+Your AiBTC session begins
 ```
 
 The current sign-in message has this format:
@@ -89,7 +89,7 @@ if (!verification.valid) {
 
 It also requires an exact match with the original challenge, checks that the challenge is unexpired and unused, and marks it as used within a database transaction.
 
-**This message is not a Bitcoin payment transaction.** A successful signature establishes a platform session. Trading requires the relevant authorization described below. When an account is first registered through a wallet, that address is also recorded as its withdrawal destination. Binding a destination to an existing account uses a separate account-security confirmation.
+**This message is not a Bitcoin payment transaction.** A successful signature establishes an AiBTC session. Trading requires the relevant authorization described below. When an account is first registered through a wallet, that address is also recorded as its withdrawal destination. Binding a destination to an existing account uses a separate account-security confirmation.
 
 Implementation references: `buildWalletLoginMessage()` and `verifyWalletLogin()` in `wallet-auth.service.ts`, and `btc-wallet-signature-verifier.ts`.
 
@@ -97,7 +97,7 @@ Implementation references: `buildWalletLoginMessage()` and `verifyWalletLogin()`
 
 ### Trade Session authorization
 
-A Trade Session signature grants specific **in-app asset permissions**, such as creating a market, buying, selling, adding or removing liquidity, and claiming LP fees. It is not a Bitcoin payment signature, but it does authorize actions affecting your platform balances.
+A Trade Session signature grants specific **in-app asset permissions**, such as creating a market, buying, selling, adding or removing liquidity, and claiming LP fees. It is not a Bitcoin payment signature, but it does authorize actions affecting your AiBTC account balances.
 
 The current authorization message has this format:
 
@@ -127,7 +127,7 @@ LIQUIDITY_ADD / LIQUIDITY_REMOVE
 LP_FEE_CLAIM
 ```
 
-The platform verifies the signature and the account's wallet binding. Protected requests check the session's permissions, expiry, and revocation status.
+AiBTC verifies the signature and the account's wallet binding. Protected requests check the session's permissions, expiry, and revocation status.
 
 The message's `Expires At` field is the deadline for submitting that challenge. The issued Trade Session has its own expiry, returned in the session response. These are separate deadlines.
 
@@ -153,9 +153,9 @@ Deposits, Block Swaps, and AIBRC withdrawals involve real on-chain transactions.
 | --- | --- |
 | BTC deposit from a wallet | The wallet's transfer API handles payment confirmation, signing, and broadcast. |
 | AIBRC deposit from a wallet | The wallet signs designated user inputs: DEFAULT for P2TR, ALL for P2WPKH. |
-| Block Swap buy | There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
+| Block Swap buy | There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. Atom Unit checks the complete transaction, then signs its own authorization input with DEFAULT. |
 | Block Swap sell | Inspect the MOVE instruction, all seller inputs, token change, miner fee and net BTC proceeds. Check the signature mode for each input. [Worked example](guide/03-swap.md#linked-buy-sell) |
-| AIBRC withdrawal | User inputs use DEFAULT or ALL. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
+| AIBRC withdrawal | User inputs use DEFAULT or ALL. Atom Unit checks the complete transaction, then signs its own authorization input with DEFAULT. |
 
 These signature modes mean:
 
@@ -187,7 +187,7 @@ result = await waitForWalletOperation(
 );
 ```
 
-For a market-price Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. The platform also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
+For a market-price Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. Atom Unit also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
 
 For a Block Swap sale, the wallet can be asked to sign its delivery inputs with SINGLE or a mode that covers every output. With SINGLE, an input commits to the output at its own index. A signature on input #0 can therefore bind the MOVE instruction without binding a BTC payout at a different index. A fixed quote requires every seller input to cover all outputs. Check the requested mode and the returned signatures.
 
@@ -328,7 +328,7 @@ This repository includes the existing reference script linked from the explorer:
 
 [`proofs/aibrc-merkle-reference-v3.py`](../proofs/aibrc-merkle-reference-v3.py)
 
-It uses the Python 3 standard library. No wallet connection, platform login, private key, or database access is required. It reads the local proof file you specify and makes no network requests.
+It uses the Python 3 standard library. No wallet connection, AiBTC login, private key, or database access is required. It reads the local proof file you specify and makes no network requests.
 
 ### Usage
 

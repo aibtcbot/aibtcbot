@@ -64,7 +64,7 @@ AIBTC CORE executes AiBTC's market and account rules.
 
 ## 2. Unified account: one address, one ledger {#c5-s4}
 
-CORE carries AIBRC's address-level balance model into the platform, keeping one clear unified-account ledger per user.
+CORE carries AIBRC's address-level balance model into AiBTC, keeping one clear unified-account ledger per user.
 
 ```text
 Unified Ledger
@@ -100,7 +100,7 @@ CORE connects wallet-based settlement on Bitcoin L1 and 0-gas execution built fo
 - For users who want every settlement step directly on L1
 
 [ Track 2: Instant Swap ]
-  Platform account ──► AIBTC CORE matching in seconds ──► Platform account
+  AiBTC account ──► AIBTC CORE matching in seconds ──► AiBTC account
 - Continuous quotes on the bonding curve / V2 AMM
 - Deterministic execution, credited in seconds
 - For high-frequency trading, swing trades and Agent strategies
@@ -112,7 +112,7 @@ CORE connects wallet-based settlement on Bitcoin L1 and 0-gas execution built fo
 | --- | --- | --- |
 | **Speed** | 1–2 Bitcoin block confirmations | Matching in seconds |
 | **Where funds sit** | Your local external wallet ⇄ on-chain delivery | AiBTC unified account balance |
-| **Fees** | Platform base trading fee + Bitcoin network fee | Platform base trading fee (no per-trade on-chain gas) |
+| **Fees** | DEX base trading fee + Bitcoin network fee | DEX base trading fee (no per-trade on-chain gas) |
 | **Authorization** | Local wallet signature for each action | Session trading authorization |
 
 Both routes share one set of swap rules and one ledger; quote formulas, fee rates and R1 fee sharing are identical. The only difference is the on-chain rhythm of funds moving in and out.
