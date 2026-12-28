@@ -2962,6 +2962,14 @@ node tools/agent-cli/cli.mjs reconcile --socket "$AGENT_SOCKET" --request-id STA
 
 A transaction ID acknowledges submission. Report delivery after matching the transaction and the indexer's APPLIED result, asset, recipient and actual amount. Unresolved payments hold new requests from that vault. These tools are independent of MCP.
 
+**If a transaction is missing or changes blocks**
+
+Reconcile the original ID first. Wait while the transaction is visible in the mempool. If all sources explicitly report it missing and the signer rechecks the grant, balance, expiry, policy and fee inputs, adding `--rebroadcast` to the reconciliation command can send the encrypted journal's original transaction again. It keeps the signatures, fee and TXID. After a reorganization, verify the new position and outcome.
+
+Only the unlocked operator can [return selected fee funds to the bound owner](https://aibrc.io/docs/agent-pay-and-verify/#return-btc-to-the-owner). The Agent socket cannot request a return. A return resolves a pending payment only after it spends a shared input and a local index confirms the block.
+
+Use small budgets and short grants. An Agent with the signer's filesystem permissions can alter local policy. Separate the OS users.
+
 ## 5. Chart & market platform adapters {#build-s5}
 
 AiBTC's market data adapters connect charts, market aggregators and third-party terminals in common industry formats.
