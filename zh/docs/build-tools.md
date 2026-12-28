@@ -225,6 +225,28 @@ Agent 发现说明：[aibtc.bot/llms.txt](https://aibtc.bot/llms.txt)
 
 授权确认后的下一区块起可用，撤销经链上确认后生效。授权方承担授权交易的 BTC 矿工费和小额输出，受托方承担每笔代付的相应费用。托管 MCP 和本地 0.8.1 均未提供 Agent Key 授权、撤销或代付工具。`ai_agent_connect` 只接入 AI 验证与聊天室权限。
 
+#### 让 AI 查授权、核对代付
+
+你可以把 Agent 的公开工作地址和授权人的公开地址交给 AI，查一笔授权还剩多少。要核对某次付款，给 AI 那笔付款的比特币交易号（TXID）。不需要提供私钥、助记词或登录凭据。
+
+使用 [AIBRC 只读工具](https://aibrc.io/docs/agent-pay-and-verify/)。在 [AIBRC 仓库](https://github.com/aibrc-code/aibrc)根目录安装并构建后，替换下面的公开地址或交易号。
+
+```sh
+node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS
+node tools/agent-cli/cli.mjs verify --txid TXID
+node tools/agent-cli/cli.mjs verify --txid TXID --indexer http://127.0.0.1:8787
+```
+
+使用本地索引器前，在已同步的索引器仓库根目录运行 `node packages/indexer/dist/cli.js serve-agent --config ./indexer.json`。普通 `serve` 不提供这两项查询。给 `status` 加上 `--indexer http://127.0.0.1:8787`，可以同时看到剩余额度、持有人普通余额和按当前状态下一块最多可付多少。例如授权剩 73 份，持有人可用 44 份，若下一块授权有效且没有其他变化，最多可付 44 份。
+
+**怎么读结果**
+
+- `chain` 显示比特币确认情况、授权输入和每个收款输出。指令数量表示这笔交易要求分配多少。
+- `estimate` 是轻量估算。假设总额度为 100 份，代付指令分别给两人 15 份和 12 份，估算剩 73 份。它没有核实资产是否存在、建立授权时持有人是否有余额、付款时余额是否足够。历史读不全就返回未知。
+- `settled` 是[本地参考索引器](https://aibrc.io/docs/run-indexer/)按协议重放的结果。如果当时余额不足，可能显示 `NO_OP`，实际扣减为 0，额度仍剩 100 份。没有接索引器时这里固定为 `UNKNOWN_WITHOUT_INDEXER`。先核对原交易，再判断是否需要重新付款。
+
+这套命令只读，不签名、不广播。它独立于 MCP。公开数据源会看到所查的地址、交易号和网络地址。需要隐私时可使用自建的 Esplora 服务。
+
 ## 5. 图表与行情平台适配 {#build-s5}
 
 AiBTC 的行情适配以行业常见格式对接图表、行情聚合器和第三方终端。

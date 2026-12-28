@@ -2918,6 +2918,28 @@ In a signed-in wallet view, read each asset's Block sell amount for the maximum 
 
 A grant becomes usable in the block after confirmation. Revocation takes effect when confirmed. The owner pays the BTC miner fee and funds small outputs for the grant. The delegate does so for each payment. Neither the hosted MCP nor the local 0.8.1 package offers Agent Key grant, revocation or payment tools. `ai_agent_connect` connects verification and AI Room permissions only.
 
+#### Let an AI check a grant or payment
+
+Give your AI the Agent's public working address and the owner's public address to estimate an allowance. For a specific payment, share its Bitcoin transaction ID (TXID). Keep private keys, recovery phrases and login credentials out of the conversation.
+
+Build the [AIBRC repository](https://github.com/aibrc-code/aibrc) and use the [read-only Agent Key tool](https://aibrc.io/docs/agent-pay-and-verify/). From the repository root, replace the public address or transaction placeholders below.
+
+```sh
+node tools/agent-cli/cli.mjs status --agent AGENT_ADDRESS --light --owner OWNER_ADDRESS
+node tools/agent-cli/cli.mjs verify --txid TXID
+node tools/agent-cli/cli.mjs verify --txid TXID --indexer http://127.0.0.1:8787
+```
+
+To use the local index, first run `node packages/indexer/dist/cli.js serve-agent --config ./indexer.json` in the synchronized indexer repository. Ordinary `serve` does not provide these two queries. Add `--indexer http://127.0.0.1:8787` to `status` for the remaining allowance, the owner's ordinary balance and the conditional next-block limit. With 73 units left and 44 available, an eligible grant can spend at most 44 in the next block if nothing changes.
+
+**Reading the result**
+
+- `chain` shows Bitcoin confirmation, the authorizing input and the recipient outputs. The instruction describes the requested allocations.
+- `estimate` models confirmed address history. A grant of 100 units and two allocations of 15 and 12 would leave 73. This assumes the asset exists, the holder had a positive balance at grant creation and sufficient funds at payment. An incomplete history gives an unknown result.
+- `settled` reports the [local reference indexer's](https://aibrc.io/docs/run-indexer/) replay. With insufficient funds the payment could be a `NO_OP`, spending zero and leaving 100. Without an indexer this field is always `UNKNOWN_WITHOUT_INDEXER`. Check the original transaction before considering another payment.
+
+These commands are independent of MCP. They cannot sign or broadcast. Public data providers see the queried addresses, transaction IDs and network address. For privacy, use your own Esplora service.
+
 ## 5. Chart & market platform adapters {#build-s5}
 
 AiBTC's market data adapters connect charts, market aggregators and third-party terminals in common industry formats.
