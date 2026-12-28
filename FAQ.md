@@ -212,6 +212,8 @@ With creator earnings selected, the rule fee accrues in the creator earnings acc
 
 With block buybacks selected, the rule fee accrues in the buyback account. At new Bitcoin block heights, CORE checks the balance and execution conditions. The current balance threshold is 1,000 sats. An eligible buyback purchases AIBRC from the market and burns it so it leaves circulation for good.
 
+The R1 market threshold is separate from the AIBTC community proposal and first buyback conditions. See [AIBTC governance](docs/aibtc-asset.md).
+
 Public parameters connect each step: trading activity, fee allocation, and buyback and burn. Sources: rule execution and distribution, CORE block buybacks
 
 19. What is X1, and how does it connect external applications?
@@ -261,6 +263,8 @@ Block Swap makes direct wallet participation convenient; Instant Swap is built f
 23. How does PSBT co-signing combine payment and asset delivery in Block Swap?
 
 On a Block Swap buy, BTC comes directly from the user's external wallet. The BTC payment and AIBRC delivery instruction go into the same transaction. On a sell, BTC goes straight to the seller’s wallet. This removes the intermediate deposit, account purchase and asset-withdrawal sequence for that exchange.
+
+One Bitcoin transaction carries the BTC payment and AIBRC instruction. Use its TXID to verify Bitcoin inclusion and signature coverage, then replay the AIBRC state to check actual delivery. Report the application ledger entry separately. [Follow a confirmed buy into a sale](docs/guide/03-swap.md#linked-buy-sell).
 
 AIBRC withdrawal and Block Swap (co-signing): the user's wallet and Atom Unit each sign their own inputs in the same Bitcoin transaction.
 

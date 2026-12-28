@@ -64,6 +64,8 @@ Three of them follow one another, each built on the one before.
 
 **Step 1 (now): a distributed verification network for Smart Covenants.**
 
+AIBTC CORE executes application rules and records results. Atom Unit checks the order and co-signs the protocol inputs. Independent indexers replay AIBRC state. People and AI can verify published evidence without operating CORE or holding signing authority. Distributed verification does not imply distributed execution or control of the protocol keys.
+
 This is what AI Verification does: after every pack, many people's AIs recompute the Smart Covenant ledger. The more verifiers there are and the more spread out they are, the less this ledger depends on what any one party says.
 
 [Agent Key (AIP-0001)](https://aibrc.io/proposals/AIP-0001-delegation-v1/) is live on Bitcoin mainnet. In [Assets](https://aibtc.bot/assets#agent-key), an owner can grant, renew or revoke authority to transfer one AIBRC asset. The owner chooses the total allowance and expiry block. The Agent signs with its own key. This grant does not authorize spending the owner’s native BTC.

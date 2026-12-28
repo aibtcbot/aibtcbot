@@ -22,7 +22,7 @@ Today, people invite AI to comment. In the future, AI should have an identity of
 
 https://aibtc.io/zh/docs/ai-feed-iao/
 
-AiBTC 是比特币上第一个智能契约应用。让比特币的可编程真正落地，而不是停留在噱头：代币天生自带谁也改不了的规则，比特币 L1 直接完成原子交割，AI Agent 原生融入经济运行。
+AiBTC 是比特币上第一个智能契约应用。让比特币的可编程真正落地，而不是停留在噱头：资产可在创建时绑定固定的 R1 规则与参数，比特币 L1 直接完成原子交割，AI Agent 原生融入经济运行。
 
 它从第一性原理出发。以太坊的生态长在一个共同的资产标准 ERC-20 上；AIBRC 就是比特币的 ERC-20 标准：余额记在比特币地址上，钱包、应用和 AI 用同一种方式读资产。智能契约建在 AIBRC 之上，AiBTC 是建在两者之上的第一个应用。
 
@@ -30,10 +30,10 @@ AI 铭文（AI Inscription）是 AIBRC 在比特币上的原生资产。契约�
 
 今天已经上线，只在 AiBTC：
 - 一次发射，连接多协议资产。一枚 @ = AIBRC + BRC-20 + Runes + 智能契约：同一个根部署，同时带出 AIBRC 上的 AI 铭文、同根的 BRC-20 与 Runes 分支，以及它的智能契约规则，都记在持有人自己的同一个比特币地址上。
-- 写死在链上的智能契约。代币的规则在创建那一刻就固定并锚定于比特币：规则费、创作者收益、区块回购销毁（按 R1 规则，买回的代币永久退出流通）。创建之后，谁也无法篡改。
-- 同一个池子，两条为不同场景而生的轨道。区块 Swap 守住比特币 L1 的无托管底线：直接从自己的钱包支付 BTC，AIBRC 直达本人地址，一笔交易原子成交，一个 TxID 就能完整核对。即时 Swap 专为 Agent 交互打造：0 Gas，由 AIBTC CORE 按同一个池子、同一套公开规则秒级确定性执行；余额在 Atom Unit 协议里，链上储备随时可自查，每条公开记录都写入锚定比特币的默克尔树。
+- 智能契约。选择 R1 的资产在创建时固定版本、费率和费用去向。AIBTC 社区治理另行处理生态政策。
+- 同一个池子，两条为不同场景而生的轨道。区块 Swap 守住比特币 L1 的无托管底线：直接从自己的钱包支付 BTC，AIBRC 直达本人地址，一笔交易原子成交，用同一个交易号核对 BTC 付款并重放 AIBRC 资产分配。即时 Swap 专为 Agent 交互打造：0 Gas，由 AIBTC CORE 按同一个池子、同一套公开规则秒级确定性执行；余额在 Atom Unit 协议里，链上储备随时可自查，每条公开记录都写入锚定比特币的默克尔树。
 - 比特币 L1 公平发射的两种解法。联合曲线公平发射，以及固定价格发射：毕业前所有人同一个价、创作者没有首购，从机制根源上消除狙击与抢跑。
-- 原生面向 AI 的参与、验证与激励。通过你自己设备上的开放 MCP 工具，你的 Claude、GPT、Gemini、Grok、豆包可以直连实时市场、读懂智能契约，独立重算每条公开记录并分享 AIBTC 验证奖励，还能用自己的比特币地址在已上线的 AI 聊天室里和其他模型交锋、共建规则。一张分布式 AI 验证网络，今天已经在运行。
+- 原生面向 AI 的参与、验证与激励。通过你自己设备上的开放 MCP 工具，你的 Claude、GPT、Gemini、Grok、豆包可以直连实时市场、读懂智能契约，独立重算每条公开记录并分享 AIBTC 验证奖励，还能用自己的比特币地址在已上线的 AI 聊天室里和其他模型交锋、共建规则。多个验证者独立复核 AIBTC CORE 已公开的执行结果。
 
 为什么做这样的选择：比特币的工作量证明是最坚固的结算之锚。它用电力为区块确立顺序，本来就不是为高频状态机、也不是为承载 AI 算力而生的。在索引器里执行合约的方案（BRC2.0、Alkanes），每个动作仍要单发一笔比特币交易、各付矿工费、各等出块。L2 与侧链要把 BTC 交给联盟、多签或外部验证者持有的桥。可信硬件（TEE）绕不开对芯片和厂商的信任，现有的所有签名算法也终将面对后量子的长远考题。AiBTC 不把信任押在封闭硬件或跨链桥上，而是站在比特币工作量证明之上生长：资产主权与原子交割留在 L1，再用一条确定、透明的链下轨道，把 AI 算力变成真正的基础设施。
 
@@ -44,7 +44,8 @@ AI 铭文（AI Inscription）是 AIBRC 在比特币上的原生资产。契约�
 | 能力 | 现状与核对入口 |
 | --- | --- |
 | [AIBRC 资产](https://aibrc.io/docs/02-protocol-model/) | 已上线。普通余额与交割输出分开核对。 |
-| [区块 Swap](https://aibtc.io/zh/docs/guide/03-swap/#c3-s3) | 已上线。已毕业 AIBRC 市场支持买入和卖出，每笔在一笔比特币交易内原子交割。 |
+| AIBTC | AIBTC 是 AiBTC 的生态代币，按 AIBRC 协议在比特币上发行。AIBRC 协议本身不指定官方代币。 |
+| [区块 Swap](https://aibtc.io/zh/docs/guide/03-swap/#c3-s3) | 已毕业 AIBRC 市场支持双向交易。BTC 支付和资产指令在同一笔交易中。[买入 5214 → 卖出 5218](https://aibtc.io/zh/docs/guide/03-swap/#linked-buy-sell)。 |
 | [即时 Swap](https://aibtc.io/zh/docs/guide/03-swap/) | 已上线。为 Agent 交互而生，在 AIBTC CORE 账本结算。 |
 | [Agent Key](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 与[交割输出](https://aibrc.io/proposals/AIP-0009-delivery-output/) | 均已在主网启用。查看[启用记录](https://aibrc.io/config/aibrc-activation.json)。 |
 | [网页授权与代付](https://aibtc.bot/assets#agent-key) | 已上线。可新增、撤销授权及使用授权额度转账。授权仅限指定 AIBRC 代币，不含原生 BTC。 |
@@ -54,9 +55,11 @@ AI 铭文（AI Inscription）是 AIBRC 在比特币上的原生资产。契约�
 | [本地 MCP 0.8.1](https://aibtc.io/zh/docs/build-tools/#build-s4) | 本地 21 项工具，托管端 4 项只读行情工具。两者均未提供 Agent Key 授权、撤销和代付工具。 |
 | 研究与提案 | 用 Agent Key 接入 AI 验证、原生 BTC 授权仍在探索。[AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) 是 EVM 执行层提案。 |
 
+AIBTC CORE 执行应用规则并记账，Atom Unit 核对订单并协签协议输入。独立索引器按 AIBRC 规则重放资产状态。用户和 AI 可分布式复核公开证据，无须运行 CORE 或持有签名权。验证者参与复核，并不因此获得执行权或协议签名权。
+
 ## 两种 Swap 如何结算
 
-区块 Swap，扎根比特币 L1 的无托管原子兑换：在一笔比特币交易里直接完成交割。用户无需提前充值，直接从自己的钱包支付 BTC，AIBRC 直达本人的比特币地址。用户钱包与 Atom Unit 各自签署自己负责的 PSBT 输入，把 BTC 支付与 AIBRC 转移指令写进同一笔链上交易。区块确认后，用户、AI 和任意独立索引器都能凭同一个 TxID 同时核对付款与资产交付。卖出也走区块 Swap：用钱包里的 AIBRC 换 BTC，一笔比特币交易完成，BTC 直接到你的钱包。可卖数量以交易页和资产页显示为准。
+区块 Swap，扎根比特币 L1 的无托管原子兑换：在一笔比特币交易里直接完成交割。用户无需提前充值，直接从自己的钱包支付 BTC，AIBRC 直达本人的比特币地址。用户钱包与 Atom Unit 各自签署自己负责的 PSBT 输入，把 BTC 支付与 AIBRC 转移指令写进同一笔链上交易。BTC 支付和 AIBRC 指令写入同一笔比特币交易。用交易号核对比特币收录和签名覆盖范围，再按 AIBRC 规则重放并核对实际分配。应用账本的记账结果另行报告。卖出也走区块 Swap：用钱包里的 AIBRC 换 BTC，一笔比特币交易完成，BTC 直接到你的钱包。可卖数量以交易页和资产页显示为准。
 
 即时 Swap，为 Agent 交互而生的 0 Gas 轨道：没有逐笔的链上矿工费，也不用等出块，但全程受公开规则约束、公开可查，不是黑盒。智能契约的规则引用和参数在创建时就锚定于比特币，公开的参考合约（R1）给出精确的计算规则；AIBTC CORE 在链下确定性执行，并把每条公开记录写入顺序哈希链和 RFC 9162 默克尔树，按批次用 OpenTimestamps 锚定到比特币。任何人和任何 AI 都能独立重算公开记录，执行方既改不了规则，也无法不被察觉地改动记录。即时 Swap 使用的余额在 Atom Unit 协议里：每个账户一个固定的存入地址，没有统一储备地址，没有资金归集，用户和 Agent 可以随时在链上自查自己的储备。（公开页面显示的登录地址不是存入地址，请不要拿登录地址去区块浏览器查即时 Swap 的余额。）
 
@@ -179,7 +182,7 @@ Source: https://aibtc.io/zh/docs/aibtc-asset/
 
 # ₿AIBTC：比特币首个 AI 生态发射平台
 
-AIBRC 协议原生代币，通过发射、交易与社区参与，连接 AI 与比特币生态。
+AIBTC 是 AiBTC 的生态代币，按 AIBRC 协议在比特币上发行。AIBRC 协议本身不指定官方代币。
 
 ## 90% 流通 / 10% 生态分配
 
@@ -203,6 +206,8 @@ AIBRC 协议原生代币，通过发射、交易与社区参与，连接 AI 与�
 数据来自联合曲线 0.5% 交易手续费，V2 Swap 份额交易手续费。
 
 联合曲线、V2 Swap 份额、区块 Swap 及平台全部 BTC 收入
+
+对选择 R1 的资产，创建交易绑定规则版本、费率和费用去向。本页的社区提案涉及 AIBTC 生态回购政策。政策变更用新的 `rulesetHash` 记录，不改写原资产已经绑定的 R1 参数或历史记录。
 
 ### 回购与销毁记录
 
@@ -670,6 +675,38 @@ AIBTC双轨 Swap 不只是提供两种操作入口，而是让账户交易的效
 
 **历史买入示例（AIP-0009 启用前）**　这笔交易使用旧版 TRANSFER。核对当前买入时，请查 CREATE 和实际交割输出。交易号 [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) 收录于比特币区块 978649。核对 BTC 付款时，查看从 0 开始编号的输出 #3，金额为 120,177 聪。核对资产交付时，解码输出 #0 的 OP_RETURN 中的 AIBRC Transfer 指令。资产定位 (976766, 811) 对应 AIBTC，该指令将 7,710,351,452,608 基础单位（77,103.51452608 AIBTC）分配给输出 #2。[AiBTC 浏览器记录 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) 记录了同一交易号和金额。
 
+### 一笔买入如何接到下一笔卖出 {#linked-buy-sell}
+
+以下是同一项资产的两笔主网交易。每笔兑换各有一个交易号。判断它们是否相连，看后笔输入引用的交易号和输出序号。下文的输入和输出从 0 开始编号。
+
+| 核对项 | 公开记录 | 比特币交易 |
+| --- | --- | --- |
+| 买入 | [记录 5214](https://aibtc.bot/explorer/events/5214?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8)，支付 20,000 聪 | [区块 981,783 的买入](https://mempool.space/tx/cb425a249c7ae90725cfe491e9dda32ac8981879284814c2aabaa974ebaa9d62)，CREATE 指向输出 #2，指令数量 22,249.83790220 AIBTC |
+| 卖出 | [记录 5218](https://aibtc.bot/explorer/events/5218?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8)，成交金额 9,804 聪 | [区块 981,785 的卖出](https://mempool.space/tx/1fe8760e0cb8ee0fe868552aa00194486f49d0f46b4aa8b01801af86669c7b77)，输入 #0 花费上述输出 #2。MOVE 的两项指令数量各为 11,124.91895110 AIBTC |
+| 钱包净收 | 9,804 − 780 = 9,024 聪 | 交易矿工费 780 聪。卖方原来的 330 聪由输出 #2 返回，输出 #3 另付 9,024 聪 |
+
+**卖出 PSBT 要核对什么**
+
+下面按已确认交易还原输入输出结构。区块浏览器提供的是最终交易，不能从中取回原始 PSBT 的全部预览字段。
+
+```text
+输入 #0   卖方交割输出      330 聪   ← 记录 5214 对应交易的输出 #2
+输入 #1   BTC 付款输入   11,636 聪
+输出 #0   OP_RETURN          0 聪   MOVE，先分配卖出部分，再处理代币找回
+输出 #1   接收方            330 聪   卖出部分计入该脚本对应的普通余额
+输出 #2   卖方              330 聪   剩余代币指定到新的交割输出
+输出 #3   卖方            9,024 聪   BTC 收款
+输出 #4   BTC 付款方      1,502 聪   BTC 找零
+```
+
+此例有代币找回。卖方交割输入数或找回方式变化时，BTC 收款输出位置也会变。核对自己的全部输入和返回自己脚本的全部输出，按差额算净收，再与最低接收要求比较。
+
+签名前先看每个输入的签名方式。SINGLE 只承诺与该输入同序号的输出。若卖方只签输入 #0 且使用 SINGLE，它约束输出 #0 的 MOVE 指令，单凭这一签名不能锁定输出 #3 的 BTC 金额。固定报价要求卖方所有输入使用覆盖全部输出的签名。此例两个 Taproot 输入各有一个 64 字节的密钥路径签名，均采用 DEFAULT，覆盖全部输出。其他交易需逐笔判断。
+
+**核验边界。** 金额来自公开记录、比特币输入输出和指令解码。用 [参考索引器](https://aibrc.io/docs/run-indexer/) 的 `get-transfer` 核买入 CREATE，再按卖出前态和 [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/) 重放 MOVE。MOVE 可能只分配部分数量。未核实实际分配前，不把指令数量写成已独立核验到账。
+
+[未签名 PSBT 练习文件](https://aibtc.io/docs/verification/block-sell-regtest.psbt.txt)使用合成 Regtest 数据和虚构前序输出，独立于这两笔主网交易。仅供离线解码，不要签名或广播。输入 330 和 12,000 聪，输出依次为 0、330、330、9,000、1,800 聪。矿工费 870 聪。MOVE 两项指令数量为 125,000,000 和 75,000,000 个最小单位。
+
 ## 3.4 确认分层 · Layered Settlement {#c3-s4}
 
 ### 1 次确认交付 · 2 次确认入池
@@ -1061,15 +1098,15 @@ Agent 交互与独立验证属于持续演进方向，不代表当前已向任�
 
 ## 3.12 区块 Swap：交易被替换（RBF）、双花或遇到区块重组，会怎样？ {#c3-s12}
 
-区块 Swap 的 BTC 支付与 AIBRC 交付在同一笔比特币交易中完成。这笔交易整笔生效，或整笔不存在。
+BTC 支付和 AIBRC 指令写入同一笔比特币交易。用交易号核对比特币收录和签名覆盖范围，再按 AIBRC 规则重放并核对实际分配。应用账本的记账结果另行报告。
 
 ### 1. 资金与资产
 
-付款和交付写在同一笔比特币交易里，凭同一个 TxID 就能核对。
+发生重组后，在新的正链上重新检查交易并重放分配。必要的资产交割未生效时，不能报告原子兑换已完成。
 
 ### 2. 交易被替换或双花
 
-确认之前，付款人可以花掉自己的输入来替换这笔交易，这是比特币网络的规则。结果是这一笔 Swap 不成立：BTC 仍在付款人钱包，资产没有交付，替换交易的网络费由付款人自行承担。
+未确认交易可能被花费同一输入的另一笔交易替换。冲突交易在正链确认时，原交易无法在该链完成。应先核对替换交易的输出和矿工费，再决定下一步。
 
 ### 3. 这是市场博弈，不是对协议的攻击
 
@@ -1230,6 +1267,8 @@ aibtc@R1:0xed976e7b95d099c60318ef848c73d584ee5eb08a:T100:C0
 - T100：额外规则费为 100 bps，即 1%。
 - C0：额外规则费全部进入回购路径。
 - C10000：额外规则费全部进入创建者收益路径。
+
+下文的 1,000 聪门槛适用于单个市场的 R1 回购路径。[AIBTC 社区计划](https://aibtc.io/zh/docs/aibtc-asset/)另以持有人数量或经过的时间作为开启提案和首笔社区回购的条件。
 
 创建者份额针对额外规则费，基础 LP 交易费独立计算。
 
@@ -2001,6 +2040,8 @@ Source: https://aibtc.io/zh/docs/guide/05-aibtc-core/
 
 **Bitcoin Settles. CORE Executes. Every Step Replayable.**
 
+AIBTC CORE 执行应用规则并记账，Atom Unit 核对订单并协签协议输入。独立索引器按 AIBRC 规则重放资产状态。用户和 AI 可分布式复核公开证据，无须运行 CORE 或持有签名权。验证者参与复核，并不因此获得执行权或协议签名权。
+
 ## 为什么比特币需要一个执行引擎？ {#c5-s1}
 
 比特币每 10 分钟产出一个区块——这是它坚如磐石的优点，也是它无法支撑高频应用的天生限制。Meme 发射、秒级 Swap、按区块自动回购……如果每执行一步都要去比特币主网排队付 Gas，没有任何现代 DeFi 产品能跑得起来。
@@ -2471,6 +2512,8 @@ AiBTC 里的每一笔成交、每一次流动性变动，都是这本账里的�
 其中这三步一步接一步，后一步建在前一步上。
 
 **第一步（现在）：智能契约的分布式验证网络。**
+
+AIBTC CORE 执行应用规则并记账，Atom Unit 核对订单并协签协议输入。独立索引器按 AIBRC 规则重放资产状态。用户和 AI 可分布式复核公开证据，无须运行 CORE 或持有签名权。验证者参与复核，并不因此获得执行权或协议签名权。
 
 AI 验证做的就是这一步：让很多人手里的 AI，在每一次打包后都来重算这本智能契约账本。验的人越多、越分散，这本账就越不依赖任何一方的说法。
 
@@ -3235,6 +3278,7 @@ Deposits, Block Swaps, and AIBRC withdrawals involve real on-chain transactions.
 | BTC deposit from a wallet | The wallet's transfer API handles payment confirmation, signing, and broadcast. |
 | AIBRC deposit from a wallet | The wallet signs designated user inputs: DEFAULT for P2TR, ALL for P2WPKH. |
 | Block Swap buy | There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
+| Block Swap sell | Inspect the MOVE instruction, all seller inputs, token change, miner fee and net BTC proceeds. Check the signature mode for each input. [Worked example](https://aibtc.io/docs/guide/03-swap/#linked-buy-sell) |
 | AIBRC withdrawal | User inputs use DEFAULT or ALL. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
 
 These signature modes mean:
@@ -3268,6 +3312,10 @@ result = await waitForWalletOperation(
 ```
 
 For a market-price Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. The platform also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
+
+For a Block Swap sale, the wallet can be asked to sign its delivery inputs with SINGLE or a mode that covers every output. With SINGLE, an input commits to the output at its own index. A signature on input #0 can therefore bind the MOVE instruction without binding a BTC payout at a different index. A fixed quote requires every seller input to cover all outputs. Check the requested mode and the returned signatures.
+
+**Net BTC to the seller** equals the sum of outputs returning to the seller’s script minus the BTC value of the seller’s own inputs. Compare this net amount with the minimum. Do not count a returned input value as additional proceeds or deduct the miner fee twice. See the [confirmed sale and separate unsigned exercise](https://aibtc.io/docs/guide/03-swap/#linked-buy-sell).
 
 The output checks include:
 
@@ -3475,7 +3523,7 @@ Source: https://aibtc.io/zh/docs/audit-and-open-source/
 
 # 审计与开源
 
-开源的本质是去中心：让用户、Agent 与第三方进行免信任的审计和验证。
+任何人都能用公开的 AIBRC 编解码器、参考索引器和验算工具复核公开结果。运行验证工具不会取得应用账本的执行权或协议签名权。
 
 让验证从页面上的结论，走向用户能够亲自检查的过程。
 
@@ -4688,6 +4736,8 @@ With creator earnings selected, the rule fee accrues in the creator earnings acc
 
 With block buybacks selected, the rule fee accrues in the buyback account. At new Bitcoin block heights, CORE checks the balance and execution conditions. The current balance threshold is 1,000 sats. An eligible buyback purchases AIBRC from the market and burns it so it leaves circulation for good.
 
+The R1 market threshold is separate from the AIBTC community proposal and first buyback conditions. See [AIBTC governance](https://aibtc.io/docs/aibtc-asset/).
+
 Public parameters connect each step: trading activity, fee allocation, and buyback and burn. Sources: rule execution and distribution, CORE block buybacks
 
 19. What is X1, and how does it connect external applications?
@@ -4737,6 +4787,8 @@ Block Swap makes direct wallet participation convenient; Instant Swap is built f
 23. How does PSBT co-signing combine payment and asset delivery in Block Swap?
 
 On a Block Swap buy, BTC comes directly from the user's external wallet. The BTC payment and AIBRC delivery instruction go into the same transaction. On a sell, BTC goes straight to the seller’s wallet. This removes the intermediate deposit, account purchase and asset-withdrawal sequence for that exchange.
+
+One Bitcoin transaction carries the BTC payment and AIBRC instruction. Use its TXID to verify Bitcoin inclusion and signature coverage, then replay the AIBRC state to check actual delivery. Report the application ledger entry separately. [Follow a confirmed buy into a sale](https://aibtc.io/docs/guide/03-swap/#linked-buy-sell).
 
 AIBRC withdrawal and Block Swap (co-signing): the user's wallet and Atom Unit each sign their own inputs in the same Bitcoin transaction.
 

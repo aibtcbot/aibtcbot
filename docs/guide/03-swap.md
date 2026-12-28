@@ -189,7 +189,7 @@ Outputs
 
 - User signature 0x03: signs the user's own BTC input; binds all inputs and the user's own change. It does not bind the amount N.
 - Protocol signature 0x00: at acceptance, N is set from the pool at that moment. Atom Unit verifies, then signs the protocol input, binding all inputs and all outputs.
-- The transaction is valid only with both signatures. One TxID then verifies the BTC payment and a valid AIBRC transfer; whether the transfer is valid is decided by the AIBRC rules (settlement conditions: https://aibrc.io/docs/05-cross-protocol/#settlement-conditions-four-separate-questions).
+- The wallet and Atom Unit sign their respective inputs. Check [Bitcoin confirmation and AIBRC execution](https://aibrc.io/docs/05-cross-protocol/#settlement-conditions-four-separate-questions) separately.
 - There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The 0x03 signature still fixes the most BTC that can leave the user's wallet, because all inputs and the change output are bound.
 - Why the protocol cannot set N freely: N must follow the public pool state and rules at acceptance. The transaction and the pool records are public, so any indexer or AI can recompute N from the same TxID and show a deviation.
 
@@ -211,6 +211,38 @@ Ordinary AIBRC balances belong to the address. Under [AIP-0009](https://aibrc.io
 For a guest buy, identify the BTC payment by TXID and output index. Verify the spending transaction is the Swap for the intended recipient. Decode its instruction locally. Use the Swap TXID for independent AIBRC verification. Report Bitcoin confirmation, instruction quantity, applied allocation and AiBTC accounting separately. [Check one payment](https://aibtc.io/docs/build-tools/#verify-one-swap)
 
 **Historical buy before AIP-0009.** This example uses the earlier TRANSFER instruction. For current buys, check CREATE and the actual delivery output. TxID [a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18](https://mempool.space/tx/a080349099cb3246d10316f79534dfc57930198305ea51abbe52dfec56096e18) is in Bitcoin block 978649. For the BTC payment, check zero-based output #3 for 120,177 sats. For asset delivery, decode the AIBRC Transfer in the OP_RETURN at output #0. The asset locator (976766, 811) identifies AIBTC, and the instruction allocates 7,710,351,452,608 base units (77,103.51452608 AIBTC) to output #2. [AiBTC Explorer record 2861](https://aibtc.bot/explorer/events/2861?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) records the same TxID and amounts.
+
+### Follow a buy into a sale {#linked-buy-sell}
+
+These are two mainnet transactions for the same asset. Each swap has its own TXID. To link them, match the previous transaction ID and output index in the sale. Input and output indexes start at zero.
+
+| Check | Public record | Bitcoin evidence |
+| --- | --- | --- |
+| Buy | [Record 5214](https://aibtc.bot/explorer/events/5214?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) shows 20,000 sats paid. | [Buy in block 981,783](https://mempool.space/tx/cb425a249c7ae90725cfe491e9dda32ac8981879284814c2aabaa974ebaa9d62). CREATE specifies 22,249.83790220 AIBTC for output #2. |
+| Sell | [Record 5218](https://aibtc.bot/explorer/events/5218?logEpoch=6add723c-dc3a-46b1-aa01-8f001207afe8) shows 9,804 sats before the miner fee. | [Sale in block 981,785](https://mempool.space/tx/1fe8760e0cb8ee0fe868552aa00194486f49d0f46b4aa8b01801af86669c7b77). Input #0 spends the buy’s output #2. MOVE specifies 11,124.91895110 AIBTC for each of two legs. |
+| Wallet net | 9,804 − 780 = 9,024 sats | The miner fee is 780 sats. Output #2 returns the seller’s original 330 sats. Output #3 pays another 9,024 sats. |
+
+**What to inspect in the sell PSBT**
+
+The layout below comes from the confirmed transaction. The final Bitcoin transaction does not preserve every field from the original PSBT preview.
+
+```text
+Input  #0   Seller’s delivery output      330 sats   ← output #2 from the buy
+Input  #1   BTC funding input          11,636 sats
+Output #0   OP_RETURN                       0 sats   MOVE instruction
+Output #1   Receiver                      330 sats   Sold units to ordinary balance
+Output #2   Seller                        330 sats   Token change to a new delivery output
+Output #3   Seller                      9,024 sats   BTC proceeds
+Output #4   BTC payer                   1,502 sats   BTC change
+```
+
+This sale has token change. The position of the BTC payout can vary with the number of delivery inputs and the change layout. Sum the BTC outputs returning to the seller’s script and subtract the seller’s BTC inputs. Compare that net amount with the required minimum.
+
+Check the signature mode of each input. SINGLE commits to the output at the same index. If the seller used SINGLE on input #0 alone, it would bind the MOVE instruction at #0 without fixing the BTC amount at #3. A fixed quote requires all seller inputs to commit to all outputs. In this example both Taproot inputs have a single 64-byte key-path signature using DEFAULT, which covers all outputs. Check other transactions individually.
+
+**Evidence boundary.** The figures come from public records, Bitcoin inputs and outputs, and decoded instructions. Verify the original CREATE with [get-transfer](https://aibrc.io/docs/run-indexer/). Replay MOVE against the pre-sale state under [AIP-0009](https://aibrc.io/proposals/AIP-0009-delivery-output/). A MOVE can allocate less than requested. Report independently verified delivery only after checking the actual allocations.
+
+The [unsigned PSBT exercise](../verification/block-sell-regtest.psbt.txt) uses synthetic Regtest data and fictional outpoints, separate from the mainnet example. Decode offline only. Do not sign or broadcast. The inputs are 330 and 12,000 sats. The outputs are 0, 330, 330, 9,000 and 1,800 sats in order. The fee is 870 sats. The two MOVE legs specify 125,000,000 and 75,000,000 atomic units.
 
 ## 3.4 Layered Settlement {#c3-s4}
 
@@ -601,15 +633,15 @@ Connect account trading to on-chain value, connect wallet authorization to a sha
 
 ## 3.12 Block Swap: what happens if a transaction is replaced (RBF), double-spent, or hit by a reorg? {#c3-s12}
 
-Block Swap settles the BTC payment and the AIBRC delivery in one Bitcoin transaction. That transaction either takes effect as a whole or does not exist.
+One Bitcoin transaction carries the BTC payment and AIBRC instruction. Use its TXID to verify Bitcoin inclusion and signature coverage, then replay the AIBRC state to check actual delivery. Report the application ledger entry separately.
 
 ### 1. Funds and assets
 
-Payment and delivery are written into the same Bitcoin transaction, and one TxID verifies both.
+After a reorganization, check the transaction on the new canonical chain and replay the allocation. If a required asset leg fails, do not report a completed atomic exchange.
 
 ### 2. Replacement or double-spend
 
-Before confirmation, the payer can replace the transaction by spending their own input. This is a rule of the Bitcoin network. The swap simply does not happen: the BTC stays in the payer's wallet, no asset is delivered, and the payer bears the network fee of the replacing transaction.
+A conflicting spend can replace an unconfirmed transaction. If the conflict confirms on the canonical chain, the original transaction cannot settle there. Check the replacement’s outputs and fees before taking another action.
 
 ### 3. A market game, not an attack on the protocol
 

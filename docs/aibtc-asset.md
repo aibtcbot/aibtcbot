@@ -1,6 +1,6 @@
 # ₿AIBTC powers the Bitcoin AI ecosystem
 
-The native token of the AIBRC protocol, connecting AI with the Bitcoin ecosystem through launches, trading, and community participation.
+AIBTC is the ecosystem token of AiBTC, issued on Bitcoin under the AIBRC protocol. AIBRC itself has no official token.
 
 ## 90% circulating / 10% ecosystem
 
@@ -24,6 +24,8 @@ Before the public market opens, the creator can manually make one first buy at t
 Funded by the 0.5% trading fee on the bonding curve and the trading fees earned by the V2 Swap share.
 
 Bonding curve, V2 Swap share, Block Swap and all other platform BTC revenue
+
+For an asset that selects R1, the creation transaction fixes the rule version, fee rate and fee destination. A community proposal about AIBTC buybacks concerns the ecosystem policy described on this page. A policy change gets a new `rulesetHash` and does not rewrite the original asset’s R1 terms or past records.
 
 ### Buyback & burn history
 

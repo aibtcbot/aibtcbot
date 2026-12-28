@@ -140,6 +140,8 @@ aibtc@R1:0xed976e7b95d099c60318ef848c73d584ee5eb08a:T100:C0
 - C0: all of the extra rule fee goes to buybacks.
 - C10000: all of the extra rule fee goes to creator earnings.
 
+The 1,000-sat threshold below applies to the R1 buyback path of an individual market. The separate [AIBTC community program](https://aibtc.io/docs/aibtc-asset/) uses a holder count or elapsed time to open proposals and the first community buyback.
+
 The creator share applies to the extra rule fee; the base LP trading fee is calculated separately.
 
 This payload is written to the OP_RETURN output of the genesis root transaction, tying it to the AIBRC deployment in the same transaction.

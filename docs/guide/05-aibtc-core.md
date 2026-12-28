@@ -4,6 +4,8 @@
 
 **Bitcoin Settles. CORE Executes. Every Step Replayable.**
 
+AIBTC CORE executes application rules and records results. Atom Unit checks the order and co-signs the protocol inputs. Independent indexers replay AIBRC state. People and AI can verify published evidence without operating CORE or holding signing authority. Distributed verification does not imply distributed execution or control of the protocol keys.
+
 ## Why does Bitcoin need an execution engine? {#c5-s1}
 
 Bitcoin produces a block roughly every 10 minutes — its rock-solid strength, and a built-in limit for high-frequency apps. Meme launches, swaps in seconds, per-block automatic buybacks… if every step had to queue on Bitcoin mainnet and pay gas, no modern DeFi product could run.

@@ -1,6 +1,6 @@
 # Audit & Open Source
 
-Open source is, at its core, decentralization: users, Agents and third parties audit and verify without having to trust anyone.
+The public AIBRC codec, reference indexer and verification tools let independent readers check published results. Running a verifier does not give it control of the application ledger or signing keys.
 
 Verification moves from a conclusion on a page to a process you can check yourself.
 

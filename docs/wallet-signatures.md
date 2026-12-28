@@ -154,6 +154,7 @@ Deposits, Block Swaps, and AIBRC withdrawals involve real on-chain transactions.
 | BTC deposit from a wallet | The wallet's transfer API handles payment confirmation, signing, and broadcast. |
 | AIBRC deposit from a wallet | The wallet signs designated user inputs: DEFAULT for P2TR, ALL for P2WPKH. |
 | Block Swap buy | There are two kinds of signature. Market price: the trade executes at the price at acceptance, and a later price move needs no new signature. Fixed price, used by the OKX mobile app: the trade executes only at the amount you signed; if the price has moved and it did not fill, submit again. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
+| Block Swap sell | Inspect the MOVE instruction, all seller inputs, token change, miner fee and net BTC proceeds. Check the signature mode for each input. [Worked example](guide/03-swap.md#linked-buy-sell) |
 | AIBRC withdrawal | User inputs use DEFAULT or ALL. The platform checks the complete transaction, then signs its own authorization input with DEFAULT. |
 
 These signature modes mean:
@@ -187,6 +188,10 @@ result = await waitForWalletOperation(
 ```
 
 For a market-price Block Swap buy, the user's SINGLE signature does not, by itself, commit to every asset-delivery output. The platform also checks the complete transaction—including the asset instruction, inputs, amounts, destination scripts, and fees—before signing its own authorization input. Each party signs its own inputs in the same transaction.
+
+For a Block Swap sale, the wallet can be asked to sign its delivery inputs with SINGLE or a mode that covers every output. With SINGLE, an input commits to the output at its own index. A signature on input #0 can therefore bind the MOVE instruction without binding a BTC payout at a different index. A fixed quote requires every seller input to cover all outputs. Check the requested mode and the returned signatures.
+
+**Net BTC to the seller** equals the sum of outputs returning to the seller’s script minus the BTC value of the seller’s own inputs. Compare this net amount with the minimum. Do not count a returned input value as additional proceeds or deduct the miner fee twice. See the [confirmed sale and separate unsigned exercise](guide/03-swap.md#linked-buy-sell).
 
 The output checks include:
 
