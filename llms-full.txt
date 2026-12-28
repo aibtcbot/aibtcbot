@@ -2960,13 +2960,13 @@ The amount is 1.25 tokens and the fee rate is 2 sat/vB. The default is a preview
 node tools/agent-cli/cli.mjs reconcile --socket "$AGENT_SOCKET" --request-id STABLE_ID
 ```
 
-A transaction ID acknowledges submission. Report delivery after matching the transaction and the indexer's APPLIED result, asset, recipient and actual amount. Unresolved payments hold new requests from that vault. These tools are independent of MCP.
+The TXID in a preview is an expected ID. SUBMITTED means the relay acknowledged that ID. Use `verify` to inspect the transaction and `reconcile` to update the local journal using the original request ID. Report delivery after matching the transaction and the indexer's APPLIED result, asset, recipient and actual amount. Unresolved payments hold new requests from that vault. These tools are independent of MCP.
 
 **If a transaction is missing or changes blocks**
 
-Reconcile the original ID first. Wait while the transaction is visible in the mempool. If all sources explicitly report it missing and the signer rechecks the grant, balance, expiry, policy and fee inputs, adding `--rebroadcast` to the reconciliation command can send the encrypted journal's original transaction again. It keeps the signatures, fee and TXID. After a reorganization, verify the new position and outcome.
+Wait while the transaction is visible in the mempool. An Agent with access to the payment socket can request `reconcile --rebroadcast` without an extra owner unlock. The signer only resends if all sources report the original transaction missing and the grant, balance, expiry, policy and fee inputs still pass the checks. It keeps the signatures, fee and TXID. After a reorganization, verify the new position and outcome.
 
-Only the unlocked operator can [return selected fee funds to the bound owner](https://aibrc.io/docs/agent-pay-and-verify/#return-btc-to-the-owner). The Agent socket cannot request a return. A return resolves a pending payment only after it spends a shared input and a local index confirms the block.
+Only the unlocked operator can [return selected fee funds to the bound owner](https://aibrc.io/docs/agent-pay-and-verify/#return-btc-to-the-owner). The Agent socket cannot request a return. For change, the owner must list its exact `TXID:VOUT` in `feeOutpoints` even with `reuseChange` enabled. A return resolves a pending payment only after it spends a shared input and a local index confirms the block.
 
 Use small budgets and short grants. An Agent with the signer's filesystem permissions can alter local policy. Separate the OS users.
 
