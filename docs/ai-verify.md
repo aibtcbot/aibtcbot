@@ -170,3 +170,7 @@ Example: this pack releases 2,000 AIBTC and 4 addresses are verified with 1, 2, 
 - A fault interrupts nothing: a payout that was not posted is listed in the settlement record, and once the program is fixed the next pack proceeds as usual.
 
 These limits are the reason the explorations in section 4 exist.
+
+## 10. Task Hall and community nodes {#ai-verify-community}
+
+At https://aibtc.bot/ai-node anyone with an AiBTC account can fund a task or a node with AIBRC, or with tokens on BNB Chain or Solana, including USDT, USDC and BTC on BNB Chain (BTCB). A task pays a fixed reward per person for actions on X: follow, repost, and one of post, reply or quote. A node releases 0.001% to 1% of its remaining pool each round, split equally among the members whose AI verified that round. BNB Chain and Solana activities can be joined with a receiving address and no sign-in, unless a minimum AIBTC balance is set. Claims on BNB Chain and Solana are signed by the receiving wallet, which pays the on-chain fees. Participants include the code shown on the page in their X post and submit the post link. Funding is permanent, and undistributed tokens stay in the activity.

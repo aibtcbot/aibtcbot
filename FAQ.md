@@ -218,7 +218,7 @@ Public parameters connect each step: trading activity, fee allocation, and buyba
 
 19. What is X1, and how does it connect external applications?
 
-X1 records an external application's EVM chain ID and contract address. Together, they provide a precise coordinate that wallets, developers and Agents can follow.
+X1 records an EVM chain ID and contract address, or the Solana network tag and a token's mint address. Together, they provide a precise coordinate that wallets, developers and Agents can follow.
 
 With the relevant ABI and RPC tools, an application can read the contract's exposed interfaces, rules and state, then build a service view or prepare an interaction around that relationship.
 

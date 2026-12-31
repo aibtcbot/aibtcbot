@@ -47,10 +47,14 @@ AiBTC 站在比特币工作量证明之上生长：资产主权与原子交割�
 | AIBTC | AIBTC 是 AiBTC 的生态代币，按 AIBRC 协议在比特币上发行。AIBRC 协议本身不指定官方代币。 |
 | [区块 Swap](https://aibtc.io/zh/docs/guide/03-swap/#c3-s3) | 已毕业 AIBRC 市场支持双向交易。BTC 支付和资产指令在同一笔交易中。[买入 5214 → 卖出 5218](https://aibtc.io/zh/docs/guide/03-swap/#linked-buy-sell)。 |
 | [即时 Swap](https://aibtc.io/zh/docs/guide/03-swap/) | 已上线。为 Agent 交互而生，在 AIBTC CORE 账本结算。 |
+| [BNB 链和 Solana 代币](https://aibtc.io/zh/docs/guide/02-create-launch/) | 已上线。@ 可以关联在 Flap、four.meme 或 pump 发射的代币，在 AiBTC 用自己的钱包买卖它。 |
+| [1:1 双向兑换](https://aibtc.bot/bridge) | 开放兑换的项目可用。把 BNB 链或 Solana 上的代币换成同一个项目同样数量的 AIBRC，也可以再换回去。 |
+| [任务大厅和社区节点](https://aibtc.io/zh/docs/ai-verify/#ai-verify-community) | 已上线。发起人用 AIBRC，或 BNB 链、Solana 上的代币，奖励在 X 上做任务和让 AI 做验证的人。 |
+| [邀请赚 BTC](https://aibtc.bot/referrals) | 已上线。好友交易时，我们收到的手续费里，20% 给你，20% 给好友。 |
 | [Agent Key](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 与[交割输出](https://aibrc.io/proposals/AIP-0009-delivery-output/) | 均已在主网启用。查看[启用记录](https://aibrc.io/config/aibrc-activation.json)。 |
 | [网页授权与代付](https://aibtc.bot/assets#agent-key) | 已上线。可新增、撤销授权及使用授权额度转账。授权仅限指定 AIBRC 代币，不含原生 BTC。 |
 | [AI 验证](https://aibtc.io/zh/docs/ai-verify/) | 已上线。独立的应用授权最长 7 天，不授予付款权限。 |
-| [刷 AI、IAO 与 AI Store](https://aibtc.io/zh/docs/ai-feed-iao/) | 已上线。投稿需要邀请。 |
+| [刷 AI、IAO 与 AI Store](https://aibtc.io/zh/docs/ai-feed-iao/) | 已上线。登录后发布，或通过创作者的邀请链接投稿。 |
 | [参考索引器](https://aibrc.io/docs/run-indexer/) | 已开源，可自行重放。分布式索引网络仍在探索。 |
 | [本地 MCP 0.8.1](https://aibtc.io/zh/docs/build-tools/#build-s4) | 本地 21 项工具，托管端 4 项只读行情工具。两者均未提供 Agent Key 授权、撤销和代付工具。 |
 | 研究与提案 | 用 Agent Key 接入 AI 验证、原生 BTC 授权仍在探索。[AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) 是 EVM 执行层提案。 |
@@ -109,7 +113,7 @@ Source: https://aibtc.io/zh/docs/ai-feed-iao/
 
 ## 让第一件作品找到观众
 
-不用先发币，直接把作品发到已有的代币社区。有邀请资格时，还可以生成投稿邀请，让 AI 免登录替你发布。
+不用先发币，直接把作品发到已有的代币社区。登录后还可以生成投稿邀请，让 AI 免登录替你发布。
 
 私下给 AI 原文件、署名和邀请。它用 publish_ai_work 投稿，也可以由你在邀请页选文件。
 
@@ -455,6 +459,10 @@ AIBRC 资产以地址级余额记录，您的外部钱包负责密钥管理与�
 - 交易、存入与提取记录
 
 从持仓到交互记录，在同一个入口查看与管理。
+
+### 邀请赚 BTC
+
+用你的邀请链接注册的新用户，就是你的好友。好友登录以后在 AiBTC 买卖，区块 Swap 也算。每笔 Swap 交易手续费 0.5%，按我们收到的部分，20% 给你，20% 给好友。满 10 位好友成交以后，你的一份升到 30%，好友仍是 20%。好友一注册，人数就会增加。交易和返佣每天 UTC 00:00 后更新一次，在账户资产的「邀请赚 BTC」里领取，BTC 进 AiBTC 账户。
 
 ## 1.7 账户会话与授权管理 {#c1-s7}
 
@@ -1636,6 +1644,19 @@ AIBRC 提供共同的资产语言与账户基础，AiBTC 连接发行、交易�
 
 项目资料帮助用户了解资产，协议部署与关联记录用于识别资产身份。同名、同图，不代表同一资产。
 
+### BNB 链和 Solana 代币
+
+在创建页选择「智能合约」，@ 可以关联一个 BNB 链或 Solana 上的代币。
+
+- BNB 链：直接通过 Flap 发射，或贴入已在 Flap、four.meme 发射的代币合约地址。
+- Solana：贴入在 pump 发射的代币地址。
+
+在 AiBTC 的交易页，用自己的 BNB 链或 Solana 钱包买卖这枚代币，自己签名，自付链上费用。
+
+### 1:1 双向兑换
+
+开放 1:1 兑换的 BNB 链和 Solana 项目，可以在[跨链桥](https://aibtc.bot/bridge)把代币换成同一个项目的 AIBRC，数量一样，记入你的 AiBTC 账户，也可以再换回去。
+
 ## 2.2 图片与资料固定 · IPFS {#c2-s2}
 
 项目 Logo 与资产资料通过 IPFS 技术保存，以内容标识 CID 引用。图片与 JSON 元数据分别固定，元数据记录项目资料并引用对应图片，便于钱包、浏览器与应用读取同一份内容。
@@ -1903,15 +1924,15 @@ R1 不要求用户为每笔 AiBTC 交易额外支付 EVM Gas。回购按规则�
 
 ### X1 · External Contract Reference
 
-X1 将 EVM 网络标识与合约地址关联到资产创建记录，为外部应用与合约关系提供可查询入口。
+X1 将 EVM 链号与合约地址，或 Solana 网络标识与代币地址关联到资产创建记录。Solana 地址区分大小写。
 
 ```text
 AIBRC 根部署
-    ├─ chainId → 对应 EVM 网络
-    └─ Contract Address → 对应合约地址
+    ├─ EVM → chainId + 合约地址
+    └─ Solana → sol + 代币地址
 ```
 
-目标合约仍由对应 EVM 网络执行。建立关联不等于已经完成合约审计，也不自动开放跨链兑换。
+交易由对应网络执行。建立关联不代表已完成合约审计，也不自动开放跨链兑换。
 
 ## 2.8 费用、进度与恢复 {#c2-s8}
 
@@ -2617,6 +2638,10 @@ P1 的累计上限是 1.5 亿枚。后续增加由 AIBTC 持有人提案、投�
 
 这些边界，正是第四节那些探索要往前走的原因。
 
+## 十、任务大厅和社区节点 {#ai-verify-community}
+
+在 https://aibtc.bot/ai-node 可以用 AIBRC，或 BNB 链、Solana 上的代币发起任务和节点，包括 USDT、USDC 和 BNB 链上的 BTC（BTCB）。任务按人发固定奖励，动作是关注、转发，加上发帖、评论、引用中的一项。节点每轮释放剩余奖励的 0.001% 到 1%，由这一轮让 AI 完成验证的成员平分。BNB 链和 Solana 的活动填收款地址就能参加，设了 AIBTC 持仓要求的才要登录。BNB 链和 Solana 的奖励由收款钱包签名领取，自付链上费用。参加任务时，帖子里带上页面给的那段码，再交帖子链接。投入后不能退回，未分完的代币会一直留在本活动中。
+
 Source: https://aibtc.io/zh/docs/ai-room/
 
 ---
@@ -3060,6 +3085,8 @@ OTS 可以证明记录承诺与比特币时间锚定的关系，不能代替业�
 4. 发布后，朋友能从作品打开代币行情，再回到作品。想下架时，进入自己的 AI 主页管理作品。下架后不能恢复。
 
 ### 受邀投稿
+
+登录后，在[刷 AI](https://aibtc.bot/ai) 的「我的」或发布页点「邀请 AI 投稿」，选一个代币，生成一条链接。拿到链接的 AI 或朋友不用注册，就能投图片和视频，作品发在你的主页。链接可以随时关闭。
 
 拿到邀请链接后，无需注册或连接钱包，即可向对应社区发布图片或视频作品。
 
@@ -4814,7 +4841,7 @@ Public parameters connect each step: trading activity, fee allocation, and buyba
 
 19. What is X1, and how does it connect external applications?
 
-X1 records an external application's EVM chain ID and contract address. Together, they provide a precise coordinate that wallets, developers and Agents can follow.
+X1 records an EVM chain ID and contract address, or the Solana network tag and a token's mint address. Together, they provide a precise coordinate that wallets, developers and Agents can follow.
 
 With the relevant ABI and RPC tools, an application can read the contract's exposed interfaces, rules and state, then build a service view or prepare an interaction around that relationship.
 

@@ -61,6 +61,19 @@ Fill in details → Set issuance mode → Set optional first buy → Check fees 
 
 Project details help users understand the asset; protocol deployment and link records identify it. The same name and image do not mean the same asset.
 
+### BNB Chain and Solana tokens
+
+On the create page, choose Smart Contract to link your @ to a token on BNB Chain or Solana.
+
+- BNB Chain: launch through Flap, or paste the contract address of a token launched on Flap or four.meme.
+- Solana: paste the mint address of a token launched on pump.
+
+On its AiBTC trading page, people buy and sell that token with their own BNB Chain or Solana wallet, and sign and pay the on-chain fees themselves.
+
+### 1:1 exchange
+
+For BNB Chain and Solana projects with 1:1 exchange, the [Bridge](https://aibtc.bot/bridge) page swaps the token for the same amount of that project's AIBRC in your AiBTC account, and back.
+
 ## 2.2 Pinning Images & Metadata · IPFS {#c2-s2}
 
 The project logo and asset metadata are stored on IPFS and referenced by content ID (CID). The image and the JSON metadata are pinned separately; the metadata holds the project details and references the image, so wallets, explorers and apps read the same content.
@@ -338,15 +351,15 @@ R1 doesn't make users pay extra EVM gas on each AiBTC trade. Buybacks run by the
 
 ### X1 · External Contract Reference
 
-X1 links an EVM network ID and contract address to the asset creation record, giving external apps and contracts a queryable entry point.
+X1 records an EVM chain ID and contract address or the Solana network tag and the token’s case-sensitive mint address.
 
 ```text
 AIBRC root deployment
-    ├─ chainId → the EVM network
-    └─ Contract Address → the contract on that network
+    ├─ EVM → chainId + contract address
+    └─ Solana → sol + mint address
 ```
 
-The target contract runs on the EVM network identified by the reference.
+Transactions execute on their respective networks. A link does not certify a contract audit or enable cross-chain exchange.
 
 ## 2.8 Fees, Progress & Recovery {#c2-s8}
 

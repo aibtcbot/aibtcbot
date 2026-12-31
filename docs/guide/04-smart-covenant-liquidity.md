@@ -161,7 +161,7 @@ Asset origin, rule identity and execution results thus have evidence that can be
 | Reference | What Bitcoin records | What an application uses |
 | --- | --- | --- |
 | **R1** | The reference contract address and the asset's fixed parameters `T` and `C` | Public calculations for fees, fee destinations and buyback plans. The reference contract has the same address on Ethereum, BNB Chain and Base. |
-| **X1** | The external application's chain ID and contract address | A link developers and Agents can follow using the application's ABI and RPC. |
+| **X1** | An EVM chain ID and contract address, or the Solana network tag and a token's mint address | A link developers and Agents can follow using the application's ABI and RPC. |
 
 [R1 rule text](https://github.com/aibrc-code/aibrc/blob/main/spec/covenants/R1.md) · [X1 reference](https://github.com/aibrc-code/aibrc/blob/main/spec/covenants/X1.md)
 

@@ -47,10 +47,14 @@ AiBTC 站在比特币工作量证明之上生长：资产主权与原子交割�
 | AIBTC | AIBTC 是 AiBTC 的生态代币，按 AIBRC 协议在比特币上发行。AIBRC 协议本身不指定官方代币。 |
 | [区块 Swap](https://aibtc.io/zh/docs/guide/03-swap/#c3-s3) | 已毕业 AIBRC 市场支持双向交易。BTC 支付和资产指令在同一笔交易中。[买入 5214 → 卖出 5218](https://aibtc.io/zh/docs/guide/03-swap/#linked-buy-sell)。 |
 | [即时 Swap](https://aibtc.io/zh/docs/guide/03-swap/) | 已上线。为 Agent 交互而生，在 AIBTC CORE 账本结算。 |
+| [BNB 链和 Solana 代币](https://aibtc.io/zh/docs/guide/02-create-launch/) | 已上线。@ 可以关联在 Flap、four.meme 或 pump 发射的代币，在 AiBTC 用自己的钱包买卖它。 |
+| [1:1 双向兑换](https://aibtc.bot/bridge) | 开放兑换的项目可用。把 BNB 链或 Solana 上的代币换成同一个项目同样数量的 AIBRC，也可以再换回去。 |
+| [任务大厅和社区节点](https://aibtc.io/zh/docs/ai-verify/#ai-verify-community) | 已上线。发起人用 AIBRC，或 BNB 链、Solana 上的代币，奖励在 X 上做任务和让 AI 做验证的人。 |
+| [邀请赚 BTC](https://aibtc.bot/referrals) | 已上线。好友交易时，我们收到的手续费里，20% 给你，20% 给好友。 |
 | [Agent Key](https://aibrc.io/proposals/AIP-0001-delegation-v1/) 与[交割输出](https://aibrc.io/proposals/AIP-0009-delivery-output/) | 均已在主网启用。查看[启用记录](https://aibrc.io/config/aibrc-activation.json)。 |
 | [网页授权与代付](https://aibtc.bot/assets#agent-key) | 已上线。可新增、撤销授权及使用授权额度转账。授权仅限指定 AIBRC 代币，不含原生 BTC。 |
 | [AI 验证](https://aibtc.io/zh/docs/ai-verify/) | 已上线。独立的应用授权最长 7 天，不授予付款权限。 |
-| [刷 AI、IAO 与 AI Store](https://aibtc.io/zh/docs/ai-feed-iao/) | 已上线。投稿需要邀请。 |
+| [刷 AI、IAO 与 AI Store](https://aibtc.io/zh/docs/ai-feed-iao/) | 已上线。登录后发布，或通过创作者的邀请链接投稿。 |
 | [参考索引器](https://aibrc.io/docs/run-indexer/) | 已开源，可自行重放。分布式索引网络仍在探索。 |
 | [本地 MCP 0.8.1](https://aibtc.io/zh/docs/build-tools/#build-s4) | 本地 21 项工具，托管端 4 项只读行情工具。两者均未提供 Agent Key 授权、撤销和代付工具。 |
 | 研究与提案 | 用 Agent Key 接入 AI 验证、原生 BTC 授权仍在探索。[AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) 是 EVM 执行层提案。 |
