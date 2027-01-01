@@ -54,16 +54,16 @@ Where it leads: With Agent Key (AIP-0001), an owner can authorize an Agent’s a
 | AIBTC | AIBTC is the ecosystem token of AiBTC, issued on Bitcoin under the AIBRC protocol. AIBRC itself has no official token. |
 | [Block Swap](https://aibtc.io/docs/guide/03-swap/#c3-s3) | Live in graduated AIBRC markets. BTC and the asset instruction share one transaction. [Buy 5214 → sale 5218](https://aibtc.io/docs/guide/03-swap/#linked-buy-sell). |
 | [Instant Swap](https://aibtc.io/docs/guide/03-swap/) | Live. Built for Agent interaction. Trades settle on the AIBTC CORE ledger. |
-| [BNB Chain and Solana tokens](https://aibtc.io/docs/guide/02-create-launch/#bnb-chain-and-solana-tokens) | Live. Link an @ to a token launched on Flap, four.meme or pump, and trade that token on AiBTC with your own wallet. |
+| [BNB Chain and Solana tokens](https://aibtc.io/docs/guide/02-create-launch/#bnb-chain-and-solana-tokens) | Live. Launch through Flap or pump, or link an @ to a token launched on Flap, four.meme or pump, and trade that token on AiBTC with your own wallet. |
 | [1:1 exchange](https://aibtc.bot/bridge) | Live for projects that open it. Swap the BNB Chain or Solana token for the same amount of that project's AIBRC, and back. |
 | [Task Hall and community nodes](https://aibtc.io/docs/ai-verify/#ai-verify-community) | Live. Sponsors use AIBRC, or tokens on BNB Chain or Solana, to reward tasks on X and AI verification. |
-| [Invite & earn BTC](https://aibtc.bot/referrals) | Live. When a friend trades, 20% of the fees we receive goes to you and 20% goes to your friend. |
+| [Invite & earn BTC](https://aibtc.bot/referrals) | Live. When a friend trades, you and your friend each earn 20% of the fees we receive. |
 | [Agent Key](https://aibrc.io/proposals/AIP-0001-delegation-v1/) and [delivery outputs](https://aibrc.io/proposals/AIP-0009-delivery-output/) | Active on mainnet. Check the [activation record](https://aibrc.io/config/aibrc-activation.json). |
 | [Wallet authorizations](https://aibtc.bot/assets#agent-key) | Live. Grant, revoke and pay within an AIBRC asset allowance. Native BTC spending is outside the grant. |
 | [AI Verification](https://aibtc.io/docs/ai-verify/) | Live. A separate app authorization lasts up to 7 days and grants no spending rights. |
 | [AI Feed, IAO and AI Store](https://aibtc.io/docs/ai-feed-iao/) | Live. Sign in to publish, or publish through a creator's invitation link. |
 | [Reference indexer](https://aibrc.io/docs/run-indexer/) | Available for independent replay. A distributed indexer network is still being explored. |
-| [Local MCP 0.8.1](https://aibtc.io/docs/build-tools/#build-s4) | 21 tools. Hosted MCP offers 4 read-only market tools. Neither provides Agent Key grant, revocation or payment tools. |
+| [Local MCP 0.8.2](https://aibtc.io/docs/build-tools/#build-s4) | 21 tools. Hosted MCP offers 4 read-only market tools. Neither provides Agent Key grant, revocation or payment tools. |
 | Research and proposals | Agent Key for AI Verification and native BTC delegation remain research directions. [AIP-0010](https://aibrc.io/proposals/AIP-0010-indexer-execution/) is proposed. |
 
 AIBTC CORE executes application rules and records results. Atom Unit checks the order and co-signs the protocol inputs. Independent indexers replay AIBRC state. People and AI can verify published evidence without operating CORE or holding signing authority. Distributed verification does not imply distributed execution or control of the protocol keys.

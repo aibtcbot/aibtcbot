@@ -66,7 +66,9 @@ Project details help users understand the asset; protocol deployment and link re
 On the create page, choose Smart Contract to link your @ to a token on BNB Chain or Solana.
 
 - BNB Chain: launch through Flap, or paste the contract address of a token launched on Flap or four.meme.
-- Solana: paste the mint address of a token launched on pump.
+- Solana: launch through pump, or paste the mint address of a token launched on pump.
+
+When you launch here, pump creator fees and Flap taxes paid to the creator are split between the creator and AiBTC. You see the split before you confirm, and it can't be changed after launch.
 
 On its AiBTC trading page, people buy and sell that token with their own BNB Chain or Solana wallet, and sign and pay the on-chain fees themselves.
 

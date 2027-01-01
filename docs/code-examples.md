@@ -37,7 +37,7 @@ For a client that supports local stdio MCP:
   "mcpServers": {
     "aibtc": {
       "command": "npx",
-      "args": ["-y", "@aibtcbot/mcp@0.8.1"]
+      "args": ["-y", "@aibtcbot/mcp@0.8.2"]
     }
   }
 }

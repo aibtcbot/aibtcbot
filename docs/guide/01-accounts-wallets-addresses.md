@@ -105,7 +105,7 @@ From holdings to history, all in one place.
 
 ### Invite & earn BTC
 
-New users who sign up through your invite link are your friends. When a friend trades on AiBTC while signed in, Block Swaps included, you earn 20% and your friend earns 20% of the fees we receive. Each swap pays a 0.5% trading fee. Once 10 friends have traded, your share rises to 30%; your friend's stays at 20%. New friends are counted as soon as they join. Trades and earnings are updated daily after 00:00 UTC. Claim it under "Invite & earn BTC" in Assets. The BTC goes to your AiBTC account.
+New users who sign up through your invite link are your friends. When a friend trades on AiBTC while signed in, Block Swaps included, you and your friend each earn 20% of the fees we receive. Each swap pays a 0.5% trading fee. Once 10 friends have traded, the invite commission rises to 30%; friend cashback stays at 20%. New friends are counted as soon as they join. Trades and earnings are updated daily after 00:00 UTC. Claim it under "Invite & earn BTC" in Assets. The BTC goes to your AiBTC account.
 
 ## 1.7 Sessions & Authorization Management {#c1-s7}
 
